@@ -143,3 +143,22 @@ export function mergeYear(sample, stats) {
     liveStats: true,
   };
 }
+
+// Όνομα + φωτογραφία από το προφίλ Spotify (για το avatar). null όσο δεν υπάρχει σύνδεση.
+export function useSpotifyProfile() {
+  const [profile, setProfile] = useState(null);
+  useEffect(() => {
+    let cancelled = false;
+    const load = () =>
+      getJson(`${API}/me`)
+        .then((data) => !cancelled && setProfile(data.connected ? data : null))
+        .catch(() => !cancelled && setProfile(null));
+    load();
+    const timer = setInterval(load, 5 * 60 * 1000); // π.χ. αν συνδεθείς αργότερα
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, []);
+  return profile;
+}

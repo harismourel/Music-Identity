@@ -194,6 +194,16 @@ app.get("/api/spotify/live", async (req, res) => {
   }
 });
 
+// Όνομα + φωτογραφία προφίλ για το avatar
+app.get("/api/spotify/me", async (req, res) => {
+  if (!spotify.connected()) return res.json({ connected: false });
+  try {
+    res.json({ connected: true, ...(await spotify.profile()) });
+  } catch (error) {
+    sendSpotifyError(res, error);
+  }
+});
+
 // Όλα τα νούμερα μιας χρονιάς (export + ό,τι έχει καταγραφεί). Δεν χρειάζεται login,
 // αλλά με login έρχονται και εξώφυλλα / φωτογραφίες / genres.
 app.get("/api/spotify/year/:year", async (req, res) => {

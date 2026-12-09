@@ -2,6 +2,7 @@ import "./Header.scss";
 import { tabInfo } from "../constants/tabInfo";
 import { Icon } from "./ui/cardIcons";
 import Pill from "./ui/Pill";
+import { useSpotifyProfile } from "../data/useSpotify";
 
 // Διακοσμητικά πράσινα κύματα πίσω από τον τίτλο
 function HeaderWaves() {
@@ -22,6 +23,19 @@ function HeaderWaves() {
         );
       })}
     </svg>
+  );
+}
+
+// Φωτογραφία προφίλ από το Spotify· χωρίς φωτογραφία το αρχικό του ονόματος· χωρίς σύνδεση ο μωβ κύκλος
+function Avatar() {
+  const profile = useSpotifyProfile();
+  if (profile?.image) {
+    return <div className="header__avatar has-image" title={profile.name} style={{ backgroundImage: `url("${profile.image}")` }} />;
+  }
+  return (
+    <div className="header__avatar" title={profile?.name}>
+      {profile?.name && <span>{profile.name.trim().charAt(0).toUpperCase()}</span>}
+    </div>
   );
 }
 
@@ -58,7 +72,7 @@ function Header({ activeTab, year, years = [], onYearChange }) {
           </label>
         )}
 
-        <div className="header__avatar" />
+        <Avatar />
       </div>
     </header>
   );

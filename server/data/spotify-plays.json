@@ -484,5 +484,41 @@
     "album": "Ain't Nobody",
     "image": "https://i.scdn.co/image/ab67616d00004851e1473c9e26169f2eb31c4d66",
     "durationMs": 154459
+  },
+  {
+    "playedAt": "2026-12-09T16:41:31.607Z",
+    "id": "2gnEndVbpPiaSAn2gEA0WH",
+    "name": "Ain't Nobody",
+    "artist": "Mr. Belt & Wezol, RUZE",
+    "mainArtist": "Mr. Belt & Wezol",
+    "artistId": "19VDJ9IKyBSUMDJxLsasP6",
+    "album": "Ain't Nobody",
+    "albumId": "3AfZApPiVNmPESFq3J9R9Q",
+    "image": "https://i.scdn.co/image/ab67616d00004851e1473c9e26169f2eb31c4d66",
+    "durationMs": 154459
+  },
+  {
+    "playedAt": "2026-12-09T17:04:44.286Z",
+    "id": "2TrY7JObDgtkXxsZbUuvHr",
+    "name": "Ta Paidia Tis Skonis",
+    "artist": "Ethismos, Melow",
+    "mainArtist": "Ethismos",
+    "artistId": "3us9fVKGxelK4OfEMng997",
+    "album": "Ta Paidia Tis Skonis",
+    "albumId": "1ckk4AfCu0eToYn4HW96pX",
+    "image": "https://i.scdn.co/image/ab67616d0000485112d3819a356fd53e238506fd",
+    "durationMs": 165017
+  },
+  {
+    "playedAt": "2026-12-09T17:07:30.766Z",
+    "id": "5Zck8oPzkc2hzCm3eVjryg",
+    "name": "Don’t tell your dreams",
+    "artist": "STOSLIV, LOVIXX",
+    "mainArtist": "STOSLIV",
+    "artistId": "3bbN7DCsudIK9Mmo2BPaN7",
+    "album": "Don’t tell your dreams",
+    "albumId": "2tIC9hs6NvkLAPduOF9sX7",
+    "image": "https://i.scdn.co/image/ab67616d0000485118d8b1433a63d1e39232b30a",
+    "durationMs": 143636
   }
 ]

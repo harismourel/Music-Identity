@@ -94,6 +94,17 @@
   border-radius: 50%;
   border: 2px solid $border;
   background: radial-gradient(circle at 50% 30%, #c4b5fd, #6d28d9 45%, #1e1b4b 80%);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 20px;
+  flex-shrink: 0;
+
+  &.has-image {
+    background-size: cover;
+    background-position: center;
+  }
 }
 
 @media (max-width: 1300px) {

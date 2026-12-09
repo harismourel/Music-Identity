@@ -145,6 +145,7 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     saveToken(await tokenRequest({ grant_type: "authorization_code", code, redirect_uri: redirectUri }));
     nowCache = { at: 0, data: null };
     liveCache = { at: 0, data: null };
+    profileCache = { at: 0, data: null };
     record().catch((e) => console.warn("Spotify recorder:", e.message));
   }
 
@@ -289,6 +290,17 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return data;
   }
 
+  // ----- Προφίλ (όνομα + φωτογραφία για το avatar) -----
+
+  let profileCache = { at: 0, data: null };
+  async function profile() {
+    if (Date.now() - profileCache.at < 60 * 60 * 1000) return profileCache.data;
+    const me = await api("/me");
+    const data = { name: me?.display_name || me?.id || "", image: smallestImage(me?.images) };
+    profileCache = { at: Date.now(), data };
+    return data;
+  }
+
   // ----- Στατιστικά χρονιάς (export + καταγραφή) -----
 
   let meta = readJson(META_FILE, { tracks: {}, artists: {} });
@@ -371,5 +383,5 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return data;
   }
 
-  return { configured, connected, authUrl, yearStats, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
+  return { configured, connected, authUrl, yearStats, profile, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
 }
