@@ -91,3 +91,55 @@ export function useSpotify(enabled) {
 
   return { status, live, now, refresh };
 }
+
+const YEAR_EVERY_MS = 2 * 60 * 1000;
+
+/**
+ * Τα νούμερα μιας χρονιάς από τον server (export + καταγραφή).
+ * Επιστρέφει null όσο δεν υπάρχουν (server κλειστός, δεν υπάρχει export): τότε μένουν τα sample.
+ * reloadKey: όταν αλλάζει, ξαναζητάει αμέσως (κουμπί Sync now).
+ */
+export function useSpotifyYear(year, enabled, reloadKey = 0) {
+  const [stats, setStats] = useState(null);
+
+  useEffect(() => {
+    if (!enabled) return undefined;
+    let cancelled = false;
+    const load = () =>
+      getJson(`${API}/year/${year}`)
+        .then((data) => !cancelled && setStats(data))
+        .catch((error) => {
+          if (cancelled) return;
+          setStats(null);
+          if (error.status !== 404) console.warn(`Spotify ${year} stats:`, error.message);
+        });
+    load();
+    const timer = setInterval(load, YEAR_EVERY_MS);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [year, enabled, reloadKey]);
+
+  return enabled ? stats : null;
+}
+
+// Βάζει τα πραγματικά νούμερα πάνω στα sample. Ό,τι δεν δίνει ο server
+// (Wrapped, Podcasts, Inferences, genres χωρίς login) μένει από το spotifyMock.
+export function mergeYear(sample, stats) {
+  if (!stats) return sample;
+  const kpis = {
+    ...sample.kpis,
+    ...Object.fromEntries(Object.entries(stats.kpis).filter(([, v]) => v != null)),
+  };
+  return {
+    ...sample,
+    ...stats,
+    kpis,
+    genres: stats.genres || sample.genres,
+    totalGenres: stats.totalGenres || sample.totalGenres,
+    skipped: stats.skipped?.length ? stats.skipped : sample.skipped,
+    source: { ...sample.source, exportUntil: stats.computed.exportUntil || sample.source?.exportUntil },
+    liveStats: true,
+  };
+}

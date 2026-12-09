@@ -13,10 +13,14 @@ import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
+import { loadExport, recordedAfter, buildYear, buildGenres } from "./spotifyStats.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TOKEN_FILE = path.join(__dirname, "spotify-token.json");
 const PLAYS_FILE = path.join(__dirname, "data", "spotify-plays.json");
+const LAST_SEEN_FILE = path.join(__dirname, "data", "spotify-last-seen.json");
+const META_FILE = path.join(__dirname, "data", "spotify-meta.json"); // εξώφυλλα, φωτογραφίες, genres ανά id
+const EXPORT_DIR = process.env.SPOTIFY_EXPORT_DIR || path.join(__dirname, "..", "data", "spotify-export");
 
 const SCOPES = [
   "user-read-currently-playing",
@@ -58,7 +62,10 @@ function simplifyTrack(track) {
     id: track.id,
     name: track.name,
     artist: artistsOf(track),
+    mainArtist: track.artists?.[0]?.name || "",
+    artistId: track.artists?.[0]?.id || null,
     album: track.album?.name || "",
+    albumId: track.album?.id || null,
     image: smallestImage(track.album?.images),
     durationMs: track.duration_ms,
   };
@@ -76,6 +83,11 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
   let nowCache = { at: 0, data: null };
   let liveCache = { at: 0, data: null };
   let lastSync = null;
+  // Το τελευταίο τραγούδι που είδαμε να παίζει. Το recently-played του Spotify
+  // βάζει ένα τραγούδι μόνο μετά από ~30" ακρόασης και με καθυστέρηση, οπότε
+  // όταν κλείσεις το Spotify δείχνουμε αυτό στο "Last played".
+  let lastSeen = readJson(LAST_SEEN_FILE, null);
+  let lastSeenWrittenAt = 0;
 
   const connected = () => Boolean(configured && token?.refresh_token);
 
@@ -208,6 +220,18 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
 
   // ----- Δεδομένα για το dashboard -----
 
+  // Κρατάει το τραγούδι που παίζει, με την ώρα που το είδαμε τελευταία φορά.
+  // Γράφει στο αρχείο μόνο όταν αλλάζει τραγούδι ή κάθε 1 λεπτό.
+  function rememberLastSeen(current) {
+    const { name, artist, album, image, durationMs, device, deviceType } = current;
+    const same = lastSeen?.name === name && lastSeen?.artist === artist;
+    lastSeen = { name, artist, album, image, durationMs, device, deviceType, playedAt: new Date().toISOString() };
+    if (!same || Date.now() - lastSeenWrittenAt > 60 * 1000) {
+      writeJson(LAST_SEEN_FILE, lastSeen);
+      lastSeenWrittenAt = Date.now();
+    }
+  }
+
   // Τι παίζει τώρα. status: playing | paused | idle (idle → το τελευταίο τραγούδι)
   async function nowPlaying() {
     if (Date.now() - nowCache.at < NOW_CACHE_MS) return nowCache.data;
@@ -228,12 +252,16 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
         device: player.device?.name || null,
         deviceType: player.device?.type || null,
       };
+      rememberLastSeen(data);
     } else {
       const recent = await api("/me/player/recently-played?limit=1");
       const last = recent?.items?.[0];
-      data = last
-        ? { status: "idle", ...simplifyTrack(last.track), image: biggestImage(last.track.album?.images), playedAt: last.played_at }
-        : { status: "idle", name: null };
+      const fromHistory = last
+        ? { ...simplifyTrack(last.track), image: biggestImage(last.track.album?.images), playedAt: last.played_at }
+        : null;
+      // ό,τι είναι πιο πρόσφατο: το ιστορικό του Spotify ή αυτό που είδαμε εμείς να παίζει
+      const newest = [fromHistory, lastSeen].filter(Boolean).sort((a, b) => b.playedAt.localeCompare(a.playedAt))[0];
+      data = newest ? { status: "idle", ...newest } : { status: "idle", name: null };
     }
     data.fetchedAt = Date.now();
     nowCache = { at: Date.now(), data };
@@ -261,5 +289,87 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return data;
   }
 
-  return { configured, connected, authUrl, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
+  // ----- Στατιστικά χρονιάς (export + καταγραφή) -----
+
+  let meta = readJson(META_FILE, { tracks: {}, artists: {} });
+  let enrichWarned = false;
+  let yearCache = new Map();
+
+  const chunks = (list, size) => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, i * size + size));
+
+  // Φέρνει από το API ό,τι δεν έχουμε ήδη στο server/data/spotify-meta.json
+  async function fetchMeta(trackIds) {
+    const missingTracks = [...new Set(trackIds.filter((id) => id && !meta.tracks[id]))];
+    for (const ids of chunks(missingTracks, 50)) {
+      const data = await api(`/tracks?ids=${ids.join(",")}`);
+      for (const t of data?.tracks || []) {
+        if (t) meta.tracks[t.id] = { image: smallestImage(t.album?.images), artistId: t.artists?.[0]?.id || null };
+      }
+    }
+    const artistIds = trackIds.map((id) => meta.tracks[id]?.artistId);
+    const missingArtists = [...new Set(artistIds.filter((id) => id && !meta.artists[id]))];
+    for (const ids of chunks(missingArtists, 50)) {
+      const data = await api(`/artists?ids=${ids.join(",")}`);
+      for (const a of data?.artists || []) {
+        if (a) meta.artists[a.id] = { image: smallestImage(a.images), genres: a.genres || [] };
+      }
+    }
+    if (missingTracks.length || missingArtists.length) writeJson(META_FILE, meta);
+  }
+
+  // Εικόνες και genres. Αν το API δεν απαντήσει, τα στατιστικά μένουν χωρίς αυτά.
+  async function enrich(stats) {
+    if (!connected()) return stats;
+    const ids = [
+      ...stats.topTracks.map((t) => t.id),
+      ...stats.topAlbums.map((a) => a.trackId),
+      ...stats.artistWeights.map((a) => a.trackId),
+    ];
+    try {
+      await fetchMeta(ids);
+    } catch (error) {
+      if (!enrichWarned) console.warn("Spotify: no images/genres for stats:", error.message);
+      enrichWarned = true;
+      return stats;
+    }
+    const trackImage = (id) => meta.tracks[id]?.image || null;
+    const artistOf = (trackId) => meta.artists[meta.tracks[trackId]?.artistId];
+
+    const topTracks = stats.topTracks.map((t) => ({ ...t, image: trackImage(t.id) }));
+    const topAlbums = stats.topAlbums.map((a) => ({ ...a, image: trackImage(a.trackId) }));
+    const topArtists = stats.topArtists.map((a) => ({ ...a, image: artistOf(a.trackId)?.image || null }));
+    const genres = buildGenres(stats.artistWeights, (a) => artistOf(a.trackId)?.genres);
+    return {
+      ...stats,
+      topTracks,
+      topAlbums,
+      topArtists,
+      kpis: {
+        ...stats.kpis,
+        topTrack: stats.kpis.topTrack && { ...stats.kpis.topTrack, image: topTracks[0]?.image },
+        topArtist: stats.kpis.topArtist && { ...stats.kpis.topArtist, image: topArtists[0]?.image },
+        ...(genres && { topGenre: genres.topGenre }),
+      },
+      ...(genres && { genres: genres.genres, totalGenres: genres.totalGenres }),
+    };
+  }
+
+  // Τα νούμερα μιας χρονιάς. Ξαναϋπολογίζονται μόνο όταν αλλάξει το export ή η καταγραφή.
+  async function yearStats(year) {
+    const exp = loadExport(EXPORT_DIR);
+    const recorded = recordedAfter(loadPlays(), exp.end);
+    const key = `${exp.signature}|${recorded.length}|${recorded.at(-1)?.ts}|${new Date().toDateString()}|${connected()}`;
+    const cached = yearCache.get(year);
+    if (cached?.key === key) return cached.data;
+
+    const all = [...exp.plays, ...recorded];
+    const stats = buildYear(all, year, { exportEnd: exp.end });
+    if (!stats) return null;
+    const data = await enrich(stats);
+    delete data.artistWeights; // χρειάζεται μόνο για τα genres
+    yearCache.set(year, { key, data });
+    return data;
+  }
+
+  return { configured, connected, authUrl, yearStats, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
 }

@@ -16,19 +16,22 @@ import HeatmapChart from "../components/charts/HeatmapChart";
 import TopListPanel from "../components/spotify/TopListPanel";
 import SpotifyBottomPlayer from "../components/top-tracks/SpotifyBottomPlayer";
 import { spotifyByYear } from "../data/spotifyMock";
-import { useSpotify, timeAgo, SPOTIFY_LOGIN_URL } from "../data/useSpotify";
+import { useSpotify, useSpotifyYear, mergeYear, timeAgo, SPOTIFY_LOGIN_URL } from "../data/useSpotify";
 import WrappedSlider from "../components/spotify/WrappedSlider";
 import { NowPlaying, Equalizer } from "../components/spotify/NowPlaying";
 
 // Η γραμμή κάτω από τον τίτλο στη live χρονιά: λέει από πού έρχονται τα δεδομένα
-function LiveStatus({ spotify }) {
+function LiveStatus({ spotify, stats, onSync }) {
   const { status, live, refresh } = spotify;
+  const statsNote = stats?.computed
+    ? ` · stats: export until ${stats.computed.exportUntil || "—"} + ${stats.computed.recordedPlays.toLocaleString()} new plays`
+    : " · stats: sample (put your export in data/spotify-export/)";
   if (status === "live") {
     return (
       <div className="data-status is-live">
-        <span className="live-dot" /> Live from Spotify · last sync <b>{timeAgo(live.lastSync)}</b> ·{" "}
-        {live.recordedPlays.toLocaleString()} plays recorded
-        <button type="button" className="data-status__refresh" onClick={refresh}>↻ Sync now</button>
+        <span className="live-dot" /> Live from Spotify · last sync <b>{timeAgo(live.lastSync)}</b>
+        {statsNote}
+        <button type="button" className="data-status__refresh" onClick={onSync}>↻ Sync now</button>
       </div>
     );
   }
@@ -51,10 +54,18 @@ function LiveStatus({ spotify }) {
 }
 
 function SpotifyDashboard({ year }) {
-  const d = spotifyByYear[year];
+  const sample = spotifyByYear[year];
   const [activeTrack, setActiveTrack] = useState(null);
+  const [syncKey, setSyncKey] = useState(0);
   // live δεδομένα μόνο για τη live χρονιά· στο 2025 δεν γίνεται καμία κλήση
-  const spotify = useSpotify(d?.source?.type === "live");
+  const liveYear = sample?.source?.type === "live";
+  const spotify = useSpotify(liveYear);
+  const stats = useSpotifyYear(year, liveYear, syncKey);
+  const d = sample && mergeYear(sample, stats);
+  const syncNow = () => {
+    spotify.refresh();
+    setSyncKey((k) => k + 1);
+  };
 
   if (!d) return <Panel title={`No data for ${year}`} />;
 
@@ -78,7 +89,7 @@ function SpotifyDashboard({ year }) {
   return (
     <div className="spotify-dashboard">
       {isLive ? (
-        <LiveStatus spotify={spotify} />
+        <LiveStatus spotify={spotify} stats={stats} onSync={syncNow} />
       ) : (
         <div className="data-status">📦 {source?.note}</div>
       )}
@@ -102,7 +113,7 @@ function SpotifyDashboard({ year }) {
           label="Top Track"
           value={`${kpis.topTrack.artist} - ${kpis.topTrack.name}`}
           sub={`${kpis.topTrack.plays} plays${isLive ? " · so far" : ""}`}
-          cover={kpis.topTrack.name}
+          cover={{ image: kpis.topTrack.image, seed: kpis.topTrack.name }}
           action="play"
           onAction={() => playTrack(d.topTracks[0])}
         />
@@ -111,14 +122,14 @@ function SpotifyDashboard({ year }) {
           label="Top Artist"
           value={kpis.topArtist.name}
           sub={`${kpis.topArtist.hours} hours · #${kpis.topArtist.rank} of ${kpis.topArtist.totalArtists.toLocaleString()} artists`}
-          cover={kpis.topArtist.name}
+          cover={{ image: kpis.topArtist.image, seed: kpis.topArtist.name }}
           action="arrow"
         />
         <StatCard
           icon={Icon.clock}
           label={isLive ? "Minutes Played · est." : "Minutes Played"}
           value={kpis.minutes.total.toLocaleString()}
-          change={{ value: `${kpis.minutes.changePct}%`, note: isLive ? `vs same date ${year - 1}` : `vs ${year - 1}` }}
+          change={kpis.minutes.changePct == null ? null : { value: `${kpis.minutes.changePct}%`, note: isLive ? `vs same date ${year - 1}` : `vs ${year - 1}` }}
           chart={<Sparkline values={d.monthly.map((m) => m.minutes)} />}
         />
         <StatCard

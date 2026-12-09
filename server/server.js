@@ -194,6 +194,18 @@ app.get("/api/spotify/live", async (req, res) => {
   }
 });
 
+// Όλα τα νούμερα μιας χρονιάς (export + ό,τι έχει καταγραφεί). Δεν χρειάζεται login,
+// αλλά με login έρχονται και εξώφυλλα / φωτογραφίες / genres.
+app.get("/api/spotify/year/:year", async (req, res) => {
+  try {
+    const data = await spotify.yearStats(Number(req.params.year));
+    if (!data) return res.status(404).json({ error: `No Spotify data for ${req.params.year}. Put your export in data/spotify-export/` });
+    res.json(data);
+  } catch (error) {
+    sendSpotifyError(res, error);
+  }
+});
+
 app.get("/auth/spotify", (req, res) => {
   try {
     res.redirect(spotify.authUrl());
