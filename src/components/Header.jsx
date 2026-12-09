@@ -45,12 +45,14 @@ function Header({ activeTab, year, years = [], onYearChange }) {
       <div className="header__right">
         {tab.pill && <Pill variant={activeTab === "evolution" ? "green" : "gray"}>{tab.pill}</Pill>}
 
+        {/* η πρώτη χρονιά της λίστας είναι η live */}
+        {tab.hasYearSelect && year === years[0] && <span className="header__live"><span className="live-dot" />LIVE</span>}
         {tab.hasYearSelect && (
           <label className="header__year">
             {Icon.calendar}
             <select value={year} onChange={(e) => onYearChange(Number(e.target.value))}>
               {years.map((y) => (
-                <option key={y} value={y}>{y}</option>
+                <option key={y} value={y}>{y === years[0] ? `${y} · Live` : y}</option>
               ))}
             </select>
           </label>

@@ -1,13 +1,142 @@
 // Dummy data για τη σελίδα Spotify Wrapped.
+// Η πρώτη χρονιά του spotifyYears είναι η live χρονιά (2026).
 // Τα νούμερα είναι από το Spotify export, περασμένα με το χέρι.
 // Αργότερα το backend θα επιστρέφει ακριβώς αυτό το σχήμα, ένα αντικείμενο ανά χρονιά.
 // Το `image` σε tracks/artists/albums είναι προαιρετικό: όταν λείπει, εμφανίζεται placeholder.
 
-export const spotifyYears = [2025];
+export const spotifyYears = [2026, 2025];
 
 export const spotifyByYear = {
+  2026: {
+    year: 2026,
+    // live: τα δεδομένα θα τα δίνει ο server (Spotify API + καταγραφή). Προς το παρόν dummy.
+    source: { type: "live", lastSync: "3 min ago", plays: "17,812", exportUntil: "Dec 4" },
+
+    live: {
+      nowPlaying: { name: "Machina (ft. Mariana Saldaña)", artist: "Boy Harsher", album: "Country Girl Uni", device: "iPhone", elapsed: "1:42", duration: "3:58", progress: 43, status: "playing" },
+      recent: [
+        { name: "Faulty", artist: "Boy Harsher", ago: "4 min ago" },
+        { name: "Just A Western (Boy Harsher Remix)", artist: "Nilüfer Yanya", ago: "8 min ago" },
+        { name: "Ta Paidia Tis Skonis", artist: "Ethismos", ago: "1 h ago" },
+        { name: "NERAIDA", artist: "LEX", ago: "1 h ago" },
+        { name: "peace u need", artist: "Fred again..", ago: "2 h ago" },
+      ],
+      onRepeat: [
+        { name: "Ta Paidia Tis Skonis", artist: "Ethismos" },
+        { name: "K.F.T.N", artist: "LEX" },
+        { name: "NERAIDA", artist: "LEX" },
+        { name: "Nicole Kidman", artist: "ADÉLA" },
+        { name: "peace u need", artist: "Fred again.." },
+      ],
+    },
+
+    kpis: {
+      topTrack: { name: "It's Always The Sun", artist: "DarkMatters -GR", plays: 58 },
+      topArtist: { name: "Feel In'", hours: 14.7, rank: 1, totalArtists: 1821 },
+      minutes: { total: 15040, changePct: -8 },
+      topGenre: { name: "Melodic House", sharePct: 24 },
+    },
+
+    monthly: [
+      { month: "Jan", minutes: 1467 }, { month: "Feb", minutes: 1928 }, { month: "Mar", minutes: 1479 },
+      { month: "Apr", minutes: 1172 }, { month: "May", minutes: 1439 }, { month: "Jun", minutes: 1217 },
+      { month: "Jul", minutes: 750 }, { month: "Aug", minutes: 134 }, { month: "Sep", minutes: 990 },
+      { month: "Oct", minutes: 2109 }, { month: "Nov", minutes: 1944 }, { month: "Dec", minutes: 410 },
+    ],
+
+    // Crate Digger λείπει: θέλει skips, που το API δεν δίνει
+    dna: [
+      { metric: "Commuter", value: 50, label: "50%" },
+      { metric: "Night Owl", value: 45, label: "13%" },
+      { metric: "Discovery", value: 45, label: "277 new" },
+      { metric: "Loyalty", value: 85, label: "85%" },
+    ],
+
+    genres: [
+      { name: "Melodic House", value: 24 },
+      { name: "Greek Hip-Hop / Indie", value: 23 },
+      { name: "Electronic / Techno", value: 17 },
+      { name: "Alternative / Indie", value: 14 },
+      { name: "Lo-fi / Chill", value: 8 },
+      { name: "Other", value: 14 },
+    ],
+    totalGenres: 231,
+
+    heatmap: [[6,0,0,0,0,0,0,1,789,322,6,37,22,18,3,11,6,57,84,150,76,130,54,10],[5,0,0,2,0,0,9,55,504,160,25,40,29,6,53,19,90,409,309,154,301,251,157,73],[143,62,59,60,25,0,18,0,365,174,24,6,11,20,4,12,11,358,341,144,426,201,23,117],[64,0,0,0,0,0,0,0,4,29,32,5,40,3,7,17,49,111,367,176,451,353,59,91],[204,6,0,0,0,0,0,0,2,18,59,8,16,23,35,27,58,272,341,361,310,63,99,100],[96,23,1,0,0,0,0,0,53,79,157,105,120,72,158,149,312,301,264,166,225,108,131,50],[38,12,0,18,0,0,0,0,3,36,120,34,30,52,64,142,71,116,67,171,132,69,38,111]],
+    commuterPct: 50,
+
+    obsessions: [
+      { name: "Ta Paidia Tis Skonis", artist: "Ethismos", date: "Nov 21", plays: 31 },
+      { name: "NERAIDA", artist: "LEX", date: "Nov 21", plays: 25 },
+      { name: "K.F.T.N", artist: "LEX", date: "Nov 20", plays: 25 },
+      { name: "It's Always The Sun", artist: "DarkMatters -GR", date: "Feb 15", plays: 17 },
+      { name: "Nicole Kidman", artist: "ADÉLA", date: "Nov 13", plays: 15 },
+    ],
+
+    skipped: [
+      { name: "Holding Out for a Hero", artist: "Bonnie Tyler", starts: 18, skipPct: 100 },
+      { name: "Electricity", artist: "OMD", starts: 18, skipPct: 100 },
+      { name: "Unchained Melody", artist: "The Righteous Brothers", starts: 17, skipPct: 100 },
+      { name: "Eye of the Tiger", artist: "Survivor", starts: 16, skipPct: 100 },
+      { name: "How We Do", artist: "The Game", starts: 15, skipPct: 100 },
+    ],
+
+    topTracks: [
+      { id: "6zNVinW49ZoBdjTCXwowGU", name: "It's Always The Sun", artist: "DarkMatters -GR", plays: 58 },
+      { id: "0JktQvQRsWSwzVPsIFNnBd", name: "Kinesphere", artist: "Solomun", plays: 47 },
+      { id: "5casx9bgvIoxPJ4jN6cLfX", name: "You Are My High", artist: "MAXI MERAKI", plays: 43 },
+      { id: "2TrY7JObDgtkXxsZbUuvHr", name: "Ta Paidia Tis Skonis", artist: "Ethismos", plays: 39 },
+      { id: "62hqNk13CuFLOpCw1cPMAF", name: "Sexy Magic", artist: "CA7RIEL & Paco Amoroso", plays: 38 },
+      { id: "0zEvGhcGPgVoor1MXFIkVS", name: "Baby", artist: "ATANA", plays: 37 },
+      { id: "1mZnxNzp17JrPyzDzkoiiC", name: "Loco Loco", artist: "Gordo", plays: 36 },
+      { id: "35bkJJqrUSW3Wb2GY3noGi", name: "K.F.T.N", artist: "LEX", plays: 32 },
+      { id: "0cM52OXovo6ygzr4kLtUie", name: "Most Precious Love (Extended Mix)", artist: "Sam Divine", plays: 32 },
+      { id: "0YEHvnnW62VOWRYhS3EXUm", name: "Apocalypse (Indie Version)", artist: "Pete Tong", plays: 31 },
+    ],
+
+    topArtists: [
+      { name: "Feel In'", hours: 14.7 }, { name: "DarkMatters -GR", hours: 8.9 }, { name: "LEX", hours: 6.2 },
+      { name: "BICEP", hours: 4.7 }, { name: "Lofi Fruits Music", hours: 4.6 }, { name: "Moby", hours: 3.6 },
+      { name: "Scratch Massive", hours: 3.5 }, { name: "Paul Kalkbrenner", hours: 3.5 }, { name: "Imiskoubria", hours: 3.4 },
+      { name: "Tame Impala", hours: 3.0 },
+    ],
+
+    topAlbums: [
+      { name: "It's Always The Sun", artist: "DarkMatters -GR" }, { name: "MPASTARD0S", artist: "LEX" },
+      { name: "Anoigei I Skini", artist: "Feel In'" }, { name: "Ef Tou X", artist: "Feel In'" },
+      { name: "Kinesphere", artist: "Solomun" }, { name: "You Are My High", artist: "MAXI MERAKI" },
+      { name: "Air / Lemonder / Viper", artist: "BICEP" }, { name: "Ta Paidia Tis Skonis", artist: "Ethismos" },
+      { name: "Sexy Magic", artist: "CA7RIEL & Paco Amoroso" }, { name: "Baby", artist: "ATANA" },
+    ],
+
+    records: [
+      { label: "Biggest day", value: "4.8 h", sub: "Oct 13" },
+      { label: "Longest streak", value: "34 days", sub: "so far" },
+      { label: "New artists", value: "277", sub: "and counting", highlight: true },
+      { label: "Unique tracks", value: "4,638", sub: "1,821 artists" },
+    ],
+
+    // το Wrapped 2026 θα έρθει με το επόμενο export (Wrapped2026.json)
+    wrapped: null,
+
+    podcasts: {
+      totalHoursAllTime: 67.5,
+      shows: [
+        { name: "El Sombrero stories", hours: 14.2 },
+        { name: "Σκληρές αλήθειες", hours: 13.0 },
+        { name: "Αυτά Είναι", hours: 1.2 },
+        { name: "Ellinofreneia", hours: 0.6 },
+      ],
+    },
+
+    inferences: {
+      highlighted: ["Indie music fan", "International traveler"],
+      other: ["Concert goer", "Food & Drink", "Business & Finance", "Action gamer", "Cat owner 🐈", "Mid-market car buyer", "Bottled water buyer 💧"],
+    },
+  },
   2025: {
     year: 2025,
+    source: { type: "export", note: "From your Spotify export · Jan 1 – Dec 31, 2025 · final" },
 
     kpis: {
       topTrack: { name: "Everyday", artist: "Celeste", plays: 62 },
@@ -127,13 +256,8 @@ export const spotifyByYear = {
     ],
 
     // από το Wrapped2025.json του export (υπάρχει μόνο για ορισμένες χρονιές)
-    wrapped: {
-      listeningAge: 58,
-      club: "Full Charge Crew",
-      role: "Scout",
-      genresExplored: 264,
-      topFanPct: 11,
-    },
+    wrapped: { listeningAge: 58, decade: "early 80s", club: "Full Charge Crew", role: "Scout", clubPct: 20, topFanPct: 11, topArtist: "your #1 artist",
+      minutes: 14316, days: 278, streak: 35, discovered: 348, genres: 264, artists: 1230, nightPct: 35, partyPct: 65 },
 
     podcasts: {
       totalHoursAllTime: 67.5,

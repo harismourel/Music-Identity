@@ -16,6 +16,8 @@ import HeatmapChart from "../components/charts/HeatmapChart";
 import TopListPanel from "../components/spotify/TopListPanel";
 import SpotifyBottomPlayer from "../components/top-tracks/SpotifyBottomPlayer";
 import { spotifyByYear } from "../data/spotifyMock";
+import WrappedSlider from "../components/spotify/WrappedSlider";
+import { NowPlaying, Equalizer } from "../components/spotify/NowPlaying";
 
 function SpotifyDashboard({ year }) {
   const d = spotifyByYear[year];
@@ -23,18 +25,43 @@ function SpotifyDashboard({ year }) {
 
   if (!d) return <Panel title={`No data for ${year}`} />;
 
-  const { kpis } = d;
+  const { kpis, source } = d;
+  const isLive = source?.type === "live";
+  // κάρτες που βγαίνουν μόνο από το export: στη live χρονιά δείχνουν μέχρι το τελευταίο export
+  const exportTag = isLive ? <Pill variant="gray">export · until {source.exportUntil}</Pill> : null;
+  const exportClass = isLive ? "panel--export" : "";
   const playTrack = (track) => setActiveTrack((cur) => (cur?.id === track.id ? null : track));
 
   return (
     <div className="spotify-dashboard">
+      {isLive ? (
+        <div className="data-status is-live">
+          <span className="live-dot" /> Live from Spotify · last sync <b>{source.lastSync}</b> · {source.plays} plays recorded
+          <button type="button" className="data-status__refresh">↻ Sync now</button>
+        </div>
+      ) : (
+        <div className="data-status">📦 {source?.note}</div>
+      )}
+
+      {isLive && (
+        <div className="dash-grid dash-grid--live">
+          <NowPlaying track={d.live.nowPlaying} status={d.live.nowPlaying.status} />
+          <Panel icon={Icon.clock} title="Recently Played" extra="live">
+            <RankList items={d.live.recent.map((t, i) => ({ key: i, name: t.name, sub: t.artist, value: <span className="text-muted-soft">{t.ago}</span> }))} />
+          </Panel>
+          <Panel icon={Icon.fire} title="On Repeat" extra="last 4 weeks">
+            <RankList items={d.live.onRepeat.map((t, i) => ({ key: i, rank: i + 1, name: t.name, sub: t.artist }))} />
+          </Panel>
+        </div>
+      )}
+
       {/* KPI */}
       <div className="dash-grid dash-grid--4">
         <StatCard
           icon={Icon.note}
           label="Top Track"
           value={`${kpis.topTrack.artist} - ${kpis.topTrack.name}`}
-          sub={`${kpis.topTrack.plays} plays`}
+          sub={`${kpis.topTrack.plays} plays${isLive ? " · so far" : ""}`}
           cover={kpis.topTrack.name}
           action="play"
           onAction={() => playTrack(d.topTracks[0])}
@@ -49,9 +76,9 @@ function SpotifyDashboard({ year }) {
         />
         <StatCard
           icon={Icon.clock}
-          label="Minutes Played"
+          label={isLive ? "Minutes Played · est." : "Minutes Played"}
           value={kpis.minutes.total.toLocaleString()}
-          change={{ value: `${kpis.minutes.changePct}%`, note: `vs ${year - 1}` }}
+          change={{ value: `${kpis.minutes.changePct}%`, note: isLive ? `vs same date ${year - 1}` : `vs ${year - 1}` }}
           chart={<Sparkline values={d.monthly.map((m) => m.minutes)} />}
         />
         <StatCard
@@ -66,7 +93,7 @@ function SpotifyDashboard({ year }) {
 
       {/* Γραφήματα */}
       <div className="dash-grid dash-grid--wide">
-        <Panel icon={Icon.bars} title="Listening Activity" extra="minutes / month">
+        <Panel icon={Icon.bars} title="Listening Activity" extra={isLive ? <span className="live-tag"><Equalizer />updating</span> : "minutes / month"}>
           <ListeningOverTimeChart data={d.monthly} height={300} />
         </Panel>
         <Panel icon={Icon.dna} title="Your Listening DNA">
@@ -75,14 +102,14 @@ function SpotifyDashboard({ year }) {
         <Panel icon={Icon.genre} title="Genre Distribution">
           <DonutChart data={d.genres} centerTitle={year} centerSub={`${d.totalGenres} genres`} />
           <Insight>
-            Genres from your <b>playlists</b> + Spotify API
+            {isLive ? <>Genres from <b>Spotify API</b> · approximate</> : <>Genres from your <b>playlists</b> + Spotify API</>}
           </Insight>
         </Panel>
       </div>
 
       {/* Πότε ακούς / obsessions / skipped */}
       <div className="dash-grid dash-grid--wide">
-        <Panel icon={Icon.heat} title="When You Listen" extra="hour × weekday">
+        <Panel icon={Icon.heat} title="When You Listen" extra={isLive ? <span className="live-tag"><span className="live-dot" />live</span> : "hour × weekday"}>
           <HeatmapChart data={d.heatmap} />
           <Insight>
             🚇 <b>Commuter:</b> {d.commuterPct}% of your listening happens 07–10 &amp; 17–20
@@ -97,7 +124,7 @@ function SpotifyDashboard({ year }) {
             }))}
           />
         </Panel>
-        <Panel icon={Icon.skip} title="Always Skipped" extra="skip rate">
+        <Panel icon={Icon.skip} title="Always Skipped" extra={exportTag || "skip rate"} className={exportClass}>
           <RankList
             items={d.skipped.map((s) => ({
               name: s.name,
@@ -139,23 +166,21 @@ function SpotifyDashboard({ year }) {
 
       {/* Wrapped / podcasts / inferences */}
       <div className="dash-grid dash-grid--3">
-        {d.wrapped && (
-          <Panel icon={Icon.star} title={`Spotify Wrapped ${year}`} extra={<Pill>official</Pill>}>
-            <MiniStats
-              items={[
-                { label: "Listening age", value: d.wrapped.listeningAge },
-                { label: "Club", value: d.wrapped.club, sub: `Role: ${d.wrapped.role}`, small: true },
-                { label: "Genres explored", value: d.wrapped.genresExplored },
-                { label: "Top fan of top artist", value: `Top ${d.wrapped.topFanPct}%` },
-              ]}
-            />
+        {!d.wrapped && (
+          <Panel icon={Icon.star} title={`Spotify Wrapped ${year}`} extra={<Pill variant="gray">not yet</Pill>} className="panel--export">
+            <div className="wrapped-soon">
+              <div className="wrapped-soon__big">🎁</div>
+              <div>Your official Wrapped {year} arrives with your <b>next Spotify export</b>.</div>
+              <div className="text-muted-soft">Request it from Spotify → Privacy → Download your data</div>
+            </div>
           </Panel>
         )}
-        <Panel icon={Icon.mic} title="Podcasts">
+        {d.wrapped && <WrappedSlider year={year} w={d.wrapped} />}
+        <Panel icon={Icon.mic} title="Podcasts" extra={exportTag} className={exportClass}>
           <BarList items={d.podcasts.shows.map((s) => ({ label: s.name, value: s.hours, display: `${s.hours} h` }))} />
           <div className="text-muted-soft">{d.podcasts.totalHoursAllTime} hours of podcasts all-time</div>
         </Panel>
-        <Panel icon={Icon.eye} title="What Spotify Thinks You Are">
+        <Panel icon={Icon.eye} title="What Spotify Thinks You Are" extra={exportTag} className={exportClass}>
           <div className="pills">
             {d.inferences.highlighted.map((t) => (
               <Pill key={t} variant="purple">{t}</Pill>

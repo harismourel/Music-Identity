@@ -18,8 +18,8 @@ function StatCard({ icon, label, value, sub, change, cover, chart, action, onAct
       </div>
       <div className={`stat-card__value stat-card__value--${cover ? "md" : size}`}>{value}</div>
       {change && (
-        <div className="stat-card__change">
-          ↑ {change.value} {change.note && <span>{change.note}</span>}
+        <div className={`stat-card__change${String(change.value).startsWith("-") ? " is-down" : ""}`}>
+          {String(change.value).startsWith("-") ? `↓ ${String(change.value).slice(1)}` : `↑ ${change.value}`} {change.note && <span>{change.note}</span>}
         </div>
       )}
       {sub && <div className="stat-card__sub">{sub}</div>}

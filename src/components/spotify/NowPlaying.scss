@@ -1,0 +1,60 @@
+.now-playing {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  background: radial-gradient(120% 140% at 0% 0%, rgba(30, 215, 96, 0.18), transparent 60%), $card-bg;
+  border-color: rgba(30, 215, 96, 0.35) !important;
+}
+.now-playing__cover {
+  flex: 0 0 150px;
+  height: 150px;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+.now-playing__body { flex: 1; min-width: 0; }
+.now-playing__label {
+  display: flex; align-items: center; gap: 8px;
+  color: $spotify-green; font-size: 12px; font-weight: 700; letter-spacing: 0.12em;
+}
+.now-playing__title { margin-top: 10px; font-size: 26px; font-weight: 800; color: #fff; line-height: 1.15; }
+.now-playing__artist { margin-top: 4px; color: $text-secondary; font-size: 15px; span { opacity: 0.8; } }
+.now-playing__bar {
+  margin-top: 18px; height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); overflow: hidden;
+  span { display: block; height: 100%; background: $spotify-green; border-radius: 99px; }
+}
+.now-playing__times {
+  display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: $text-secondary;
+}
+.now-playing__device { color: $spotify-green; }
+
+.eq {
+  display: inline-flex; align-items: flex-end; gap: 2px; height: 12px;
+  i { width: 3px; background: $spotify-green; border-radius: 1px; animation: eq 1s ease-in-out infinite; }
+  i:nth-child(1) { height: 60%; animation-delay: -0.2s; }
+  i:nth-child(2) { height: 100%; animation-delay: -0.5s; }
+  i:nth-child(3) { height: 40%; animation-delay: -0.1s; }
+  i:nth-child(4) { height: 80%; animation-delay: -0.7s; }
+}
+@keyframes eq { 50% { transform: scaleY(0.35); } }
+.now-playing__cover { position: relative; }
+.now-playing__overlay {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 12px;
+  background: rgba(0, 0, 0, 0.45); color: #fff; font-size: 34px; letter-spacing: -4px;
+}
+.eq.is-paused i { animation: none; height: 25% !important; background: #9aa4b2; }
+.now-playing.is-paused {
+  background: radial-gradient(120% 140% at 0% 0%, rgba(154, 164, 178, 0.14), transparent 60%), $card-bg;
+  border-color: rgba(154, 164, 178, 0.3) !important;
+  .now-playing__label, .now-playing__device { color: #9aa4b2; }
+  .now-playing__bar span { background: #9aa4b2; }
+}
+.now-playing.is-idle {
+  background: $card-bg;
+  border-color: $border !important;
+  .now-playing__label { color: #9aa4b2; }
+  .now-playing__cover { filter: grayscale(0.7) brightness(0.7); }
+  .now-playing__title { color: #cfd6df; }
+}
+.now-playing__clock { font-size: 14px; }
+.now-playing__idle { margin-top: 16px; font-size: 13px; color: #cfd6df; }
+.now-playing__hint { margin-top: 8px; color: $text-secondary; font-size: 12px; }
