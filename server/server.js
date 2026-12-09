@@ -1,0 +1,158 @@
+import path from "path";
+import { fileURLToPath } from "url";
+import dotenv from "dotenv";
+import express from "express";
+import cors from "cors";
+import { createDiscogsAuth } from "./discogsAuth.js";
+import { buildSummary } from "./discogsStats.js";
+
+// Το .env διαβάζεται από τον φάκελο του project, από όπου κι αν τρέξει ο server
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.join(__dirname, "..", ".env") });
+
+const PORT = process.env.PORT || 3000;
+const API = process.env.DISCOGS_API_URL || "https://api.discogs.com";
+const SITE = process.env.DISCOGS_SITE_URL || "https://www.discogs.com";
+
+const auth = createDiscogsAuth({
+  apiUrl: API,
+  siteUrl: SITE,
+  callbackUrl: `http://localhost:${PORT}/auth/discogs/callback`,
+});
+
+const app = express();
+app.use(cors());
+
+// ---------- Κλήσεις στο Discogs ----------
+
+async function discogs(urlPath) {
+  const url = `${API}${urlPath}`;
+  const res = await fetch(url, { headers: auth.headersFor(url) });
+  if (!res.ok) {
+    const body = await res.text();
+    throw Object.assign(new Error(`Discogs ${res.status} on ${urlPath}: ${body.slice(0, 200)}`), { status: res.status });
+  }
+  return res.json();
+}
+
+const withPage = (urlPath, page) => `${urlPath}${urlPath.includes("?") ? "&" : "?"}per_page=100&page=${page}`;
+
+// Κατεβάζει τις υπόλοιπες σελίδες, όταν η πρώτη έχει ήδη έρθει
+async function restOfPages(urlPath, key, firstPage) {
+  const items = [...(firstPage[key] || [])];
+  const pages = firstPage.pagination?.pages || 1;
+  for (let page = 2; page <= pages; page += 1) {
+    const data = await discogs(withPage(urlPath, page));
+    items.push(...(data[key] || []));
+  }
+  return items;
+}
+
+let username = process.env.DISCOGS_USERNAME || null;
+async function getUsername() {
+  if (!username) username = (await discogs("/oauth/identity")).username;
+  return username;
+}
+
+// ---------- Cache ----------
+// Σε κάθε φόρτωση ζητάμε μόνο την 1η σελίδα συλλογής + wantlist (2 κλήσεις).
+// Αν το πλήθος και ο πιο πρόσφατος δίσκος είναι ίδια με πριν, απαντάμε από την cache·
+// αλλιώς ξανακατεβάζουμε τα πάντα. Έτσι μια αλλαγή στο Discogs φαίνεται αμέσως.
+let cache = { fingerprint: null, data: null };
+let valueCache = { at: 0, value: null };
+const VALUE_CACHE_MS = 30 * 60 * 1000; // η αξία συλλογής αλλάζει αργά
+
+const fingerprintOf = (col, wants) =>
+  [col.pagination?.items, col.releases?.[0]?.instance_id, wants.pagination?.items, wants.wants?.[0]?.id].join("|");
+
+async function collectionValue(user) {
+  if (Date.now() - valueCache.at < VALUE_CACHE_MS) return valueCache.value;
+  const value = await discogs(`/users/${user}/collection/value`).catch((e) => {
+    console.warn("Collection value unavailable:", e.message);
+    return null;
+  });
+  valueCache = { at: Date.now(), value };
+  return value;
+}
+
+async function loadSummary(force) {
+  const user = encodeURIComponent(await getUsername());
+  const colPath = `/users/${user}/collection/folders/0/releases?sort=added&sort_order=desc`;
+  const wantsPath = `/users/${user}/wants?sort=added&sort_order=desc`;
+
+  const [colFirst, wantsFirst] = await Promise.all([discogs(withPage(colPath, 1)), discogs(withPage(wantsPath, 1))]);
+  const fingerprint = fingerprintOf(colFirst, wantsFirst);
+
+  if (!force && cache.data && cache.fingerprint === fingerprint) return cache.data;
+
+  const [releases, wants, value] = await Promise.all([
+    restOfPages(colPath, "releases", colFirst),
+    restOfPages(wantsPath, "wants", wantsFirst),
+    collectionValue(user),
+  ]);
+  const data = buildSummary({ username: decodeURIComponent(user), releases, wants, value });
+  cache = { fingerprint, data };
+  console.log(`Discogs: loaded ${data.totalRecords} records, ${data.totalWantlist} wants`);
+  return data;
+}
+
+// ---------- Routes ----------
+
+app.get("/", (req, res) => {
+  res.json({ message: "Music Dashboard API is running.", discogs: auth.mode() || "not connected" });
+});
+
+// Όλα τα δεδομένα της σελίδας Discogs. ?refresh=1 για πλήρη επαναφόρτωση.
+app.get("/api/discogs/summary", async (req, res) => {
+  try {
+    res.json(await loadSummary(Boolean(req.query.refresh)));
+  } catch (error) {
+    console.error(error.message);
+    res.status(error.status === 401 ? 401 : 502).json({ error: error.message });
+  }
+});
+
+// Συμβατότητα με τον παλιό κώδικα: μόνο τα δύο νούμερα
+app.get("/api/discogs/stats", async (req, res) => {
+  try {
+    const d = await loadSummary(false);
+    res.json({ username: d.username, totalRecords: d.totalRecords, totalWantlist: d.totalWantlist });
+  } catch (error) {
+    res.status(error.status === 401 ? 401 : 502).json({ error: error.message });
+  }
+});
+
+// OAuth login: ανοίγεις αυτό το URL στον browser μία φορά
+app.get("/auth/discogs", async (req, res) => {
+  try {
+    res.redirect(await auth.startLogin());
+  } catch (error) {
+    console.error(error.message);
+    res.status(error.status || 500).json({ error: error.message });
+  }
+});
+
+app.get("/auth/discogs/callback", async (req, res) => {
+  try {
+    await auth.finishLogin(req.query.oauth_token, req.query.oauth_verifier);
+    username = null;
+    cache = { fingerprint: null, data: null };
+    res.send(`<html><body style="background:#0b0f14;color:#fff;font-family:Arial;display:flex;align-items:center;justify-content:center;height:100vh">
+      <div style="text-align:center"><h1>Discogs Connected</h1><p>You can close this window.</p></div></body></html>`);
+  } catch (error) {
+    console.error(error.message);
+    res.status(error.status || 500).json({ error: error.message });
+  }
+});
+
+app.get("/auth/discogs/logout", (req, res) => {
+  auth.logout();
+  username = null;
+  cache = { fingerprint: null, data: null };
+  res.json({ message: "Discogs disconnected successfully." });
+});
+
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+  console.log(`Discogs: ${auth.mode() || "not connected, open http://localhost:" + PORT + "/auth/discogs"}`);
+});

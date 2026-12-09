@@ -1,0 +1,276 @@
+/* ---------- Panel ---------- */
+.panel {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  padding: 20px;
+  border-radius: $radius;
+  border: 1px solid $border;
+  background: linear-gradient(180deg, $card-bg-2, $card-bg);
+}
+
+.panel__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-size: 19px;
+  font-weight: 600;
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.panel__extra {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: #c9d1d9;
+}
+
+.see-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #c9d1d9;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    color: $spotify-green;
+  }
+}
+
+/* ---------- RankList ---------- */
+.rank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+
+.rank-list__row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 6px;
+  margin: 0 -6px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font-size: 14px;
+
+  &.is-clickable {
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+  }
+
+  &.is-active {
+    background: rgba(30, 215, 96, 0.1);
+  }
+}
+
+.rank-list__rank {
+  min-width: 18px;
+  text-align: center;
+  color: #e5e9ee;
+  flex-shrink: 0;
+}
+
+.rank-list__thumb {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 6px;
+
+  &.is-round {
+    border-radius: 50%;
+  }
+}
+
+.rank-list__name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  small {
+    display: block;
+    margin-top: 2px;
+    font-size: 12px;
+    color: $text-secondary;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.rank-list__value {
+  white-space: nowrap;
+  color: #e5e9ee;
+}
+
+/* ---------- BarList ---------- */
+.bar-list__row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 11px;
+  font-size: 13px;
+}
+
+.bar-list__label {
+  width: 130px;
+  flex-shrink: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.bar-list__track {
+  flex: 1;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #1f2833;
+}
+
+.bar-list__fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+
+  &--green {
+    background: linear-gradient(90deg, #19b954, $spotify-green);
+  }
+
+  &--purple {
+    background: linear-gradient(90deg, #6d28d9, #a78bfa);
+  }
+}
+
+.bar-list__num {
+  width: 52px;
+  text-align: right;
+  color: #e5e9ee;
+}
+
+/* ---------- MiniStats ---------- */
+.mini-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 16px;
+}
+
+.mini-stats__label {
+  font-size: 13px;
+  color: $text-secondary;
+}
+
+.mini-stats__value {
+  margin-top: 4px;
+  font-size: 22px;
+  font-weight: 800;
+
+  &.is-highlight {
+    color: $spotify-green;
+  }
+
+  &.is-small {
+    font-size: 16px;
+  }
+}
+
+.mini-stats__sub {
+  font-size: 14px;
+  color: $text-secondary;
+}
+
+/* ---------- Insight / Pill ---------- */
+.insight {
+  margin-top: 14px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(30, 215, 96, 0.25);
+  background: rgba(30, 215, 96, 0.08);
+  font-size: 14px;
+  color: #c9d1d9;
+
+  b {
+    color: $spotify-green;
+  }
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &--green {
+    color: $spotify-green;
+    background: rgba(30, 215, 96, 0.15);
+    border-color: rgba(30, 215, 96, 0.35);
+  }
+
+  &--purple {
+    color: #c4b5fd;
+    background: rgba(139, 92, 246, 0.15);
+    border-color: rgba(139, 92, 246, 0.4);
+  }
+
+  &--gray {
+    color: #c9d1d9;
+    background: #1f2833;
+    border-color: #2a3441;
+  }
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- Χρώματα κειμένου ---------- */
+.text-green-strong {
+  color: $spotify-green;
+  font-weight: 700;
+}
+
+.text-red-strong {
+  color: #f87171;
+  font-weight: 700;
+}
+
+.text-orange-strong {
+  color: #f97316;
+  font-weight: 700;
+}
+
+.text-cyan-strong {
+  color: #22d3ee;
+  font-weight: 700;
+}
+
+.text-muted-soft {
+  color: $text-secondary;
+}

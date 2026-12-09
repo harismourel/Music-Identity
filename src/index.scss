@@ -1,0 +1,146 @@
+@use './typography' as *;
+
+/* Inter: τα τοπικά αρχεία καλύπτουν 300–600, το Google Fonts (index.html) τα 700–800 */
+@font-face { font-family: "Inter"; src: url("./assets/fonts/Inter-Light.ttf") format("truetype"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("./assets/fonts/Inter-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("./assets/fonts/Inter-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("./assets/fonts/Inter-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: $primary-bg;
+  color: $text-primary;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+button,
+select {
+  font-family: inherit;
+}
+
+li {
+  list-style: none;
+}
+
+ul,
+ol {
+  padding: 0;
+}
+
+/* ---------- Layout ---------- */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app__main {
+  flex: 1;
+  min-width: 0;
+  padding: 24px 24px 32px;
+}
+
+/* ---------- Πλέγματα για τις σελίδες ---------- */
+.dash-grid {
+  display: grid;
+  gap: 16px;
+
+  & + & {
+    margin-top: 16px;
+  }
+
+  &--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  &--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  &--wide { grid-template-columns: 1.55fr 1fr 1fr; }
+  &--2-1 { grid-template-columns: 2fr 1fr; }
+  &--lists { grid-template-columns: 1fr 1fr 1fr 0.95fr; }
+}
+
+.dash-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 1400px) {
+  .dash-grid--4,
+  .dash-grid--lists {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dash-grid--wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > :first-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .dash-grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > :last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@media (max-width: 1100px) {
+  .dash-grid--2-1 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .app__main {
+    padding: 16px 12px 110px;
+  }
+
+  .dash-grid--4,
+  .dash-grid--3,
+  .dash-grid--wide,
+  .dash-grid--lists {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Ένδειξη αν η σελίδα δείχνει live ή sample δεδομένα */
+.data-status {
+  margin: -8px 0 16px;
+  font-size: 13px;
+  color: $text-secondary;
+
+  &.is-live {
+    color: $spotify-green;
+  }
+
+  b {
+    color: $text-primary;
+  }
+
+  code {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: #1f2833;
+    color: #e5e9ee;
+  }
+}
+
+.data-status__refresh {
+  margin-left: 8px;
+  padding: 2px 10px;
+  border: 1px solid $border;
+  border-radius: 999px;
+  background: $card-bg;
+  color: #e5e9ee;
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover {
+    border-color: $spotify-green;
+  }
+}

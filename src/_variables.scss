@@ -1,0 +1,35 @@
+// Χρώματα
+$primary-bg: #0b0f14;
+$sidebar-bg: #0e1319;
+$card-bg: #121820;
+$card-bg-2: #161d26;
+$border: #1f2833;
+$text-primary: #f2f5f7;
+$text-secondary: #9aa5b1;
+$spotify-green: #1ed760;
+$spotify-green-dark: #19b954;
+$purple: #8b5cf6;
+$discogs-orange: #ff9900;
+$beatport-blue: #0066ff;
+
+// παλιά ονόματα, κρατιούνται για συμβατότητα
+$secondary-bg: $card-bg-2;
+$dark-bg: $card-bg;
+
+$radius: 16px;
+
+/*CONTAINER*/
+$containerWidth: 1278px;
+$containerMediumSmallWidth: 848px;
+$containerSmallWidth: 634px;
+$gutter: 12px;
+$row-gutter: -12px;
+$mobile-gutter: 32px;
+$mobile-row-gutter: -32px;
+
+// Breakpoints
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;

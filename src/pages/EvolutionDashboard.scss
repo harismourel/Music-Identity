@@ -1,0 +1,80 @@
+.evo-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 44px;
+}
+
+.evo-hero__num {
+  font-size: 50px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+
+  &.is-highlight {
+    color: $spotify-green;
+  }
+}
+
+.evo-hero__label {
+  margin-top: 2px;
+  font-size: 14px;
+  color: $text-secondary;
+}
+
+.evo-eras {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+
+  @media (max-width: 1200px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.evo-era {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 16px 16px 20px;
+  border: 1px solid $border;
+  border-radius: 14px;
+  background: #0f141b;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--accent, #{$spotify-green});
+  }
+}
+
+.evo-era__years {
+  font-size: 13px;
+  font-weight: 600;
+  color: $text-secondary;
+}
+
+.evo-era__title {
+  margin: 6px 0 10px;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.evo-era__who {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #c9d1d9;
+}
+
+@media (max-width: 767px) {
+  .evo-hero__num {
+    font-size: 34px;
+  }
+}
