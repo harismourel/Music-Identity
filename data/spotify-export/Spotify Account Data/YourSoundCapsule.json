@@ -1,0 +1,812 @@
+{
+  "stats" : [ {
+    "date" : "2026-11-30",
+    "streamCount" : 0,
+    "secondsPlayed" : 13199,
+    "topTracks" : [ {
+      "name" : "I Ptosi",
+      "streamCount" : 6,
+      "secondsPlayed" : 1179
+    }, {
+      "name" : "Ta Paidia Tis Skonis",
+      "streamCount" : 4,
+      "secondsPlayed" : 619
+    }, {
+      "name" : "O Ellinas Poy Eheis Synithisei",
+      "streamCount" : 3,
+      "secondsPlayed" : 713
+    }, {
+      "name" : "Se Skoteiniasan Na Maratheis",
+      "streamCount" : 3,
+      "secondsPlayed" : 810
+    }, {
+      "name" : "Starting From Zero (feat. Michael McDonald) [From GTAVI: Original Score]",
+      "streamCount" : 2,
+      "secondsPlayed" : 367
+    }, {
+      "name" : "Ghost Dance",
+      "streamCount" : 2,
+      "secondsPlayed" : 363
+    }, {
+      "name" : "Hip Hop Hooligans",
+      "streamCount" : 2,
+      "secondsPlayed" : 230
+    }, {
+      "name" : "The Boss - Extended Mix",
+      "streamCount" : 2,
+      "secondsPlayed" : 212
+    }, {
+      "name" : "I Methodos Toy Prokrousti",
+      "streamCount" : 2,
+      "secondsPlayed" : 211
+    }, {
+      "name" : "I Gefsi Toy Menous",
+      "streamCount" : 2,
+      "secondsPlayed" : 153
+    } ],
+    "topArtists" : [ {
+      "name" : "Terror X Crew",
+      "streamCount" : 18,
+      "secondsPlayed" : 2978
+    }, {
+      "name" : "Goin' Through",
+      "streamCount" : 6,
+      "secondsPlayed" : 1179
+    }, {
+      "name" : "Feel In'",
+      "streamCount" : 4,
+      "secondsPlayed" : 1073
+    }, {
+      "name" : "Ethismos",
+      "streamCount" : 4,
+      "secondsPlayed" : 619
+    }, {
+      "name" : "DarkMatters -GR",
+      "streamCount" : 3,
+      "secondsPlayed" : 641
+    }, {
+      "name" : "Imiskoubria",
+      "streamCount" : 6,
+      "secondsPlayed" : 1179
+    }, {
+      "name" : "Melow",
+      "streamCount" : 4,
+      "secondsPlayed" : 619
+    }, {
+      "name" : "GHEIST",
+      "streamCount" : 2,
+      "secondsPlayed" : 395
+    }, {
+      "name" : "Justice",
+      "streamCount" : 2,
+      "secondsPlayed" : 367
+    }, {
+      "name" : "Brunello",
+      "streamCount" : 2,
+      "secondsPlayed" : 363
+    } ],
+    "topGenres" : [ ]
+  }, {
+    "date" : "2026-11-23",
+    "streamCount" : 0,
+    "secondsPlayed" : 18213,
+    "topTracks" : [ {
+      "name" : "K.F.T.N",
+      "streamCount" : 4,
+      "secondsPlayed" : 822
+    }, {
+      "name" : "DRAKOS",
+      "streamCount" : 4,
+      "secondsPlayed" : 694
+    }, {
+      "name" : "GANGSTER",
+      "streamCount" : 4,
+      "secondsPlayed" : 669
+    }, {
+      "name" : "NERAIDA",
+      "streamCount" : 4,
+      "secondsPlayed" : 650
+    }, {
+      "name" : "It's Always The Sun",
+      "streamCount" : 3,
+      "secondsPlayed" : 901
+    }, {
+      "name" : "Ta Paidia Tis Skonis",
+      "streamCount" : 3,
+      "secondsPlayed" : 674
+    }, {
+      "name" : "peace u need",
+      "streamCount" : 3,
+      "secondsPlayed" : 588
+    }, {
+      "name" : "It's Always The Sun (Antonis Kanakis Rework)",
+      "streamCount" : 3,
+      "secondsPlayed" : 536
+    }, {
+      "name" : "Rising Desire",
+      "streamCount" : 3,
+      "secondsPlayed" : 493
+    }, {
+      "name" : "Nicole Kidman",
+      "streamCount" : 3,
+      "secondsPlayed" : 469
+    } ],
+    "topArtists" : [ {
+      "name" : "Feel In'",
+      "streamCount" : 24,
+      "secondsPlayed" : 4888
+    }, {
+      "name" : "LEX",
+      "streamCount" : 19,
+      "secondsPlayed" : 3341
+    }, {
+      "name" : "DarkMatters -GR",
+      "streamCount" : 9,
+      "secondsPlayed" : 1930
+    }, {
+      "name" : "Dof Twogee",
+      "streamCount" : 14,
+      "secondsPlayed" : 2340
+    }, {
+      "name" : "Alex F",
+      "streamCount" : 9,
+      "secondsPlayed" : 1930
+    }, {
+      "name" : "Fred again..",
+      "streamCount" : 4,
+      "secondsPlayed" : 676
+    }, {
+      "name" : "Tame Impala",
+      "streamCount" : 3,
+      "secondsPlayed" : 779
+    }, {
+      "name" : "Ethismos",
+      "streamCount" : 3,
+      "secondsPlayed" : 674
+    }, {
+      "name" : "Scratch Massive",
+      "streamCount" : 3,
+      "secondsPlayed" : 601
+    }, {
+      "name" : "ADÉLA",
+      "streamCount" : 3,
+      "secondsPlayed" : 469
+    } ],
+    "topGenres" : [ ]
+  }, {
+    "date" : "2026-11-16",
+    "streamCount" : 0,
+    "secondsPlayed" : 33834,
+    "topTracks" : [ {
+      "name" : "Ta Paidia Tis Skonis",
+      "streamCount" : 30,
+      "secondsPlayed" : 5006
+    }, {
+      "name" : "NERAIDA",
+      "streamCount" : 17,
+      "secondsPlayed" : 2746
+    }, {
+      "name" : "K.F.T.N",
+      "streamCount" : 13,
+      "secondsPlayed" : 2709
+    }, {
+      "name" : "DRAKOS",
+      "streamCount" : 12,
+      "secondsPlayed" : 2205
+    }, {
+      "name" : "GANGSTER",
+      "streamCount" : 7,
+      "secondsPlayed" : 604
+    }, {
+      "name" : "Nicole Kidman",
+      "streamCount" : 5,
+      "secondsPlayed" : 677
+    }, {
+      "name" : "It's Always The Sun",
+      "streamCount" : 4,
+      "secondsPlayed" : 874
+    }, {
+      "name" : "Blood In Your Eyes (from GTAVI: The Album)",
+      "streamCount" : 4,
+      "secondsPlayed" : 614
+    }, {
+      "name" : "BLACKOUT",
+      "streamCount" : 4,
+      "secondsPlayed" : 472
+    }, {
+      "name" : "Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+      "streamCount" : 4,
+      "secondsPlayed" : 436
+    } ],
+    "topArtists" : [ {
+      "name" : "LEX",
+      "streamCount" : 65,
+      "secondsPlayed" : 10107
+    }, {
+      "name" : "Ethismos",
+      "streamCount" : 34,
+      "secondsPlayed" : 5523
+    }, {
+      "name" : "Dof Twogee",
+      "streamCount" : 44,
+      "secondsPlayed" : 6484
+    }, {
+      "name" : "Melow",
+      "streamCount" : 33,
+      "secondsPlayed" : 5322
+    }, {
+      "name" : "DarkMatters -GR",
+      "streamCount" : 7,
+      "secondsPlayed" : 1470
+    }, {
+      "name" : "Ortiz",
+      "streamCount" : 13,
+      "secondsPlayed" : 2709
+    }, {
+      "name" : "Justice",
+      "streamCount" : 6,
+      "secondsPlayed" : 812
+    }, {
+      "name" : "ADÉLA",
+      "streamCount" : 5,
+      "secondsPlayed" : 677
+    }, {
+      "name" : "Fred again..",
+      "streamCount" : 6,
+      "secondsPlayed" : 1248
+    }, {
+      "name" : "Tove Lo",
+      "streamCount" : 4,
+      "secondsPlayed" : 614
+    } ],
+    "topGenres" : [ ]
+  }, {
+    "date" : "2026-11-09",
+    "streamCount" : 0,
+    "secondsPlayed" : 27749,
+    "topTracks" : [ {
+      "name" : "K.F.T.N",
+      "streamCount" : 15,
+      "secondsPlayed" : 3244
+    }, {
+      "name" : "NERAIDA",
+      "streamCount" : 8,
+      "secondsPlayed" : 1446
+    }, {
+      "name" : "peace u need",
+      "streamCount" : 6,
+      "secondsPlayed" : 1106
+    }, {
+      "name" : "Mi Amor",
+      "streamCount" : 5,
+      "secondsPlayed" : 901
+    }, {
+      "name" : "Nicole Kidman",
+      "streamCount" : 5,
+      "secondsPlayed" : 794
+    }, {
+      "name" : "BLACKOUT",
+      "streamCount" : 5,
+      "secondsPlayed" : 734
+    }, {
+      "name" : "Cover of My Sins",
+      "streamCount" : 4,
+      "secondsPlayed" : 1090
+    }, {
+      "name" : "GENESIS",
+      "streamCount" : 4,
+      "secondsPlayed" : 682
+    }, {
+      "name" : "KITRINA FOTA",
+      "streamCount" : 4,
+      "secondsPlayed" : 538
+    }, {
+      "name" : "It's Always The Sun",
+      "streamCount" : 3,
+      "secondsPlayed" : 935
+    } ],
+    "topArtists" : [ {
+      "name" : "LEX",
+      "streamCount" : 50,
+      "secondsPlayed" : 7936
+    }, {
+      "name" : "Feel In'",
+      "streamCount" : 16,
+      "secondsPlayed" : 3225
+    }, {
+      "name" : "Dof Twogee",
+      "streamCount" : 27,
+      "secondsPlayed" : 3777
+    }, {
+      "name" : "Ortiz",
+      "streamCount" : 15,
+      "secondsPlayed" : 3244
+    }, {
+      "name" : "Fred again..",
+      "streamCount" : 8,
+      "secondsPlayed" : 1329
+    }, {
+      "name" : "DarkMatters -GR",
+      "streamCount" : 6,
+      "secondsPlayed" : 1583
+    }, {
+      "name" : "ARTBAT",
+      "streamCount" : 5,
+      "secondsPlayed" : 901
+    }, {
+      "name" : "ADÉLA",
+      "streamCount" : 5,
+      "secondsPlayed" : 794
+    }, {
+      "name" : "Felix Raphael",
+      "streamCount" : 4,
+      "secondsPlayed" : 1090
+    }, {
+      "name" : "BICEP",
+      "streamCount" : 4,
+      "secondsPlayed" : 680
+    } ],
+    "topGenres" : [ ]
+  }, {
+    "date" : "2026-11-02",
+    "streamCount" : 0,
+    "secondsPlayed" : 34011,
+    "topTracks" : [ {
+      "name" : "Nicole Kidman",
+      "streamCount" : 11,
+      "secondsPlayed" : 2073
+    }, {
+      "name" : "peace u need",
+      "streamCount" : 10,
+      "secondsPlayed" : 2472
+    }, {
+      "name" : "Dog Dribble",
+      "streamCount" : 9,
+      "secondsPlayed" : 2257
+    }, {
+      "name" : "Sexy Magic (from GTAVI: The Album)",
+      "streamCount" : 8,
+      "secondsPlayed" : 1316
+    }, {
+      "name" : "It's Always The Sun",
+      "streamCount" : 5,
+      "secondsPlayed" : 1272
+    }, {
+      "name" : "Eat the Fruit",
+      "streamCount" : 3,
+      "secondsPlayed" : 714
+    }, {
+      "name" : "Flower In A Hurricane (feat. Tame Impala, SZA, King Gizzard & the Lizard Wizard) [From GTAVI: Original Score]",
+      "streamCount" : 3,
+      "secondsPlayed" : 668
+    }, {
+      "name" : "It's My Life",
+      "streamCount" : 3,
+      "secondsPlayed" : 626
+    }, {
+      "name" : "Air",
+      "streamCount" : 3,
+      "secondsPlayed" : 603
+    }, {
+      "name" : "Don't Give Up",
+      "streamCount" : 3,
+      "secondsPlayed" : 587
+    } ],
+    "topArtists" : [ {
+      "name" : "ADÉLA",
+      "streamCount" : 16,
+      "secondsPlayed" : 2520
+    }, {
+      "name" : "Fred again..",
+      "streamCount" : 21,
+      "secondsPlayed" : 4288
+    }, {
+      "name" : "DarkMatters -GR",
+      "streamCount" : 13,
+      "secondsPlayed" : 3090
+    }, {
+      "name" : "BICEP",
+      "streamCount" : 13,
+      "secondsPlayed" : 2480
+    }, {
+      "name" : "Getdown Services",
+      "streamCount" : 9,
+      "secondsPlayed" : 2257
+    }, {
+      "name" : "CA7RIEL & Paco Amoroso",
+      "streamCount" : 8,
+      "secondsPlayed" : 1316
+    }, {
+      "name" : "Tame Impala",
+      "streamCount" : 8,
+      "secondsPlayed" : 1624
+    }, {
+      "name" : "Joy Anonymous",
+      "streamCount" : 10,
+      "secondsPlayed" : 2472
+    }, {
+      "name" : "Alex F",
+      "streamCount" : 9,
+      "secondsPlayed" : 2292
+    }, {
+      "name" : "PinkPantheress",
+      "streamCount" : 8,
+      "secondsPlayed" : 1316
+    } ],
+    "topGenres" : [ ]
+  } ],
+  "highlights" : [ {
+    "date" : "2026-11-29",
+    "highlightType" : "TIME_WELL_SPENT",
+    "timeWellSpentHighlight" : {
+      "dimension" : "album",
+      "items" : [ {
+        "entity" : "MPASTARD0S",
+        "secondsPlayed" : 3336
+      } ]
+    }
+  }, {
+    "date" : "2026-11-29",
+    "highlightType" : "FIRST_TO_DISCOVER",
+    "firstToDiscoverHighlight" : {
+      "entity" : "Starting From Zero (feat. Michael McDonald)",
+      "country" : "GR",
+      "position" : 2116
+    }
+  }, {
+    "date" : "2026-11-22",
+    "highlightType" : "TIME_WELL_SPENT",
+    "timeWellSpentHighlight" : {
+      "dimension" : "album",
+      "items" : [ {
+        "entity" : "MPASTARD0S",
+        "secondsPlayed" : 9329
+      } ]
+    }
+  }, {
+    "date" : "2026-11-22",
+    "highlightType" : "FANS_LIKE_YOU",
+    "fansLikeYouHighlight" : {
+      "entity" : "NERAIDA",
+      "country" : "GR",
+      "position" : 7,
+      "previousPosition" : -1,
+      "numberOfListeners" : 145321
+    }
+  }, {
+    "date" : "2026-11-15",
+    "highlightType" : "TIME_WELL_SPENT",
+    "timeWellSpentHighlight" : {
+      "dimension" : "album",
+      "items" : [ {
+        "entity" : "MPASTARD0S",
+        "secondsPlayed" : 7744
+      } ]
+    }
+  }, {
+    "date" : "2026-11-15",
+    "highlightType" : "YOU_STAND_OUT",
+    "youStandOutHighlight" : {
+      "entity" : "LEX",
+      "country" : "GR",
+      "secondsPlayed" : 7923,
+      "marketAvgSecondsPlayed" : 3600.4019
+    }
+  }, {
+    "date" : "2026-11-08",
+    "highlightType" : "TIME_WELL_SPENT",
+    "timeWellSpentHighlight" : {
+      "dimension" : "album",
+      "items" : [ {
+        "entity" : "ten days",
+        "secondsPlayed" : 2773
+      }, {
+        "entity" : "PRIMA",
+        "secondsPlayed" : 2365
+      }, {
+        "entity" : "Dog Dribble",
+        "secondsPlayed" : 2256
+      } ]
+    }
+  }, {
+    "date" : "2026-11-08",
+    "highlightType" : "UNLIKE_COMBINATION",
+    "unlikeCombinationHighlight" : {
+      "firstEntity" : "SOARR",
+      "secondEntity" : "Dof Twogee"
+    }
+  }, {
+    "date" : "2026-11-01",
+    "highlightType" : "TIME_WELL_SPENT",
+    "timeWellSpentHighlight" : {
+      "dimension" : "era",
+      "items" : [ {
+        "entity" : "2010",
+        "secondsPlayed" : 7028
+      } ]
+    }
+  }, {
+    "date" : "2026-11-01",
+    "highlightType" : "PROPORTION_LISTENING_ENTITY",
+    "proportionListeningHighlight" : {
+      "entity" : "Feel In'",
+      "listeningPercentage" : 25.590010976948406
+    }
+  }, {
+    "date" : "2026-11",
+    "highlightType" : "MONTHLY_RECAP",
+    "monthlyRecapHighlight" : {
+      "totalSecondsPlayed" : 116418,
+      "topTracks" : [ "Ta Paidia Tis Skonis", "K.F.T.N", "NERAIDA", "Nicole Kidman", "peace u need", "DRAKOS", "It's Always The Sun", "Dog Dribble", "Sexy Magic (from GTAVI: The Album)", "GANGSTER" ],
+      "topArtists" : [ "LEX", "Feel In'", "Dof Twogee", "Ethismos", "DarkMatters -GR", "Fred again..", "ADÉLA", "BICEP", "Melow", "Ortiz" ]
+    }
+  }, {
+    "date" : "2026-10-25",
+    "highlightType" : "TIME_WELL_SPENT",
+    "timeWellSpentHighlight" : {
+      "dimension" : "album",
+      "items" : [ {
+        "entity" : "Gas / Ultra / Equarium",
+        "secondsPlayed" : 2661
+      }, {
+        "entity" : "Anoigei I Skini",
+        "secondsPlayed" : 2589
+      }, {
+        "entity" : "Air / Lemonder / Viper",
+        "secondsPlayed" : 1304
+      } ]
+    }
+  }, {
+    "date" : "2026-10-25",
+    "highlightType" : "ON_REPEAT",
+    "onRepeatHighlight" : {
+      "entity" : "Equarium",
+      "streamCount" : 5
+    }
+  }, {
+    "date" : "2026-10-18",
+    "highlightType" : "TIME_WELL_SPENT",
+    "timeWellSpentHighlight" : {
+      "dimension" : "album",
+      "items" : [ {
+        "entity" : "Anoigei I Skini",
+        "secondsPlayed" : 7149
+      }, {
+        "entity" : "Dopamine Chamber",
+        "secondsPlayed" : 5797
+      } ]
+    }
+  }, {
+    "date" : "2026-10-18",
+    "highlightType" : "MILESTONE",
+    "multiEntityMilestoneHighlight" : {
+      "entities" : [ "Feel In'", "Fontaines D.C.", "Active Member", "To Koritsi Tis Vrohis", "Holy Water", "Way Out", "Japan", "Se Skoteiniasan Na Maratheis", "Starburster" ],
+      "milestoneListeningSeconds" : 58454
+    }
+  }, {
+    "date" : "2026-10-11",
+    "highlightType" : "TIME_WELL_SPENT",
+    "timeWellSpentHighlight" : {
+      "dimension" : "album",
+      "items" : [ {
+        "entity" : "Ef Tou X",
+        "secondsPlayed" : 2569
+      }, {
+        "entity" : "Otan Pianw to Mikrofono",
+        "secondsPlayed" : 1545
+      }, {
+        "entity" : "Anoigei I Skini",
+        "secondsPlayed" : 1505
+      } ]
+    }
+  }, {
+    "date" : "2026-10-11",
+    "highlightType" : "STREAKS",
+    "streaksHighlight" : {
+      "entity" : "Optiki Gwnia",
+      "dayStreaks" : 3
+    }
+  }, {
+    "date" : "2026-10-04",
+    "highlightType" : "TIME_WELL_SPENT",
+    "timeWellSpentHighlight" : {
+      "dimension" : "podcast",
+      "items" : [ {
+        "entity" : "Σκληρές αλήθειες",
+        "secondsPlayed" : 5009
+      }, {
+        "entity" : "El Sombrero stories by Stoiximan",
+        "secondsPlayed" : 4865
+      } ]
+    }
+  }, {
+    "date" : "2026-10-04",
+    "highlightType" : "FIRST_TO_DISCOVER",
+    "firstToDiscoverHighlight" : {
+      "entity" : "Air",
+      "country" : "GR",
+      "position" : 2407
+    }
+  }, {
+    "date" : "2026-10",
+    "highlightType" : "MONTHLY_RECAP",
+    "monthlyRecapHighlight" : {
+      "totalSecondsPlayed" : 126567,
+      "topTracks" : [ "Way Out", "To Koritsi Tis Vrohis", "Holy Water", "Sexy Magic (from GTAVI: The Album)", "Air", "Stis Prosefxes Mou", "Viper", "Optiki Gwnia", "Marianne", "Dare Your Move" ],
+      "topArtists" : [ "Feel In'", "Fontaines D.C.", "BICEP", "GHEIST", "RY X", "DarkMatters -GR", "CA7RIEL & Paco Amoroso", "Fred again..", "Active Member", "MAXI MERAKI" ]
+    }
+  }, {
+    "date" : "2026-09-27",
+    "highlightType" : "TIME_WELL_SPENT",
+    "timeWellSpentHighlight" : {
+      "dimension" : "album",
+      "items" : [ {
+        "entity" : "Air / Lemonder / Viper",
+        "secondsPlayed" : 2429
+      }, {
+        "entity" : "It's Always The Sun",
+        "secondsPlayed" : 1208
+      } ]
+    }
+  }, {
+    "date" : "2026-09-27",
+    "highlightType" : "PROPORTION_LISTENING_ENTITY",
+    "proportionListeningHighlight" : {
+      "entity" : "BICEP",
+      "listeningPercentage" : 24.44645732689211
+    }
+  }, {
+    "date" : "2026-09-20",
+    "highlightType" : "TIME_WELL_SPENT",
+    "timeWellSpentHighlight" : {
+      "dimension" : "mood",
+      "items" : [ {
+        "entity" : "upbeat",
+        "secondsPlayed" : 4257
+      }, {
+        "entity" : "chill house",
+        "secondsPlayed" : 3307
+      } ]
+    }
+  }, {
+    "date" : "2026-09-20",
+    "highlightType" : "ON_REPEAT",
+    "onRepeatHighlight" : {
+      "entity" : "Sexy Magic (from GTAVI: The Album)",
+      "streamCount" : 7
+    }
+  }, {
+    "date" : "2026-09-13",
+    "highlightType" : "TIME_WELL_SPENT",
+    "timeWellSpentHighlight" : {
+      "dimension" : "album",
+      "items" : [ {
+        "entity" : "Brothers In Arms",
+        "secondsPlayed" : 823
+      }, {
+        "entity" : "Heads Will Roll",
+        "secondsPlayed" : 697
+      }, {
+        "entity" : "Natural Blues (TECIE)",
+        "secondsPlayed" : 689
+      } ]
+    }
+  }, {
+    "date" : "2026-09-13",
+    "highlightType" : "FIRST_TO_DISCOVER",
+    "firstToDiscoverHighlight" : {
+      "entity" : "In And Out Of Love - Ben Hemsley Extended Remix",
+      "country" : "GR",
+      "position" : 71
+    }
+  }, {
+    "date" : "2026-09-06",
+    "highlightType" : "PROPORTION_LISTENING_ENTITY",
+    "proportionListeningHighlight" : {
+      "entity" : "Summer 2026",
+      "listeningPercentage" : 84.75435816164818
+    }
+  }, {
+    "date" : "2026-09",
+    "highlightType" : "MONTHLY_RECAP",
+    "monthlyRecapHighlight" : {
+      "totalSecondsPlayed" : 86517,
+      "topTracks" : [ "Sexy Magic (from GTAVI: The Album)", "High On Life (feat. Bonn)", "Colors Collide", "Air", "Recall", "Lemonder", "Somebody That I Used To Know (ARTBAT x David Guetta Mix Extended Version) (feat. Gotye & Kimbra)", "To The Sun", "The Girl with the Sun Tattoo", "Losing My Religion - Club Edit" ],
+      "topArtists" : [ "Kyle Dixon & Michael Stein", "Boy Harsher", "BICEP", "Elis M. Feeling", "CA7RIEL & Paco Amoroso", "Grandbrothers", "DarkMatters -GR", "Martin Garrix", "HotLap", "Armin van Buuren" ]
+    }
+  }, {
+    "date" : "2026-08-30",
+    "highlightType" : "FIRST_TO_DISCOVER",
+    "firstToDiscoverHighlight" : {
+      "entity" : "What You Running From",
+      "country" : "GR",
+      "position" : 875
+    }
+  }, {
+    "date" : "2026-08-02",
+    "highlightType" : "UNLIKE_COMBINATION",
+    "unlikeCombinationHighlight" : {
+      "firstEntity" : "Hans Zimmer",
+      "secondEntity" : "Nick Reach Up"
+    }
+  }, {
+    "date" : "2026-07-26",
+    "highlightType" : "PROPORTION_LISTENING_ENTITY",
+    "proportionListeningHighlight" : {
+      "entity" : "Summer 2026",
+      "listeningPercentage" : 92.42239061354192
+    }
+  }, {
+    "date" : "2026-07-19",
+    "highlightType" : "FIRST_TO_DISCOVER",
+    "firstToDiscoverHighlight" : {
+      "entity" : "Hummer",
+      "country" : "GR",
+      "position" : 8904
+    }
+  }, {
+    "date" : "2026-07-12",
+    "highlightType" : "STREAKS",
+    "streaksHighlight" : {
+      "entity" : "The Kids Aren't Alright",
+      "dayStreaks" : 4
+    }
+  }, {
+    "date" : "2026-07-05",
+    "highlightType" : "PROPORTION_LISTENING_ENTITY",
+    "proportionListeningHighlight" : {
+      "entity" : "Summer 2026",
+      "listeningPercentage" : 72.98937784522003
+    }
+  }, {
+    "date" : "2026-06-28",
+    "highlightType" : "PROPORTION_LISTENING_ENTITY",
+    "proportionListeningHighlight" : {
+      "entity" : "Alternative 2025",
+      "listeningPercentage" : 30.703950180108674
+    }
+  }, {
+    "date" : "2026-06-21",
+    "highlightType" : "PROPORTION_LISTENING_ENTITY",
+    "proportionListeningHighlight" : {
+      "entity" : "Alternative 2025",
+      "listeningPercentage" : 48.56495468277945
+    }
+  }, {
+    "date" : "2026-06-14",
+    "highlightType" : "UNLIKE_COMBINATION",
+    "unlikeCombinationHighlight" : {
+      "firstEntity" : "Tripes",
+      "secondEntity" : "Mafia Mike"
+    }
+  }, {
+    "date" : "2026-06-07",
+    "highlightType" : "ON_REPEAT",
+    "onRepeatHighlight" : {
+      "entity" : "Flowers",
+      "streamCount" : 8
+    }
+  }, {
+    "date" : "2026-05-31",
+    "highlightType" : "FIRST_TO_DISCOVER",
+    "firstToDiscoverHighlight" : {
+      "entity" : "Time To Dance (feat. Norma Jean Martine)",
+      "country" : "GR",
+      "position" : 1005
+    }
+  }, {
+    "date" : "2026-05-24",
+    "highlightType" : "PROPORTION_LISTENING_ENTITY",
+    "proportionListeningHighlight" : {
+      "entity" : "Summer 2026",
+      "listeningPercentage" : 49.53871959742801
+    }
+  }, {
+    "date" : "2026-05-17",
+    "highlightType" : "STREAKS",
+    "streaksHighlight" : {
+      "entity" : "Time To Dance (feat. Norma Jean Martine)",
+      "dayStreaks" : 3
+    }
+  } ]
+}

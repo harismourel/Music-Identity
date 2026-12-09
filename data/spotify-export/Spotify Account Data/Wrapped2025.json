@@ -1,0 +1,349 @@
+{
+  "topArtists" : {
+    "topArtistUris" : [ "spotify:artist:3ObDUGvTK5W2QJqBQyIkm1", "spotify:artist:5udXThiZTVoHa4g0GDjgxA", "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ", "spotify:artist:7dGJo4pcD2V6oG8kP0tJRR", "spotify:artist:0rasA5Z5h1ITtHelCpfu9R" ],
+    "numUniqueArtists" : 1230,
+    "topNPercentileFan" : 0.1077317,
+    "topArtistMsPlayed" : 40861346
+  },
+  "topPodcasts" : {
+    "topPodcastsUri" : [ "spotify:show:76s4Q5LZkFTHZynTDMxloy", "spotify:show:4BlZdOOhus9UcAzsdIVmqv", "spotify:show:6vr1soO9vzKDvEGSeWQ6Bd" ],
+    "topPodcastMilliseconds" : 21645742,
+    "topPodcastPercentage" : 0.4400126,
+    "totalPodcastMilliseconds" : 58431113
+  },
+  "topTracks" : {
+    "topTracks" : [ {
+      "trackUri" : "spotify:track:6IBD81r5jQxyUD40RPzpQF",
+      "count" : 53,
+      "msPlayed" : 10338209
+    }, {
+      "trackUri" : "spotify:track:1lNOfwJbu8fAAYHRrzw9iD",
+      "count" : 40,
+      "msPlayed" : 8519426
+    }, {
+      "trackUri" : "spotify:track:7mTjTBibzUZHM4k5mPMtV8",
+      "count" : 35,
+      "msPlayed" : 6384345
+    }, {
+      "trackUri" : "spotify:track:0sTBOp1hdayTjw6UOyPyi6",
+      "count" : 34,
+      "msPlayed" : 6289503
+    }, {
+      "trackUri" : "spotify:track:5bF00VrMY3FwnQDgoP4Gnk",
+      "count" : 29,
+      "msPlayed" : 5570741
+    } ],
+    "numUniqueTracks" : 1338
+  },
+  "yearlyMetrics" : {
+    "totalMsListened" : 858969197
+  },
+  "topAlbums" : {
+    "topAlbums" : [ "spotify:album:5c1QYJZUSVTddywzKrN4la", "spotify:album:0F4VMwBs6WyLR8YVyZysJp", "spotify:album:7d6mclaJtG0XD5280Pitd9", "spotify:album:3IBdv0FmmbtLJh7BMOehTa", "spotify:album:5DV2liMHX5AqtiLqy3Qu1b" ],
+    "numCompletedAlbums" : 8,
+    "topAlbumTimePlayed" : 396
+  },
+  "topGenres" : {
+    "topGenres" : [ "spotify:concept:3wnxK73pBdUC6ChDOt0z86", "spotify:concept:1NgIsk9Q9EfUtyYG6hNPtg", "spotify:concept:2IswsKNXBYDPoaGZcYfxDJ", "spotify:concept:7MjEU7Eftk8cM2C9ZfRm4C", "spotify:concept:22dyTufFG7UUuUTv3Sxxr1" ],
+    "totalNumGenres" : 264
+  },
+  "clubs" : {
+    "userClub" : "FULL_CHARGE_CREW",
+    "percentInClub" : 0.20449942,
+    "role" : "SCOUT",
+    "artists" : [ "spotify:artist:3BkRu2TGd2I1uBxZKddfg1", "spotify:artist:4iBwchw0U0GZv5RfVYSMxN", "spotify:artist:0rasA5Z5h1ITtHelCpfu9R", "spotify:artist:0AkL5tzM3UsDlWak9E0OwH", "spotify:artist:0SfsnGyD8FpIN4U4WCkBZ5", "spotify:artist:2o5jDhtHVPhrJdv3cEQ99Z" ]
+  },
+  "listeningAge" : {
+    "listeningAge" : 58,
+    "windowStartYear" : 1980,
+    "decadePhase" : "early"
+  },
+  "party" : {
+    "avgTrackPopularityScore" : 0.5456700325012207,
+    "percentMusicSkips" : 51.963050842285156,
+    "numListenedAlbums" : 8,
+    "multilinguistRankingScore" : 9.320036757625163,
+    "absoluteChaosRankingScore" : 264.0,
+    "topArtistUris" : [ "spotify:artist:3ObDUGvTK5W2QJqBQyIkm1", "spotify:artist:5udXThiZTVoHa4g0GDjgxA", "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ", "spotify:artist:7dGJo4pcD2V6oG8kP0tJRR", "spotify:artist:0rasA5Z5h1ITtHelCpfu9R", "spotify:artist:5nPOO9iTcrs9k6yFffPxjH", "spotify:artist:1OJxI4NQfY6osMvhfRMMEX", "spotify:artist:5INjqkS1o8h1imAzPqGZBb", "spotify:artist:1MHF6euUz3lb8CV91kTqqN", "spotify:artist:2NrprO4CludRmaWtpqud10", "spotify:artist:0LWupFeXrcb4CDvkbSAGAC", "spotify:artist:3BkRu2TGd2I1uBxZKddfg1", "spotify:artist:49HlOY4gkHqsYG9GCuhkcc", "spotify:artist:6OVgYZZLlq9uDlw3ASgW6r", "spotify:artist:2uFUBdaVGtyMqckSeCl0Qj", "spotify:artist:7A0awCXkE1FtSU8B0qwOJQ", "spotify:artist:4iBwchw0U0GZv5RfVYSMxN", "spotify:artist:0PyyoamnJX4tdrSf8r6dij", "spotify:artist:3zaOzPiwcDwULOIc6IBCbd", "spotify:artist:3CHVx21sE8rj1BnqRHukdz", "spotify:artist:240wlM8vDrf6S4zCyzGj2W", "spotify:artist:2VZNmg4vCnew4Pavo8zDdW", "spotify:artist:532SqCIYmJyXEdEiCJLgYG", "spotify:artist:6XyY86QOPPrYVGvF9ch6wz", "spotify:artist:0SfsnGyD8FpIN4U4WCkBZ5", "spotify:artist:2ycnb8Er79LoH2AsR5ldjh", "spotify:artist:53XhwfbYqKCa1cC15pYq2q", "spotify:artist:7E3BRXV9ZbCt5lQTCXMTia", "spotify:artist:2I4hRNCYkPKJQlkoEZKjYx", "spotify:artist:73A3bLnfnz5BoQjb4gNCga", "spotify:artist:3SXwqSqAoBz9WCI9PDQzY6", "spotify:artist:4f9CLwNyJLXARRuRScNgOr", "spotify:artist:2KjAo6wVc9d2WcxdxSArpV", "spotify:artist:44TGR1CzjKBxSHsSEy7bi9", "spotify:artist:3X2DdnmoANw8Rg8luHyZQb", "spotify:artist:2o5jDhtHVPhrJdv3cEQ99Z", "spotify:artist:1h6Cn3P4NGzXbaXidqURXs", "spotify:artist:6LHsnRBUYhFyt01PdKXAF5", "spotify:artist:02DWGcShQivFepRvGJ7xhB", "spotify:artist:0YC192cP3KPCRWx8zr8MfZ", "spotify:artist:4iom7VVRU6AHRIu1JUXpLG", "spotify:artist:75nC6MXUalYZSOd7OfNkwq", "spotify:artist:08jywfUS0hp8XYlYs0cvz8", "spotify:artist:4C9H5Lat1NEZasl8MQHvtB", "spotify:artist:6IPtgWMGTP1ZVcfMeo0XlO", "spotify:artist:2IDtMW47SEAptw9RwNREm0", "spotify:artist:2SERlI6L4lfC7TOY8remiC", "spotify:artist:00oL7zWxmWveTsKF7DnIRd", "spotify:artist:7mTgGy6hZd2qLecu5VqxMe", "spotify:artist:1xfLBmx0n8DQri9HxJsq9O" ],
+    "percentListenedNight" : 34.73986820973279,
+    "percentListenedTopArtist" : 5.1,
+    "topArtistUri" : "spotify:artist:3ObDUGvTK5W2QJqBQyIkm1",
+    "totalNumListeningMinutes" : 14316,
+    "totalNumListeningDays" : 278,
+    "streakNumListeningDays" : 35,
+    "numArtistsDiscovered" : 348,
+    "artistsDiscovered" : [ "spotify:artist:00Ja3YjvU4DYCHWt6cPs42", "spotify:artist:01GDS9NmGwhzHm2VjbZFcG", "spotify:artist:04L4Y7Hkc1fULKhFbTnSSs", "spotify:artist:05D3VqqqPa4Hiqj6C2KUeN", "spotify:artist:06iyKFSmNLXSucueZh5Efz", "spotify:artist:08b2PA6eFyugsWAk41eQKZ", "spotify:artist:090VebphoycdEyH165iMqc", "spotify:artist:0aFk1wZrmQnSHmbSMiZUes", "spotify:artist:0bMt8SJlp0gFRUufzifS05", "spotify:artist:0e6qzpphJHtObTSwD75mi0", "spotify:artist:0eiSKrrPR7JXmfVWCO3XuO", "spotify:artist:0eu0y7eJ5NMo07NEQEIq1V", "spotify:artist:0f14r70OISSfJoyqYaHbgV", "spotify:artist:0f3EsoviYnRKTkmayI3cux", "spotify:artist:0fauHpmSHwodVYIjTqOGHz", "spotify:artist:0jxlHo3OVSP5B5u0MsU8rE", "spotify:artist:0kw0RBxQ5PjqTePr8TrTI1", "spotify:artist:0lwRI7lvmlRY5DiA5Xa6wQ", "spotify:artist:0m5PH8C1GjMk5ST7CiTBzZ", "spotify:artist:0mY4R6feaMEIn9AEO2lMZw", "spotify:artist:0ow8F3xGkmZWVulTtaiFQo", "spotify:artist:0oSGxfWSnnOXhD2fKuz2Gy", "spotify:artist:0vC9IaLo87ruiqkOXmPvPO", "spotify:artist:0w1sbtZVQoK6GzV4A4OkCv", "spotify:artist:0w6MH8LtshDPxS0aYRy3xs", "spotify:artist:0wV1ybmuh2DwBztqD9potP", "spotify:artist:0z4954ccQLUdwTHCSMXtem", "spotify:artist:0z4gvV4rjIZ9wHck67ucSV", "spotify:artist:0ASGRFJF9cw14fODQ93OqM", "spotify:artist:0BZ3BHzfYwpd3k5TDnvAz8", "spotify:artist:0Cs47vvRsPgEfliBU9KDiB", "spotify:artist:0DdDnziut7wOo6cAYWVZC5", "spotify:artist:0EVDssBuNOUkNmFwOxjVxY", "spotify:artist:0FrpdcVlJQqibaz5HfBUrL", "spotify:artist:0GG2cWaonE4JPrjcCCQ1EG", "spotify:artist:0LNZk17DE6xsoLy3oL7M9B", "spotify:artist:0LTTGen61hTxhEQbmW176v", "spotify:artist:0NBGssQpgDczTsVEp4pCbR", "spotify:artist:0RSRLPv7ZmcrlyboVGR0hL", "spotify:artist:0SL9C2lAw80S3N4IHFpaI6", "spotify:artist:0SURDCN1DbuW9STmuSHUaR", "spotify:artist:0TcYeHEK9sBtv7xPbKhzHz", "spotify:artist:0TqIPD4IS1w4e30R38B3vj", "spotify:artist:0UHy12S8f94Sa0jc4dd6Jz", "spotify:artist:0WwSkZ7LtFUFjGjMZBMt6T", "spotify:artist:0WZ7IgzdjPvwFdjDjjuZm7", "spotify:artist:0Y5tJX1MQlPlqiwlOH1tJY", "spotify:artist:0Yq07jjd7miZKVE9LP2WxN", "spotify:artist:10feV0eOe64kjUc95Lnfuv", "spotify:artist:10iImKlzezRza8EPBmIPe2" ],
+    "percentPartyTracks" : 64.7834274952919,
+    "trackStreams" : [ {
+      "track_uri" : "spotify:track:5rIqxNE8IKsTlPHYln9UWN"
+    }, {
+      "track_uri" : "spotify:track:09MhayC4SB2kfnYJPKYXhS"
+    }, {
+      "track_uri" : "spotify:track:5zudWTQYlqyeTwaPreyMYR"
+    } ]
+  },
+  "topArtistRace" : {
+    "topArtists" : [ {
+      "artistUri" : "spotify:artist:7dGJo4pcD2V6oG8kP0tJRR",
+      "monthsStats" : [ {
+        "rank" : 1,
+        "month" : "JANUARY",
+        "trailSize" : "VERY_HIGH"
+      }, {
+        "rank" : 2,
+        "month" : "FEBRUARY",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 2,
+        "month" : "MARCH",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 4,
+        "month" : "APRIL",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 4,
+        "month" : "MAY",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 4,
+        "month" : "JUNE",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 4,
+        "month" : "JULY",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 4,
+        "month" : "AUGUST",
+        "trailSize" : "MEDIUM"
+      }, {
+        "rank" : 2,
+        "month" : "SEPTEMBER",
+        "trailSize" : "VERY_HIGH"
+      }, {
+        "rank" : 4,
+        "month" : "OCTOBER",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 4,
+        "month" : "NOVEMBER",
+        "trailSize" : "VERY_LOW"
+      } ]
+    }, {
+      "artistUri" : "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ",
+      "monthsStats" : [ {
+        "rank" : 2,
+        "month" : "JANUARY",
+        "trailSize" : "HIGH"
+      }, {
+        "rank" : 1,
+        "month" : "FEBRUARY",
+        "trailSize" : "VERY_HIGH"
+      }, {
+        "rank" : 1,
+        "month" : "MARCH",
+        "trailSize" : "VERY_HIGH"
+      }, {
+        "rank" : 1,
+        "month" : "APRIL",
+        "trailSize" : "HIGH"
+      }, {
+        "rank" : 1,
+        "month" : "MAY",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 2,
+        "month" : "JUNE",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 2,
+        "month" : "JULY",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 2,
+        "month" : "AUGUST",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 3,
+        "month" : "SEPTEMBER",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 3,
+        "month" : "OCTOBER",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 3,
+        "month" : "NOVEMBER",
+        "trailSize" : "VERY_LOW"
+      } ]
+    }, {
+      "artistUri" : "spotify:artist:5udXThiZTVoHa4g0GDjgxA",
+      "monthsStats" : [ {
+        "rank" : 4,
+        "month" : "JANUARY",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 4,
+        "month" : "FEBRUARY",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 4,
+        "month" : "MARCH",
+        "trailSize" : "HIGH"
+      }, {
+        "rank" : 3,
+        "month" : "APRIL",
+        "trailSize" : "VERY_HIGH"
+      }, {
+        "rank" : 3,
+        "month" : "MAY",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 3,
+        "month" : "JUNE",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 3,
+        "month" : "JULY",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 3,
+        "month" : "AUGUST",
+        "trailSize" : "MEDIUM"
+      }, {
+        "rank" : 4,
+        "month" : "SEPTEMBER",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 2,
+        "month" : "OCTOBER",
+        "trailSize" : "MEDIUM"
+      }, {
+        "rank" : 2,
+        "month" : "NOVEMBER",
+        "trailSize" : "LOW"
+      } ]
+    }, {
+      "artistUri" : "spotify:artist:3ObDUGvTK5W2QJqBQyIkm1",
+      "monthsStats" : [ {
+        "rank" : 3,
+        "month" : "JANUARY",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 3,
+        "month" : "FEBRUARY",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 3,
+        "month" : "MARCH",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 2,
+        "month" : "APRIL",
+        "trailSize" : "VERY_HIGH"
+      }, {
+        "rank" : 2,
+        "month" : "MAY",
+        "trailSize" : "VERY_HIGH"
+      }, {
+        "rank" : 1,
+        "month" : "JUNE",
+        "trailSize" : "VERY_HIGH"
+      }, {
+        "rank" : 1,
+        "month" : "JULY",
+        "trailSize" : "VERY_HIGH"
+      }, {
+        "rank" : 1,
+        "month" : "AUGUST",
+        "trailSize" : "VERY_HIGH"
+      }, {
+        "rank" : 1,
+        "month" : "SEPTEMBER",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 1,
+        "month" : "OCTOBER",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 1,
+        "month" : "NOVEMBER",
+        "trailSize" : "VERY_LOW"
+      } ]
+    }, {
+      "artistUri" : "spotify:artist:0rasA5Z5h1ITtHelCpfu9R",
+      "monthsStats" : [ {
+        "rank" : 5,
+        "month" : "JANUARY",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 5,
+        "month" : "FEBRUARY",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 5,
+        "month" : "MARCH",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 5,
+        "month" : "APRIL",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 5,
+        "month" : "MAY",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 5,
+        "month" : "JUNE",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 5,
+        "month" : "JULY",
+        "trailSize" : "VERY_LOW"
+      }, {
+        "rank" : 5,
+        "month" : "AUGUST",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 5,
+        "month" : "SEPTEMBER",
+        "trailSize" : "LOW"
+      }, {
+        "rank" : 5,
+        "month" : "OCTOBER",
+        "trailSize" : "VERY_HIGH"
+      }, {
+        "rank" : 5,
+        "month" : "NOVEMBER",
+        "trailSize" : "VERY_HIGH"
+      } ]
+    } ],
+    "totalNumArtists" : 1230,
+    "insights" : [ {
+      "month" : "SEPTEMBER",
+      "artistUri" : "spotify:artist:3ObDUGvTK5W2QJqBQyIkm1",
+      "uri" : "spotify:track:5EAa3CqPUv1kudp8zHgyPm",
+      "insightMetric" : {
+        "insightType" : "TRACK_X_DAY_STREAK",
+        "value" : 3
+      }
+    }, {
+      "month" : "JUNE",
+      "artistUri" : "spotify:artist:3ObDUGvTK5W2QJqBQyIkm1",
+      "uri" : "spotify:album:5c1QYJZUSVTddywzKrN4la",
+      "insightMetric" : {
+        "insightType" : "ALBUM_X_STREAMS",
+        "value" : 61
+      }
+    }, {
+      "month" : "APRIL",
+      "artistUri" : "spotify:artist:1Xyo4u8uXC1ZmMpatF05PJ",
+      "uri" : "spotify:track:3AWDeHLc88XogCaCnZQLVI",
+      "insightMetric" : {
+        "insightType" : "TRACK_X_DAY_STREAK",
+        "value" : 3
+      }
+    } ]
+  }
+}

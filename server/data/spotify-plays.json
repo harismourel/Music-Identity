@@ -520,5 +520,17 @@
     "albumId": "2tIC9hs6NvkLAPduOF9sX7",
     "image": "https://i.scdn.co/image/ab67616d0000485118d8b1433a63d1e39232b30a",
     "durationMs": 143636
+  },
+  {
+    "playedAt": "2026-12-09T17:08:14.413Z",
+    "id": "6TWbY1dq8eYtFiMiGdBlOa",
+    "name": "Free Your Mind",
+    "artist": "Prospa, Cloonee, Sybil",
+    "mainArtist": "Prospa",
+    "artistId": "6HabM2PUM519iIxervGWSb",
+    "album": "Free Your Mind",
+    "albumId": "0uo2O3BcYrZJzCnHk0I0BU",
+    "image": "https://i.scdn.co/image/ab67616d0000485138974737cba5770d9dba1cd6",
+    "durationMs": 201700
   }
 ]

@@ -14,6 +14,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { loadExport, recordedAfter, buildYear, buildGenres } from "./spotifyStats.js";
+import { loadInferences } from "./spotifyAccount.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TOKEN_FILE = path.join(__dirname, "spotify-token.json");
@@ -383,5 +384,11 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return data;
   }
 
-  return { configured, connected, authUrl, yearStats, profile, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
+  // Inferences.json του export (δεν είναι ανά χρονιά: μια "φωτογραφία" τη μέρα του export)
+  function inferences() {
+    const data = loadInferences(EXPORT_DIR);
+    return data && { ...data, asOf: loadExport(EXPORT_DIR).end };
+  }
+
+  return { configured, connected, authUrl, yearStats, profile, inferences, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
 }

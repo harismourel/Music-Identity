@@ -16,7 +16,8 @@ import HeatmapChart from "../components/charts/HeatmapChart";
 import TopListPanel from "../components/spotify/TopListPanel";
 import SpotifyBottomPlayer from "../components/top-tracks/SpotifyBottomPlayer";
 import { spotifyByYear } from "../data/spotifyMock";
-import { useSpotify, useSpotifyYear, mergeYear, timeAgo, SPOTIFY_LOGIN_URL } from "../data/useSpotify";
+import InferencesPanel from "../components/spotify/InferencesPanel";
+import { useSpotify, useSpotifyYear, useSpotifyInferences, mergeYear, timeAgo, SPOTIFY_LOGIN_URL } from "../data/useSpotify";
 import WrappedSlider from "../components/spotify/WrappedSlider";
 import { NowPlaying, Equalizer } from "../components/spotify/NowPlaying";
 
@@ -61,6 +62,7 @@ function SpotifyDashboard({ year }) {
   const liveYear = sample?.source?.type === "live";
   const spotify = useSpotify(liveYear);
   const stats = useSpotifyYear(year, liveYear, syncKey);
+  const inferences = useSpotifyInferences(syncKey);
   const d = sample && mergeYear(sample, stats);
   const syncNow = () => {
     spotify.refresh();
@@ -231,19 +233,7 @@ function SpotifyDashboard({ year }) {
           <BarList items={d.podcasts.shows.map((s) => ({ label: s.name, value: s.hours, display: `${s.hours} h` }))} />
           <div className="text-muted-soft">{d.podcasts.totalHoursAllTime} hours of podcasts all-time</div>
         </Panel>
-        <Panel icon={Icon.eye} title="What Spotify Thinks You Are" extra={exportTag} className={exportClass}>
-          <div className="pills">
-            {d.inferences.highlighted.map((t) => (
-              <Pill key={t} variant="purple">{t}</Pill>
-            ))}
-            {d.inferences.other.map((t) => (
-              <Pill key={t} variant="gray">{t}</Pill>
-            ))}
-          </div>
-          <Insight>
-            Based on your Spotify <b>ad profile</b> (Inferences.json)
-          </Insight>
-        </Panel>
+        <InferencesPanel live={inferences} sample={d.inferences} asOf={isLive ? source.exportUntil : null} className={exportClass} />
       </div>
 
       {activeTrack && <SpotifyBottomPlayer track={activeTrack} onClose={() => setActiveTrack(null)} />}

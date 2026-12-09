@@ -274,3 +274,32 @@
 .text-muted-soft {
   color: $text-secondary;
 }
+
+/* ---------- What Spotify Thinks You Are ---------- */
+.inferences__group + .inferences__group {
+  margin-top: 14px;
+}
+.inferences__title {
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: $text-secondary;
+
+  span {
+    margin-left: 4px;
+    opacity: 0.7;
+  }
+}
+.inferences__body.is-expanded {
+  max-height: 340px;
+  margin-right: -8px;
+  padding-right: 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.inferences .pill {
+  padding: 3px 9px;
+  font-size: 11px;
+}
+

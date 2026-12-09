@@ -204,6 +204,18 @@ app.get("/api/spotify/me", async (req, res) => {
   }
 });
 
+// "What Spotify Thinks You Are": από το Inferences.json του export
+app.get("/api/spotify/inferences", (req, res) => {
+  try {
+    const data = spotify.inferences();
+    if (!data) return res.status(404).json({ error: "No Inferences.json. Put the 'Spotify Account Data' folder in data/spotify-export/" });
+    res.json(data);
+  } catch (error) {
+    console.error(error.message);
+    res.status(500).json({ error: error.message });
+  }
+});
+
 // Όλα τα νούμερα μιας χρονιάς (export + ό,τι έχει καταγραφεί). Δεν χρειάζεται login,
 // αλλά με login έρχονται και εξώφυλλα / φωτογραφίες / genres.
 app.get("/api/spotify/year/:year", async (req, res) => {

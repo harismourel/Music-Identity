@@ -162,3 +162,18 @@ export function useSpotifyProfile() {
   }, []);
   return profile;
 }
+
+// "What Spotify Thinks You Are" από το Inferences.json (null αν δεν υπάρχει → sample)
+export function useSpotifyInferences(reloadKey = 0) {
+  const [data, setData] = useState(null);
+  useEffect(() => {
+    let cancelled = false;
+    getJson(`${API}/inferences`)
+      .then((d) => !cancelled && setData(d))
+      .catch(() => !cancelled && setData(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadKey]);
+  return data;
+}
