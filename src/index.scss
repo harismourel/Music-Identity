@@ -161,3 +161,8 @@ ol {
   letter-spacing: 0.1em; color: $spotify-green; border: 1px solid rgba(30, 215, 96, 0.5); background: rgba(30, 215, 96, 0.1);
 }
 @media (max-width: 1100px) { .dash-grid--live { grid-template-columns: 1fr; } }
+a.data-status__refresh {
+  text-decoration: none;
+  color: $spotify-green;
+  border-color: rgba(30, 215, 96, 0.5);
+}

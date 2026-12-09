@@ -16,12 +16,45 @@ import HeatmapChart from "../components/charts/HeatmapChart";
 import TopListPanel from "../components/spotify/TopListPanel";
 import SpotifyBottomPlayer from "../components/top-tracks/SpotifyBottomPlayer";
 import { spotifyByYear } from "../data/spotifyMock";
+import { useSpotify, timeAgo, SPOTIFY_LOGIN_URL } from "../data/useSpotify";
 import WrappedSlider from "../components/spotify/WrappedSlider";
 import { NowPlaying, Equalizer } from "../components/spotify/NowPlaying";
+
+// Η γραμμή κάτω από τον τίτλο στη live χρονιά: λέει από πού έρχονται τα δεδομένα
+function LiveStatus({ spotify }) {
+  const { status, live, refresh } = spotify;
+  if (status === "live") {
+    return (
+      <div className="data-status is-live">
+        <span className="live-dot" /> Live from Spotify · last sync <b>{timeAgo(live.lastSync)}</b> ·{" "}
+        {live.recordedPlays.toLocaleString()} plays recorded
+        <button type="button" className="data-status__refresh" onClick={refresh}>↻ Sync now</button>
+      </div>
+    );
+  }
+  if (status === "not-connected") {
+    return (
+      <div className="data-status">
+        Sample data · Spotify is not connected{" "}
+        <a className="data-status__refresh" href={SPOTIFY_LOGIN_URL} target="_blank" rel="noreferrer">Connect Spotify</a>
+        <button type="button" className="data-status__refresh" onClick={refresh}>↻ I&apos;m connected</button>
+      </div>
+    );
+  }
+  if (status === "not-configured") {
+    return <div className="data-status">Sample data · add <b>SPOTIFY_CLIENT_ID</b> and <b>SPOTIFY_CLIENT_SECRET</b> to .env and restart the server</div>;
+  }
+  if (status === "offline") {
+    return <div className="data-status">Sample data · start the server with <b>npm run server</b> to go live</div>;
+  }
+  return <div className="data-status">Connecting to Spotify…</div>;
+}
 
 function SpotifyDashboard({ year }) {
   const d = spotifyByYear[year];
   const [activeTrack, setActiveTrack] = useState(null);
+  // live δεδομένα μόνο για τη live χρονιά· στο 2025 δεν γίνεται καμία κλήση
+  const spotify = useSpotify(d?.source?.type === "live");
 
   if (!d) return <Panel title={`No data for ${year}`} />;
 
@@ -32,25 +65,32 @@ function SpotifyDashboard({ year }) {
   const exportClass = isLive ? "panel--export" : "";
   const playTrack = (track) => setActiveTrack((cur) => (cur?.id === track.id ? null : track));
 
+  // Live από το Spotify όταν είμαστε συνδεδεμένοι, αλλιώς τα sample του spotifyMock
+  const connected = isLive && spotify.status === "live";
+  const nowTrack = connected && spotify.now ? spotify.now : d.live?.nowPlaying;
+  const recent = connected
+    ? spotify.live.recent.slice(0, 5).map((t) => ({ key: t.playedAt, name: t.name, sub: t.artist, image: t.image, value: timeAgo(t.playedAt) }))
+    : d.live?.recent.map((t, i) => ({ key: i, name: t.name, sub: t.artist, value: t.ago }));
+  const onRepeat = connected
+    ? spotify.live.onRepeat.slice(0, 5).map((t, i) => ({ key: t.id, rank: i + 1, name: t.name, sub: t.artist, image: t.image }))
+    : d.live?.onRepeat.map((t, i) => ({ key: i, rank: i + 1, name: t.name, sub: t.artist }));
+
   return (
     <div className="spotify-dashboard">
       {isLive ? (
-        <div className="data-status is-live">
-          <span className="live-dot" /> Live from Spotify · last sync <b>{source.lastSync}</b> · {source.plays} plays recorded
-          <button type="button" className="data-status__refresh">↻ Sync now</button>
-        </div>
+        <LiveStatus spotify={spotify} />
       ) : (
         <div className="data-status">📦 {source?.note}</div>
       )}
 
       {isLive && (
         <div className="dash-grid dash-grid--live">
-          <NowPlaying track={d.live.nowPlaying} status={d.live.nowPlaying.status} />
-          <Panel icon={Icon.clock} title="Recently Played" extra="live">
-            <RankList items={d.live.recent.map((t, i) => ({ key: i, name: t.name, sub: t.artist, value: <span className="text-muted-soft">{t.ago}</span> }))} />
+          <NowPlaying track={nowTrack} status={nowTrack.status} />
+          <Panel icon={Icon.clock} title="Recently Played" extra={connected ? "live" : "sample"}>
+            <RankList items={recent.map((r) => ({ ...r, value: <span className="text-muted-soft">{r.value}</span> }))} />
           </Panel>
           <Panel icon={Icon.fire} title="On Repeat" extra="last 4 weeks">
-            <RankList items={d.live.onRepeat.map((t, i) => ({ key: i, rank: i + 1, name: t.name, sub: t.artist }))} />
+            <RankList items={onRepeat} />
           </Panel>
         </div>
       )}

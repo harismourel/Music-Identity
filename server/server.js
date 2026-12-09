@@ -5,6 +5,7 @@ import express from "express";
 import cors from "cors";
 import { createDiscogsAuth } from "./discogsAuth.js";
 import { buildSummary } from "./discogsStats.js";
+import { createSpotify } from "./spotify.js";
 
 // Το .env διαβάζεται από τον φάκελο του project, από όπου κι αν τρέξει ο server
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -18,6 +19,13 @@ const auth = createDiscogsAuth({
   apiUrl: API,
   siteUrl: SITE,
   callbackUrl: `http://localhost:${PORT}/auth/discogs/callback`,
+});
+
+// Το Spotify δέχεται μόνο 127.0.0.1 (όχι localhost) ως redirect σε http
+const spotify = createSpotify({
+  apiUrl: process.env.SPOTIFY_API_URL || "https://api.spotify.com/v1",
+  accountsUrl: process.env.SPOTIFY_ACCOUNTS_URL || "https://accounts.spotify.com",
+  redirectUri: process.env.SPOTIFY_REDIRECT_URI || `http://127.0.0.1:${PORT}/auth/spotify/callback`,
 });
 
 const app = express();
@@ -98,8 +106,17 @@ async function loadSummary(force) {
 
 // ---------- Routes ----------
 
+// Η σελίδα που βλέπεις μετά από ένα επιτυχημένο login
+const connectedPage = (name) => `<html><body style="background:#0b0f14;color:#fff;font-family:Arial;display:flex;align-items:center;justify-content:center;height:100vh">
+  <div style="text-align:center"><h1>${name} Connected</h1><p>You can close this window and go back to the dashboard.</p></div></body></html>`;
+
+
 app.get("/", (req, res) => {
-  res.json({ message: "Music Dashboard API is running.", discogs: auth.mode() || "not connected" });
+  res.json({
+    message: "Music Dashboard API is running.",
+    discogs: auth.mode() || "not connected",
+    spotify: spotify.connected() ? "connected" : "not connected",
+  });
 });
 
 // Όλα τα δεδομένα της σελίδας Discogs. ?refresh=1 για πλήρη επαναφόρτωση.
@@ -137,8 +154,7 @@ app.get("/auth/discogs/callback", async (req, res) => {
     await auth.finishLogin(req.query.oauth_token, req.query.oauth_verifier);
     username = null;
     cache = { fingerprint: null, data: null };
-    res.send(`<html><body style="background:#0b0f14;color:#fff;font-family:Arial;display:flex;align-items:center;justify-content:center;height:100vh">
-      <div style="text-align:center"><h1>Discogs Connected</h1><p>You can close this window.</p></div></body></html>`);
+    res.send(connectedPage("Discogs"));
   } catch (error) {
     console.error(error.message);
     res.status(error.status || 500).json({ error: error.message });
@@ -152,7 +168,62 @@ app.get("/auth/discogs/logout", (req, res) => {
   res.json({ message: "Discogs disconnected successfully." });
 });
 
+// ---------- Spotify ----------
+
+function sendSpotifyError(res, error) {
+  if (error.status !== 401) console.error(error.message);
+  res.status(error.status === 401 ? 401 : 502).json({ error: error.message, connected: spotify.connected() });
+}
+
+// Τι παίζει τώρα (το dashboard το ρωτάει κάθε λίγα δευτερόλεπτα)
+app.get("/api/spotify/now", async (req, res) => {
+  try {
+    res.json(await spotify.nowPlaying());
+  } catch (error) {
+    sendSpotifyError(res, error);
+  }
+});
+
+// Recently Played + On Repeat. ?refresh=1 αγνοεί την cache.
+app.get("/api/spotify/live", async (req, res) => {
+  if (!spotify.connected()) return res.json({ connected: false, configured: spotify.configured });
+  try {
+    res.json(await spotify.live(Boolean(req.query.refresh)));
+  } catch (error) {
+    sendSpotifyError(res, error);
+  }
+});
+
+app.get("/auth/spotify", (req, res) => {
+  try {
+    res.redirect(spotify.authUrl());
+  } catch (error) {
+    console.error(error.message);
+    res.status(error.status || 500).json({ error: error.message });
+  }
+});
+
+app.get("/auth/spotify/callback", async (req, res) => {
+  if (req.query.error) return res.status(400).json({ error: `Spotify login cancelled: ${req.query.error}` });
+  try {
+    await spotify.finishLogin(req.query.code, req.query.state);
+    res.send(connectedPage("Spotify"));
+  } catch (error) {
+    console.error(error.message);
+    res.status(error.status || 500).json({ error: error.message });
+  }
+});
+
+app.get("/auth/spotify/logout", (req, res) => {
+  spotify.logout();
+  res.json({ message: "Spotify disconnected successfully." });
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
   console.log(`Discogs: ${auth.mode() || "not connected, open http://localhost:" + PORT + "/auth/discogs"}`);
+  if (!spotify.configured) console.log("Spotify: add SPOTIFY_CLIENT_ID / SPOTIFY_CLIENT_SECRET to .env");
+  else if (!spotify.connected()) console.log(`Spotify: not connected, open http://127.0.0.1:${PORT}/auth/spotify`);
+  else console.log("Spotify: connected");
+  spotify.startRecorder();
 });

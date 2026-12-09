@@ -13,7 +13,7 @@ export const spotifyByYear = {
     source: { type: "live", lastSync: "3 min ago", plays: "17,812", exportUntil: "Dec 4" },
 
     live: {
-      nowPlaying: { name: "Machina (ft. Mariana Saldaña)", artist: "Boy Harsher", album: "Country Girl Uni", device: "iPhone", elapsed: "1:42", duration: "3:58", progress: 43, status: "playing" },
+      nowPlaying: { name: "Machina (ft. Mariana Saldaña)", artist: "Boy Harsher", album: "Country Girl Uni", device: "iPhone", deviceType: "Smartphone", elapsed: "1:42", duration: "3:58", progress: 43, status: "playing" },
       recent: [
         { name: "Faulty", artist: "Boy Harsher", ago: "4 min ago" },
         { name: "Just A Western (Boy Harsher Remix)", artist: "Nilüfer Yanya", ago: "8 min ago" },

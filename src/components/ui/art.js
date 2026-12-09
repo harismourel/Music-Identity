@@ -15,6 +15,6 @@ export function placeholderArt(seed = "") {
 
 export function artStyle(image, seed) {
   return image
-    ? { backgroundImage: `url(${image})`, backgroundSize: "cover", backgroundPosition: "center" }
+    ? { backgroundImage: `url("${String(image).replace(/"/g, "%22")}")`, backgroundSize: "cover", backgroundPosition: "center" }
     : { background: placeholderArt(seed) };
 }
