@@ -1,0 +1,9 @@
+/node_modules
+
+# Environment variables
+.env
+
+# Discogs authentication
+server/discogs-token.json
+# Build output
+dist/
