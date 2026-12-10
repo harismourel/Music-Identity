@@ -33,6 +33,8 @@ import GearPanel from "../components/extras/GearPanel";
 import LikesPanel from "../components/extras/LikesPanel";
 import SuperfanPanel from "../components/extras/SuperfanPanel";
 import SoundCapsulePanel from "../components/extras/SoundCapsulePanel";
+import SeasonsPanels from "../components/spotify/SeasonsPanel";
+import TodayPanel from "../components/spotify/TodayPanel";
 
 // Η γραμμή κάτω από τον τίτλο στη live χρονιά: λέει από πού έρχονται τα δεδομένα
 function LiveStatus({ spotify, stats, onSync }) {
@@ -173,6 +175,14 @@ function SpotifyDashboard({ year }) {
           chart={<MiniBars values={[10, 18, 14, 24, 20, 30, 26, 36]} />}
         />
       </div>
+
+      {/* Εποχές της χρονιάς (2 κάρτες) + σήμερα (μόνο στη live χρονιά) */}
+      {d.seasons?.some((s) => s.tracks.length) && (
+        <div className={`dash-grid dash-grid--${d.today ? 3 : 2}`}>
+          <SeasonsPanels seasons={d.seasons} />
+          {d.today && <TodayPanel today={d.today} connected={connected} />}
+        </div>
+      )}
 
       {/* Γραφήματα */}
       <div className="dash-grid dash-grid--wide">

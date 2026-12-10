@@ -1,0 +1,45 @@
+/* Your Seasons: 4 χρωματιστά κουτάκια, ένα για κάθε εποχή */
+.seasons-panel { display: flex; flex-direction: column; }
+.seasons { display: flex; flex: 1; flex-direction: column; gap: 12px; }
+.seasons > .season { flex: 1; }
+
+.season {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 14px;
+  color: #fff;
+}
+.season--winter { background: linear-gradient(160deg, #4cc3ff, #2b3fa0); }
+.season--spring { background: linear-gradient(160deg, #ff8fc8, #9b4dd9); }
+.season--summer { background: linear-gradient(160deg, #ffc24d, #ff5e3a); }
+.season--autumn { background: linear-gradient(160deg, #d98a3d, #7a3b1f); }
+
+.season__head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; }
+.season__head b { font-size: 11.5px; letter-spacing: 0.09em; text-transform: uppercase; }
+.season__head span { opacity: 0.8; white-space: nowrap; }
+.season__live { padding: 2px 8px; border-radius: 999px; background: rgba(0, 0, 0, 0.3); font-weight: 700; opacity: 1 !important; }
+
+.season__song { font-size: 17px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+.season__artist { font-size: 13px; opacity: 0.85; }
+.season__plays { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.22); font-size: 12px; font-weight: 700; }
+.season__empty { font-size: 14px; opacity: 0.75; }
+
+.season__rest { margin: 0; padding: 8px 0 0; list-style: none; font-size: 12.5px; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+.season__rest li { display: flex; justify-content: space-between; gap: 8px; margin: 3px 0; }
+.season__rest span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: 0.92; }
+
+.season__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.18);
+  font-size: 12px;
+}
+.season__foot span:last-child { white-space: nowrap; }
+.season__foot span:first-child { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

@@ -592,5 +592,41 @@
     "albumId": "4xGAQIIi8pYDZL4rEBMU6u",
     "image": "https://i.scdn.co/image/ab67616d0000485115fe6cbb3079b118e6277293",
     "durationMs": 258880
+  },
+  {
+    "playedAt": "2026-12-10T09:27:07.599Z",
+    "id": "3KO8sclMSJbmAzWGBheqZQ",
+    "name": "Mipos Girisis",
+    "artist": "Goin' Through",
+    "mainArtist": "Goin' Through",
+    "artistId": "5QAp0ErwctTK9NhY9F0TuU",
+    "album": "Mikroi Theoi",
+    "albumId": "4xGAQIIi8pYDZL4rEBMU6u",
+    "image": "https://i.scdn.co/image/ab67616d0000485115fe6cbb3079b118e6277293",
+    "durationMs": 258946
+  },
+  {
+    "playedAt": "2026-12-10T12:38:28.247Z",
+    "id": "62hqNk13CuFLOpCw1cPMAF",
+    "name": "Sexy Magic (from GTAVI: The Album)",
+    "artist": "CA7RIEL & Paco Amoroso, PinkPantheress, Fred again.., Etienne de Crécy , Grand Theft Auto VI",
+    "mainArtist": "CA7RIEL & Paco Amoroso",
+    "artistId": "6I8TDGeUmmLom8auKPzMdX",
+    "album": "Sexy Magic (from GTAVI: The Album)",
+    "albumId": "0CkBYPmr1j7EEWSQMHDBLg",
+    "image": "https://i.scdn.co/image/ab67616d00004851428173abda5ff463c0a8c27d",
+    "durationMs": 195840
+  },
+  {
+    "playedAt": "2026-12-10T12:42:16.705Z",
+    "id": "0Ddvp044OQzscNPNaStvgU",
+    "name": "Recall",
+    "artist": "HotLap",
+    "mainArtist": "HotLap",
+    "artistId": "7fQllKIlkVSl9JD1aJ8XYg",
+    "album": "Recall",
+    "albumId": "0DOh1J8gKN8HnzFuQ64KsY",
+    "image": "https://i.scdn.co/image/ab67616d00004851b4af0fc7d4e2bc5777ebf5fc",
+    "durationMs": 227928
   }
 ]

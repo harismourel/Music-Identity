@@ -231,6 +231,50 @@ function longestStreak(dates, today) {
  * Όλα τα νούμερα μιας χρονιάς, στο ίδιο σχήμα με το spotifyMock.js.
  * allPlays: export + καταγραφή, ταξινομημένα κατά ώρα.
  */
+// Οι 4 εποχές της χρονιάς. Χειμώνας = Ιαν, Φεβ και Δεκ της ίδιας χρονιάς (για να μη μπλέκουν δύο χρονιές).
+const SEASONS = [
+  { key: "winter", months: [1, 2, 12] },
+  { key: "spring", months: [3, 4, 5] },
+  { key: "summer", months: [6, 7, 8] },
+  { key: "autumn", months: [9, 10, 11] },
+];
+
+function seasons(yearPlays, isCurrent, today) {
+  return SEASONS.map(({ key, months }) => {
+    const plays = yearPlays.filter((p) => months.includes(p.month));
+    const counted = plays.filter((p) => p.ms >= MIN_PLAY_MS);
+    if (!counted.length) return { key, months, tracks: [] }; // π.χ. εποχή που δεν έχει έρθει ακόμα
+    const tracks = countBy(counted, (p) => `${p.name}\u0000${p.artist}`)
+      .sort((a, b) => b.count - a.count || b.ms - a.ms)
+      .slice(0, 3)
+      .map((t) => ({ id: t.first.id, name: t.first.name, artist: t.first.artist, plays: t.count }));
+    const artist = countBy(plays, (p) => p.artist).sort((a, b) => b.ms - a.ms)[0];
+    return {
+      key,
+      months,
+      tracks,
+      topArtist: artist.first.artist,
+      minutes: Math.round(plays.reduce((s, p) => s + p.ms, 0) / 60000),
+      inProgress: isCurrent && months.includes(today.month),
+    };
+  });
+}
+
+// Σήμερα (μόνο στην τρέχουσα χρονιά): λεπτά, τραγούδια και ο μέσος όρος της χρονιάς ανά μέρα
+function todayStats(yearPlays, today, totalMs) {
+  const plays = yearPlays.filter((p) => p.date === today.date);
+  const counted = plays.filter((p) => p.ms >= MIN_PLAY_MS);
+  const dayOfYear = Math.round((Date.UTC(today.year, today.month - 1, today.day) - Date.UTC(today.year, 0, 1)) / DAY_MS) + 1;
+  const top = countBy(counted, (p) => `${p.name}\u0000${p.artist}`).sort((a, b) => b.count - a.count || b.ms - a.ms)[0];
+  return {
+    date: today.date,
+    minutes: Math.round(plays.reduce((s, p) => s + p.ms, 0) / 60000),
+    songs: counted.length,
+    avgMinutes: Math.round(totalMs / 60000 / dayOfYear),
+    topTrack: top && top.count > 1 ? { name: top.first.name, artist: top.first.artist, plays: top.count } : null,
+  };
+}
+
 export function buildYear(allPlays, year, { now = new Date(), exportEnd = null } = {}) {
   const today = localTime(now.toISOString());
   const isCurrent = year === today.year;
@@ -316,6 +360,8 @@ export function buildYear(allPlays, year, { now = new Date(), exportEnd = null }
     topTracks,
     topArtists,
     topAlbums,
+    seasons: seasons(yearPlays, isCurrent, today),
+    today: isCurrent ? todayStats(yearPlays, today, totalMs) : null,
     records: [
       { label: "Biggest day", value: `${round1(bigMs / 3.6e6)} h`, sub: shortDate(bigDay) },
       {
