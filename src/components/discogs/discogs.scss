@@ -1,0 +1,13 @@
+/* Μικρός διακόπτης επιλογών (π.χ. 2026 / All time) στο header μιας κάρτας */
+.seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); }
+.seg button {
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: $text-secondary;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.seg button.is-on { background: $spotify-green; color: #0b0f14; }

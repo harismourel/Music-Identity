@@ -1,15 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { discogsMock } from "./discogsMock";
-import { spotifyByYear, spotifyYears } from "./spotifyMock";
 
 const SUMMARY_URL = "http://localhost:3000/api/discogs/summary";
 
-// Ποιοι από τους top καλλιτέχνες του Spotify υπάρχουν στη συλλογή
-function compareWithSpotify(ownedArtists) {
-  const owned = new Set(ownedArtists.map((a) => a.toLowerCase()));
-  const top = spotifyByYear[spotifyYears[0]].topArtists;
-  const rows = top.map((a) => ({ artist: a.name, owned: owned.has(a.name.toLowerCase()) }));
-  return { streamedVsOwned: rows.slice(0, 6), ownedOfTop10: rows.filter((r) => r.owned).length };
+// Η σύγκριση με το Spotify από τον server· αν λείπει (π.χ. δεν υπάρχει export), μένει η sample
+function sampleCompare() {
+  return {
+    year: null,
+    thisYear: discogsMock.streamedVsOwned.map((a) => ({ name: a.artist, owned: a.owned ? 1 : 0 })),
+    allTime: null,
+    sample: true,
+  };
 }
 
 /**
@@ -18,7 +19,7 @@ function compareWithSpotify(ownedArtists) {
  * live = false σημαίνει ότι όλη η σελίδα δείχνει sample data.
  */
 export function useDiscogs() {
-  const [state, setState] = useState({ data: discogsMock, live: false, loading: true, error: null });
+  const [state, setState] = useState({ data: { ...discogsMock, streamedVsOwned: sampleCompare() }, live: false, loading: true, error: null });
   const [reloadKey, setReloadKey] = useState(0);
 
   // refresh(): ζητάει από τον server να ξαναφέρει τα δεδομένα από το Discogs, αγνοώντας την cache
@@ -41,14 +42,14 @@ export function useDiscogs() {
           ...discogsMock,
           ...api,
           value: api.value ? { ...api.value, trend: null } : discogsMock.value,
-          ...compareWithSpotify(api.ownedArtists),
+          streamedVsOwned: api.streamedVsOwned?.thisYear || api.streamedVsOwned?.allTime ? api.streamedVsOwned : sampleCompare(),
         };
         setState({ data, live: true, loading: false, error: null });
       })
       .catch((error) => {
         if (cancelled) return;
         console.warn("Discogs: using sample data:", error.message);
-        setState({ data: discogsMock, live: false, loading: false, error: error.message });
+        setState({ data: { ...discogsMock, streamedVsOwned: sampleCompare() }, live: false, loading: false, error: error.message });
       });
     return () => {
       cancelled = true;

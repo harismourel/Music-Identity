@@ -52,7 +52,6 @@ export const discogsMock = {
     { artist: "The Weeknd", owned: true },
     { artist: "Pan Pan", owned: false },
   ],
-  ownedOfTop10: 6,
 
   wishlist: [
     { title: "Nox Anima", artist: "Scratch Massive", priceFrom: 24 },

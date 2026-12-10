@@ -628,5 +628,113 @@
     "albumId": "0DOh1J8gKN8HnzFuQ64KsY",
     "image": "https://i.scdn.co/image/ab67616d00004851b4af0fc7d4e2bc5777ebf5fc",
     "durationMs": 227928
+  },
+  {
+    "playedAt": "2026-12-10T12:44:37.105Z",
+    "id": "6gIa3OeVEeQckMJi1AIrQS",
+    "name": "wtf",
+    "artist": "Ochok, ALDO, 4Step",
+    "mainArtist": "Ochok",
+    "artistId": "2KQMohuyZZYmlwb4y4AsdX",
+    "album": "wtf",
+    "albumId": "2ooJBFsbnJjBzUoQOWyjt1",
+    "image": "https://i.scdn.co/image/ab67616d00004851d24d908fe778cdef0d9dc12c",
+    "durationMs": 175609
+  },
+  {
+    "playedAt": "2026-12-10T13:42:01.896Z",
+    "id": "2TrY7JObDgtkXxsZbUuvHr",
+    "name": "Ta Paidia Tis Skonis",
+    "artist": "Ethismos, Melow",
+    "mainArtist": "Ethismos",
+    "artistId": "3us9fVKGxelK4OfEMng997",
+    "album": "Ta Paidia Tis Skonis",
+    "albumId": "1ckk4AfCu0eToYn4HW96pX",
+    "image": "https://i.scdn.co/image/ab67616d0000485112d3819a356fd53e238506fd",
+    "durationMs": 165017
+  },
+  {
+    "playedAt": "2026-12-10T13:45:32.102Z",
+    "id": "2TrY7JObDgtkXxsZbUuvHr",
+    "name": "Ta Paidia Tis Skonis",
+    "artist": "Ethismos, Melow",
+    "mainArtist": "Ethismos",
+    "artistId": "3us9fVKGxelK4OfEMng997",
+    "album": "Ta Paidia Tis Skonis",
+    "albumId": "1ckk4AfCu0eToYn4HW96pX",
+    "image": "https://i.scdn.co/image/ab67616d0000485112d3819a356fd53e238506fd",
+    "durationMs": 165017
+  },
+  {
+    "playedAt": "2026-12-10T13:59:58.983Z",
+    "id": "0kl0u3eEIHIpiAgmai4t8a",
+    "name": "I Ptosi",
+    "artist": "Goin' Through, Terror X Crew, Imiskoubria",
+    "mainArtist": "Goin' Through",
+    "artistId": "5QAp0ErwctTK9NhY9F0TuU",
+    "album": "Mikroi Theoi",
+    "albumId": "4xGAQIIi8pYDZL4rEBMU6u",
+    "image": "https://i.scdn.co/image/ab67616d0000485115fe6cbb3079b118e6277293",
+    "durationMs": 258880
+  },
+  {
+    "playedAt": "2026-12-10T14:04:11.779Z",
+    "id": "5DubEI56AZaRjKFCaFdH50",
+    "name": "Oi Psyches (feat. Alkistis Protopsalti)",
+    "artist": "Goin' Through, Alkistis Protopsalti",
+    "mainArtist": "Goin' Through",
+    "artistId": "5QAp0ErwctTK9NhY9F0TuU",
+    "album": "Symvolaio Timis",
+    "albumId": "4rCSHamT1953nkDgGrNVQW",
+    "image": "https://i.scdn.co/image/ab67616d000048512b46bdbcbf11ec5ab218f1dd",
+    "durationMs": 252308
+  },
+  {
+    "playedAt": "2026-12-10T14:08:43.884Z",
+    "id": "5Zck8oPzkc2hzCm3eVjryg",
+    "name": "Don’t tell your dreams",
+    "artist": "STOSLIV, LOVIXX",
+    "mainArtist": "STOSLIV",
+    "artistId": "3bbN7DCsudIK9Mmo2BPaN7",
+    "album": "Don’t tell your dreams",
+    "albumId": "2tIC9hs6NvkLAPduOF9sX7",
+    "image": "https://i.scdn.co/image/ab67616d0000485118d8b1433a63d1e39232b30a",
+    "durationMs": 143636
+  },
+  {
+    "playedAt": "2026-12-10T14:12:06.081Z",
+    "id": "6TWbY1dq8eYtFiMiGdBlOa",
+    "name": "Free Your Mind",
+    "artist": "Prospa, Cloonee, Sybil",
+    "mainArtist": "Prospa",
+    "artistId": "6HabM2PUM519iIxervGWSb",
+    "album": "Free Your Mind",
+    "albumId": "0uo2O3BcYrZJzCnHk0I0BU",
+    "image": "https://i.scdn.co/image/ab67616d0000485138974737cba5770d9dba1cd6",
+    "durationMs": 201700
+  },
+  {
+    "playedAt": "2026-12-10T14:16:39.405Z",
+    "id": "1SFQRCD1ELsQNx5WQ5dldO",
+    "name": "You And I, Me And You - Extended",
+    "artist": "David Guetta, Hypaton",
+    "mainArtist": "David Guetta",
+    "artistId": "1Cs0zKBU1kc0i8ypK3B9ai",
+    "album": "You And I, Me And You",
+    "albumId": "5cOvcRauWrEYwjrA8bg2WP",
+    "image": "https://i.scdn.co/image/ab67616d00004851a16c97750a0d6843048a7c15",
+    "durationMs": 272812
+  },
+  {
+    "playedAt": "2026-12-10T14:19:43.776Z",
+    "id": "6CR63qhTJnek9DDejDemiY",
+    "name": "So Good (feat. Kuuda)",
+    "artist": "CAMELPHAT, Josh Gigante, Kuuda",
+    "mainArtist": "CAMELPHAT",
+    "artistId": "240wlM8vDrf6S4zCyzGj2W",
+    "album": "So Good (feat. Kuuda)",
+    "albumId": "5bbz0vL4jSp7q9qpKo7UU8",
+    "image": "https://i.scdn.co/image/ab67616d00004851b73a69bf2a0adde8b52c782d",
+    "durationMs": 183809
   }
 ]

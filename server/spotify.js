@@ -386,6 +386,27 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return { ...data, wrapped: await wrappedFor(year) };
   }
 
+  // Οι top καλλιτέχνες σου για τη σύγκριση με τη συλλογή Discogs: φέτος (με φωτογραφίες) και όλων των εποχών.
+  // null αν δεν υπάρχει ούτε export ούτε καταγραφή.
+  async function topArtists(n = 10) {
+    const exp = loadExport(EXPORT_DIR);
+    const all = [...exp.plays, ...recordedAfter(loadPlays(), exp.end, exp.plays)];
+    if (!all.length) return null;
+    const ms = new Map();
+    for (const p of all) ms.set(p.artist, (ms.get(p.artist) || 0) + p.ms);
+    const allTime = [...ms.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, n)
+      .map(([name, total]) => ({ name, hours: Math.round(total / 3.6e5) / 10 }));
+    // φωτογραφίες όσων καλλιτεχνών έχουμε ήδη στο spotify-meta.json (χωρίς νέες κλήσεις)
+    const imageOf = new Map(Object.values(meta.artists).filter((a) => a.name && a.image).map((a) => [a.name, a.image]));
+    allTime.forEach((a) => (a.image = imageOf.get(a.name) || null));
+    const year = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Athens", year: "numeric" }).format(new Date()));
+    const stats = await yearStats(year).catch(() => null);
+    const thisYear = stats?.topArtists?.slice(0, n).map((a) => ({ name: a.name, hours: a.hours, image: a.image || null })) || null;
+    return { year, thisYear, allTime };
+  }
+
   // Όνομα καλλιτέχνη από το id (cache στο spotify-meta.json)
   async function artistName(id) {
     if (!id || !connected()) return null;
@@ -421,5 +442,5 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return data && { ...data, asOf: loadExport(EXPORT_DIR).end };
   }
 
-  return { configured, connected, authUrl, yearStats, profile, inferences, extras, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
+  return { configured, connected, authUrl, yearStats, topArtists, profile, inferences, extras, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
 }

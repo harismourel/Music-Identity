@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
 import { createDiscogsAuth } from "./discogsAuth.js";
-import { buildSummary } from "./discogsStats.js";
+import { buildSummary, streamedVsOwned } from "./discogsStats.js";
 import { createSpotify } from "./spotify.js";
 
 // Το .env διαβάζεται από τον φάκελο του project, από όπου κι αν τρέξει ο server
@@ -122,7 +122,11 @@ app.get("/", (req, res) => {
 // Όλα τα δεδομένα της σελίδας Discogs. ?refresh=1 για πλήρη επαναφόρτωση.
 app.get("/api/discogs/summary", async (req, res) => {
   try {
-    res.json(await loadSummary(Boolean(req.query.refresh)));
+    const { ownedCounts, ...data } = await loadSummary(Boolean(req.query.refresh));
+    const top = await spotify.topArtists().catch(() => null);
+    const compare = (list) => (list ? streamedVsOwned(list, ownedCounts) : null);
+    data.streamedVsOwned = top && { year: top.year, thisYear: compare(top.thisYear), allTime: compare(top.allTime) };
+    res.json(data);
   } catch (error) {
     console.error(error.message);
     res.status(error.status === 401 ? 401 : 502).json({ error: error.message });

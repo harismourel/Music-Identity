@@ -483,6 +483,14 @@
     "2mASeS3aucVM4xtAYyqc6l": {
       "image": "https://i.scdn.co/image/ab67616d00004851e5b8aad9fdf4aedbdea1f732",
       "artistId": "6IPtgWMGTP1ZVcfMeo0XlO"
+    },
+    "0kl0u3eEIHIpiAgmai4t8a": {
+      "image": "https://i.scdn.co/image/ab67616d0000485115fe6cbb3079b118e6277293",
+      "artistId": "5QAp0ErwctTK9NhY9F0TuU"
+    },
+    "5u7sicPk0KDmAXNkqgyH8Z": {
+      "image": "https://i.scdn.co/image/ab67616d00004851faf20f271a2243df4aaafc7a",
+      "artistId": "1Cs0zKBU1kc0i8ypK3B9ai"
     }
   },
   "artists": {
@@ -1054,6 +1062,21 @@
       "genres": [
         "trance",
         "progressive trance"
+      ]
+    },
+    "5QAp0ErwctTK9NhY9F0TuU": {
+      "name": "Goin' Through",
+      "image": "https://i.scdn.co/image/ab6761610000f178f61ce352ab9b2faaf116c86e",
+      "genres": [
+        "laïko",
+        "entehno"
+      ]
+    },
+    "1Cs0zKBU1kc0i8ypK3B9ai": {
+      "name": "David Guetta",
+      "image": "https://i.scdn.co/image/ab6761610000f178f150017ca69c8793503c2d4f",
+      "genres": [
+        "edm"
       ]
     }
   }

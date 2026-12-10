@@ -11,6 +11,7 @@ import MiniBars from "../components/charts/MiniBars";
 import ColumnChart from "../components/charts/ColumnChart";
 import DonutChart from "../components/charts/DonutChart";
 import { useDiscogs } from "../data/useDiscogs";
+import StreamedVsOwnedPanel from "../components/discogs/StreamedVsOwnedPanel";
 
 const Loader = () => <span className="discogs-loader" />;
 
@@ -77,18 +78,7 @@ function DiscogsDashboard() {
 
       {/* Σύνδεση με Spotify */}
       <div className="dash-grid dash-grid--3">
-        <Panel icon={Icon.link} title="Streamed vs Owned" extra="top Spotify artists">
-          <RankList
-            items={d.streamedVsOwned.map((a) => ({
-              name: a.artist,
-              round: true,
-              value: a.owned ? <span className="text-green-strong">✓ Owned</span> : <span className="text-red-strong">✕ Missing</span>,
-            }))}
-          />
-          <Insight>
-            You own <b>{d.ownedOfTop10} of your top 10</b> Spotify artists on vinyl
-          </Insight>
-        </Panel>
+        <StreamedVsOwnedPanel data={d.streamedVsOwned} />
         {live ? (
           <Panel icon={Icon.cart} title="Your Wantlist" extra={`${d.totalWantlist} records`}>
             <RankList

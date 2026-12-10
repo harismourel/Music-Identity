@@ -40,6 +40,38 @@ function shareWithOther(values, n) {
   return rows;
 }
 
+// Για να ταιριάζουν τα ονόματα Spotify ↔ Discogs: χωρίς τόνους, κεφαλαία, "The" και σημεία στίξης
+// Το Spotify (και καμιά φορά το Discogs) βάζει χώρα στο τέλος: "DarkMatters -GR", "Nikki (GR)", "X [UK]".
+// Θέλει κενό πριν από την παύλα, για να μην κόβει ονόματα όπως "Run-DMC".
+const countryTag = /(\s+-\s*[A-Z]{2,3}|\s*[([][A-Z]{2,3}[)\]])$/;
+
+// Ελληνικά → λατινικά (greeklish), για να ταιριάζει π.χ. "ΛΕΞ" με "LEX"
+const GREEK_PAIRS = [["αυ", "av"], ["ευ", "ev"], ["ου", "ou"]];
+const GREEK = {
+  α: "a", β: "v", γ: "g", δ: "d", ε: "e", ζ: "z", η: "i", θ: "th", ι: "i", κ: "k", λ: "l", μ: "m", ν: "n", ξ: "x",
+  ο: "o", π: "p", ρ: "r", σ: "s", ς: "s", τ: "t", υ: "y", φ: "f", χ: "ch", ψ: "ps", ω: "o",
+};
+// Διαφορές γραφής που αγνοούμε (ίδιες και στις δύο πλευρές): Imiskoubria = Ημισκούμπρια, Pavlidis = Pavlides κ.λπ.
+const FOLDS = [[/mp/g, "b"], [/nt/g, "d"], [/gk/g, "g"], [/ks/g, "x"], [/ph/g, "f"], [/h/g, ""], [/[eo]i/g, "i"], [/ou/g, "u"], [/y/g, "i"], [/w/g, "o"], [/(.)\1+/g, "$1"]];
+
+export const artistKey = (name = "") => {
+  let key = cleanArtist(name)
+    .replace(countryTag, "")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/^the\s+|,\s*the$/g, "");
+  for (const [gr, lat] of GREEK_PAIRS) key = key.replaceAll(gr, lat);
+  key = [...key].map((c) => GREEK[c] ?? c).join("").replace(/[^\p{L}\p{N}]/gu, "");
+  for (const [from, to] of FOLDS) key = key.replace(from, to);
+  return key;
+};
+
+// Οι top καλλιτέχνες του Spotify, με το πόσους δίσκους τους έχεις (0 = λείπει από τη συλλογή)
+export function streamedVsOwned(top, ownedCounts) {
+  return top.map((a) => ({ ...a, owned: ownedCounts[artistKey(a.name)] || 0 }));
+}
+
 // "€4,870.00" → 4870
 export const parseMoney = (s) => (s ? Math.round(Number(String(s).replace(/[^0-9.]/g, ""))) : null);
 
@@ -106,8 +138,13 @@ export function buildSummary({ username, releases, wants, value, now = Date.now(
     oldestPressing: oldest ? { year: oldest.year, title: `${artistOf(oldest)} – ${oldest.title}` } : null,
     totalArtists: new Set(infos.flatMap((i) => (i.artists || []).map((a) => cleanArtist(a.name)))).size,
 
-    // για τη σύγκριση με το Spotify στο frontend
-    ownedArtists: [...new Set(infos.flatMap((i) => (i.artists || []).map((a) => cleanArtist(a.name))))],
+    // για τη σύγκριση με το Spotify: πόσοι δίσκοι ανά καλλιτέχνη
+    ownedCounts: infos.reduce((counts, i) => {
+      // και το όνομα όπως γράφεται στον δίσκο (anv), αν διαφέρει
+      const keys = (i.artists || []).flatMap((a) => [artistKey(a.name), a.anv && artistKey(a.anv)]).filter(Boolean);
+      for (const key of new Set(keys)) counts[key] = (counts[key] || 0) + 1;
+      return counts;
+    }, {}),
     ownedReleases: infos.map((i) => ({ title: i.title, artist: artistOf(i), year: i.year || null })),
   };
 }
