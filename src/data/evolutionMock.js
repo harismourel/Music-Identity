@@ -30,6 +30,24 @@ export const evolutionMock = {
   ],
   discoveryRecord: { year: 2025, artists: 408 },
 
+  // Ο καλλιτέχνης που ανακάλυψες κάθε χρονιά (dummy): αυτός που άκουσες περισσότερο από τότε
+  discoveryLine: [
+    { year: 2013, artist: "Dash Berlin", firstDate: "Oct 7", firstSong: "Man on the Run", hours: 9.4 },
+    { year: 2014, artist: "Markus Schulz", firstDate: "Feb 2", firstSong: "Destiny", hours: 6.1 },
+    { year: 2015, artist: "Chicane", firstDate: "Mar 14", firstSong: "Saltwater", hours: 7.8 },
+    { year: 2016, artist: "Claptone", firstDate: "May 9", firstSong: "Heartbeat", hours: 12.5 },
+    { year: 2017, artist: "Paul Kalkbrenner", firstDate: "Aug 11", firstSong: "Sky and Sand", hours: 38.2, topAllTime: true },
+    { year: 2018, artist: "Ólafur Arnalds", firstDate: "May 28", firstSong: "saman", hours: 14.6 },
+    { year: 2019, artist: "DarkMatters", firstDate: "Mar 3", firstSong: "A Maze", hours: 27.3, topAllTime: true },
+    { year: 2020, artist: "Christian Löffler", firstDate: "Aug 2", firstSong: "Mare", hours: 11.9 },
+    { year: 2021, artist: "Black Coffee", firstDate: "Jan 19", firstSong: "Drive", hours: 10.4 },
+    { year: 2022, artist: "LEX", firstDate: "Jun 28", firstSong: "Mpastardos", hours: 62.0, topAllTime: true },
+    { year: 2023, artist: "Pan Pan", firstDate: "Oct 21", firstSong: "Ανισόπεδη Ντίσκο", hours: 31.5, topAllTime: true },
+    { year: 2024, artist: "Feel In'", firstDate: "Jul 1", firstSong: "Anasa", hours: 25.3, topAllTime: true },
+    { year: 2025, artist: "Röyksopp", firstDate: "Feb 9", firstSong: "Eple", hours: 18.7 },
+    { year: 2026, artist: "Scratch Massive", firstDate: "Jan 12", firstSong: "Nox Anima", hours: 6.2 },
+  ],
+
   eras: [
     { years: "2013 – 2014", title: "The Trance Years", color: "#3b9eff", artists: ["Dash Berlin", "Markus Schulz", "Chicane"], track: "Silver Sun — Dimitri Vangelis & Wyman" },
     { years: "2015 – 2019", title: "Deep & Melodic", color: "#8b5cf6", artists: ["Claptone", "Paul Kalkbrenner", "Ólafur Arnalds"], track: "Heartbeat — Claptone" },

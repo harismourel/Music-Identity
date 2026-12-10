@@ -13,6 +13,7 @@ import HowYouPlayPanel from "../components/extras/HowYouPlayPanel";
 import DevicesByYearPanel from "../components/extras/DevicesByYearPanel";
 import CountriesPanel from "../components/extras/CountriesPanel";
 import PlaylistsPanel from "../components/extras/PlaylistsPanel";
+import DiscoveryLinePanel from "../components/evolution/DiscoveryLinePanel";
 import { useSpotifyExtras } from "../data/useSpotify";
 import "./EvolutionDashboard.scss";
 
@@ -58,6 +59,11 @@ function EvolutionDashboard() {
             Record year: <b>{d.discoveryRecord.artists} new artists</b> in {d.discoveryRecord.year}
           </Insight>
         </Panel>
+      </div>
+
+      {/* Ο καλλιτέχνης που ανακάλυψες κάθε χρονιά */}
+      <div className="dash-grid">
+        <DiscoveryLinePanel years={d.discoveryLine} />
       </div>
 
       {/* Eras */}

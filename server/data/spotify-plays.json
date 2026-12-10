@@ -558,6 +558,18 @@
     "durationMs": 202150
   },
   {
+    "playedAt": "2026-12-10T09:09:01.057Z",
+    "id": "6zNVinW49ZoBdjTCXwowGU",
+    "name": "It's Always The Sun",
+    "artist": "DarkMatters -GR, Alex F, Piel Fluida",
+    "mainArtist": "DarkMatters -GR",
+    "artistId": "2ApJ6v0uaAEyvyC0jASjqE",
+    "album": "It's Always The Sun",
+    "albumId": "0mujaIGGIRGtktdj3qSHJv",
+    "image": "https://i.scdn.co/image/ab67616d0000485133e9e52e241d53aa5483e1f6",
+    "durationMs": 329003
+  },
+  {
     "playedAt": "2026-12-10T09:21:16.730Z",
     "id": "6zNVinW49ZoBdjTCXwowGU",
     "name": "It's Always The Sun",
