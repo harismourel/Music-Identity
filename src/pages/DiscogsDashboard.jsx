@@ -4,7 +4,6 @@ import RankList from "../components/ui/RankList";
 import BarList from "../components/ui/BarList";
 import MiniStats from "../components/ui/MiniStats";
 import Insight from "../components/ui/Insight";
-import Pill from "../components/ui/Pill";
 import { Icon } from "../components/ui/cardIcons";
 import Sparkline from "../components/charts/Sparkline";
 import MiniBars from "../components/charts/MiniBars";
@@ -13,14 +12,17 @@ import DonutChart from "../components/charts/DonutChart";
 import { useDiscogs } from "../data/useDiscogs";
 import StreamedVsOwnedPanel from "../components/discogs/StreamedVsOwnedPanel";
 import ValueAddedPanel from "../components/discogs/ValueAddedPanel";
+import OnThisDayPanel from "../components/discogs/OnThisDayPanel";
 
 const Loader = () => <span className="discogs-loader" />;
 
 function DiscogsDashboard() {
   const { data: d, live, loading, error, refresh } = useDiscogs();
-  const sample = live && <Pill variant="gray">sample</Pill>;
-
-  const mv = d.mostValuable;
+  // Most Valuable: ο πιο ακριβός δίσκος, από τις ίδιες τιμές με το Value Added
+  const va = d.valueAdded;
+  const mv = va?.top?.[0];
+  const symbol = { EUR: "€", USD: "$", GBP: "£" }[va?.currency] || "€";
+  const fetchingPrices = va?.status?.running;
 
   return (
     <div className="discogs-dashboard">
@@ -48,13 +50,22 @@ function DiscogsDashboard() {
           sub={`min €${d.value.min.toLocaleString()} · max €${d.value.max.toLocaleString()}`}
           chart={d.value.trend && <Sparkline values={d.value.trend} />}
         />
-        <StatCard
-          icon={Icon.trophy}
-          label={live ? "Most Valuable (sample)" : "Most Valuable"}
-          value={`${mv.artist} - ${mv.title}`}
-          sub={`${mv.format} · ${mv.year} · €${mv.price}`}
-          cover={mv.title}
-        />
+        {mv ? (
+          <StatCard
+            icon={Icon.trophy}
+            label="Most Valuable"
+            value={`${mv.artist} - ${mv.title}`}
+            sub={[mv.format, mv.year, mv.condition, `${symbol}${Math.round(mv.price).toLocaleString("en-US")}`].filter(Boolean).join(" · ")}
+            cover={{ image: mv.image, seed: mv.title }}
+          />
+        ) : (
+          <StatCard
+            icon={Icon.trophy}
+            label="Most Valuable"
+            value={loading || fetchingPrices ? <Loader /> : "—"}
+            sub={fetchingPrices ? `fetching prices ${va.status.done}/${va.status.total}…` : "no prices from Discogs yet"}
+          />
+        )}
         <StatCard
           icon={Icon.heart}
           label="Wantlist"
@@ -100,18 +111,7 @@ function DiscogsDashboard() {
             </Insight>
           </Panel>
         )}
-        <Panel icon={Icon.back} title="Rediscover Your Shelf" extra={sample || "owned, rarely streamed"}>
-          <RankList
-            items={d.rediscover.map((r) => ({
-              name: r.title,
-              sub: `${r.artist} · ${r.year}`,
-              value: <span className="text-muted-soft">{r.plays} plays</span>,
-            }))}
-          />
-          <Insight>
-            💿 <b>{d.neverStreamed} records</b> you own but never played on Spotify
-          </Insight>
-        </Panel>
+        <OnThisDayPanel data={d.onThisDay} currency={va?.currency} />
       </div>
 
       {/* Labels / formats / αξία ανά μήνα */}

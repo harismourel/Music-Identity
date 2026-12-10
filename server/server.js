@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
 import { createDiscogsAuth } from "./discogsAuth.js";
-import { buildSummary, streamedVsOwned, buildValueAdded, conditionOf } from "./discogsStats.js";
+import { buildSummary, streamedVsOwned, buildValueAdded, buildOnThisDay, conditionOf } from "./discogsStats.js";
 import { createPrices } from "./discogsPrices.js";
 import { createSpotify } from "./spotify.js";
 
@@ -141,6 +141,7 @@ app.get("/api/discogs/summary", async (req, res) => {
     const { releases, mediaFieldId } = cache;
     prices.refresh(releases.map((r) => ({ id: r.id, condition: conditionOf(r, mediaFieldId) })));
     data.valueAdded = buildValueAdded({ releases, priceOf: prices.priceOf, mediaFieldId, status: prices.status() });
+    data.onThisDay = buildOnThisDay({ releases, priceOf: prices.priceOf, mediaFieldId });
     res.json(data);
   } catch (error) {
     console.error(error.message);

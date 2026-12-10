@@ -17,7 +17,7 @@ function sampleCompare() {
 
 /**
  * Φέρνει τα δεδομένα Discogs από τον server.
- * Ό,τι δεν δίνει ακόμα ο server (π.χ. Most Valuable, Rediscover) μένει από το discogsMock.
+ * Ό,τι δεν δίνει ακόμα ο server μένει από το discogsMock.
  * live = false σημαίνει ότι όλη η σελίδα δείχνει sample data.
  */
 export function useDiscogs() {

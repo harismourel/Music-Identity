@@ -2,14 +2,45 @@
 // Τα totalRecords / totalWantlist αντικαθίστανται από το /api/discogs/stats όταν τρέχει ο server.
 // Οι λίστες "Streamed vs Owned" και "Wishlist" χρησιμοποιούν καλλιτέχνες/albums από το Spotify ιστορικό.
 
+const SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function sampleOnThisDay(now = new Date()) {
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const day = now.getDate();
+  const label = `${SHORT[month]} ${day}`;
+  const rec = (id, title, artist, format, y, ago, price, condition = "VG+") => ({
+    id, title, artist, format, year: y, condition, image: null, price,
+    addedOn: `${day} ${SHORT[month]} ${year - ago}`, day: label, yearsAgo: ago,
+  });
+  const near = new Date(year, month, day - 2); // 2 μέρες πριν, για το "same week"
+  const melody = rec(3, "Melody A.M.", "Röyksopp", "2xLP", 2001, 5, 145);
+  return {
+    date: { month, day, label },
+    hero: { ...melody, exact: true },
+    dayCount: 3,
+    dayYears: 3,
+    dayValue: 225,
+    weekCount: 1,
+    monthCount: 14,
+    sameDay: [
+      { year: year - 1, yearsAgo: 1, items: [rec(1, "Moon Safari", "Air", "LP", 1998, 1, 40, "NM")] },
+      { year: year - 2, yearsAgo: 2, items: [rec(2, "Berlin Calling", "Paul Kalkbrenner", "2xLP", 2008, 2, 40)] },
+      { year: year - 5, yearsAgo: 5, items: [melody] },
+    ],
+    sameWeek: [
+      { year: year - 3, yearsAgo: 3, items: [{ ...rec(4, "Homework", "Daft Punk", "2xLP", 1997, 3, 95), day: `${SHORT[near.getMonth()]} ${near.getDate()}` }] },
+    ],
+    busiestMonth: { month, records: 14 },
+  };
+}
+
 export const discogsMock = {
   totalRecords: 186,
   addedThisYear: 24,
   recordsTrend: [60, 72, 80, 95, 110, 128, 150, 162, 186],
 
   value: { median: 4870, min: 2910, max: 7340, trend: [2.1, 2.4, 2.9, 3.1, 3.6, 3.9, 4.4, 4.6, 4.87] },
-
-  mostValuable: { title: "Melody A.M.", artist: "Röyksopp", format: "2LP", year: 2001, price: 145 },
 
   totalWantlist: 78,
 
@@ -61,14 +92,8 @@ export const discogsMock = {
     { title: "Ayto to Ploio Poy Olo Ftanei", artist: "Pavlos Pavlidis", priceFrom: 46 },
   ],
 
-  rediscover: [
-    { title: "Bad Girls", artist: "Donna Summer", year: 1979, plays: 0 },
-    { title: "Low", artist: "David Bowie", year: 1977, plays: 0 },
-    { title: "Selected Ambient Works 85-92", artist: "Aphex Twin", year: 1992, plays: 2 },
-    { title: "Moon Safari", artist: "Air", year: 1998, plays: 3 },
-    { title: "Since I Left You", artist: "The Avalanches", year: 2000, plays: 4 },
-  ],
-  neverStreamed: 41,
+  // On This Day (sample): η ημερομηνία είναι πάντα η σημερινή
+  onThisDay: sampleOnThisDay(),
 
   labels: [
     { name: "Anjunadeep", records: 21 },

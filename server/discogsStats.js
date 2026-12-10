@@ -210,3 +210,103 @@ export function buildValueAdded({ releases, priceOf, mediaFieldId, status, now =
     status,
   };
 }
+
+// ---------- On This Day ----------
+
+const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const athensDate = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Athens", year: "numeric", month: "numeric", day: "numeric" });
+const DAY_MS = 24 * 60 * 60 * 1000;
+const WEEK_DAYS = 3; // "ίδια εβδομάδα" = έως 3 μέρες πριν ή μετά
+
+// Ημερομηνία σε ώρα Ελλάδας: { year, month (0-11), day }
+function localDate(value) {
+  const p = {};
+  for (const { type, value: v } of athensDate.formatToParts(new Date(value))) p[type] = Number(v);
+  return { year: p.year, month: p.month - 1, day: p.day };
+}
+
+// Πόσες μέρες απέχουν δύο ημερομηνίες του ημερολογίου, αγνοώντας τη χρονιά (31 Dec ↔ 2 Jan = 2)
+function calendarDistance(a, b) {
+  const diff = Math.abs(Date.UTC(2001, a.month, a.day) - Date.UTC(2001, b.month, b.day)) / DAY_MS;
+  return Math.min(diff, 365 - diff);
+}
+
+/**
+ * On This Day: ποιους δίσκους πρόσθεσες στη συλλογή σαν σήμερα τα προηγούμενα χρόνια.
+ * Αν δεν υπάρχει κανένας εκείνη τη μέρα, δείχνει τον πιο κοντινό της ίδιας εβδομάδας.
+ */
+export function buildOnThisDay({ releases, priceOf = () => null, mediaFieldId, now = Date.now() }) {
+  const today = localDate(now);
+  const rows = releases
+    .filter((r) => r.date_added)
+    .map((r) => {
+      const i = r.basic_information || {};
+      const added = localDate(r.date_added);
+      const condition = conditionOf(r, mediaFieldId);
+      return {
+        id: r.instance_id || r.id,
+        added,
+        title: i.title,
+        artist: artistOf(i),
+        format: formatOf(i),
+        year: i.year || null,
+        condition: shortCondition(condition),
+        image: i.cover_image || i.thumb || null,
+        price: priceOf(r.id, condition)?.price ?? null,
+      };
+    })
+    .filter((r) => r.added.year < today.year);
+
+  const out = (r) => ({
+    id: r.id,
+    title: r.title,
+    artist: r.artist,
+    format: r.format,
+    year: r.year,
+    condition: r.condition,
+    image: r.image,
+    price: r.price,
+    addedOn: `${r.added.day} ${SHORT_MONTHS[r.added.month]} ${r.added.year}`,
+    day: `${SHORT_MONTHS[r.added.month]} ${r.added.day}`,
+    yearsAgo: today.year - r.added.year,
+  });
+
+  // ομάδες ανά χρονιά, η πιο πρόσφατη πρώτη
+  const byYear = (list) => {
+    const years = new Map();
+    for (const r of list) years.set(r.added.year, [...(years.get(r.added.year) || []), r]);
+    return [...years.entries()]
+      .sort((a, b) => b[0] - a[0])
+      .map(([year, items]) => ({ year, yearsAgo: today.year - year, items: items.map(out) }));
+  };
+
+  const sameDay = rows.filter((r) => r.added.month === today.month && r.added.day === today.day);
+  const sameWeek = rows
+    .map((r) => ({ r, dist: calendarDistance(r.added, today) }))
+    .filter(({ dist }) => dist > 0 && dist <= WEEK_DAYS);
+  const sameMonth = rows.filter((r) => r.added.month === today.month);
+
+  // ο "ήρωας": ο πιο παλιός δίσκος της ημέρας· αλλιώς ο πιο κοντινός της εβδομάδας (και πιο πρόσφατος)
+  const oldestFirst = [...sameDay].sort((a, b) => a.added.year - b.added.year);
+  const closest = [...sameWeek].sort((a, b) => a.dist - b.dist || b.r.added.year - a.r.added.year)[0]?.r;
+  const hero = oldestFirst[0] || closest || null;
+
+  // ο μήνας με τις περισσότερες προσθήκες, όλα τα χρόνια
+  const perMonth = Array(12).fill(0);
+  for (const r of rows) perMonth[r.added.month] += 1;
+  const busiest = perMonth.indexOf(Math.max(...perMonth));
+
+  const priced = sameDay.filter((r) => r.price != null);
+  return {
+    date: { month: today.month, day: today.day, label: `${SHORT_MONTHS[today.month]} ${today.day}` },
+    hero: hero && { ...out(hero), exact: sameDay.includes(hero) },
+    dayCount: sameDay.length,
+    dayYears: new Set(sameDay.map((r) => r.added.year)).size,
+    dayValue: priced.length ? priced.reduce((s, r) => s + r.price, 0) : null,
+    weekCount: sameWeek.length,
+    monthCount: sameMonth.length,
+    sameDay: byYear(sameDay),
+    sameWeek: byYear(sameWeek.sort((a, b) => a.dist - b.dist).map(({ r }) => r)),
+    busiestMonth: rows.length ? { month: busiest, records: perMonth[busiest] } : null,
+  };
+}
