@@ -4,7 +4,8 @@ import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
 import { createDiscogsAuth } from "./discogsAuth.js";
-import { buildSummary, streamedVsOwned } from "./discogsStats.js";
+import { buildSummary, streamedVsOwned, buildValueAdded, conditionOf } from "./discogsStats.js";
+import { createPrices } from "./discogsPrices.js";
 import { createSpotify } from "./spotify.js";
 
 // Το .env διαβάζεται από τον φάκελο του project, από όπου κι αν τρέξει ο server
@@ -66,7 +67,16 @@ async function getUsername() {
 // Σε κάθε φόρτωση ζητάμε μόνο την 1η σελίδα συλλογής + wantlist (2 κλήσεις).
 // Αν το πλήθος και ο πιο πρόσφατος δίσκος είναι ίδια με πριν, απαντάμε από την cache·
 // αλλιώς ξανακατεβάζουμε τα πάντα. Έτσι μια αλλαγή στο Discogs φαίνεται αμέσως.
-let cache = { fingerprint: null, data: null };
+let cache = { fingerprint: null, data: null, releases: [], mediaFieldId: 1 };
+
+// Τιμές marketplace ανά δίσκο (μαζεύονται αργά στο παρασκήνιο)
+const prices = createPrices({ discogs, file: path.join(__dirname, "data", "discogs-prices.json") });
+
+// Ποιο πεδίο της συλλογής είναι το "Media Condition" (συνήθως το 1)
+async function mediaField(user) {
+  const res = await discogs(`/users/${user}/collection/fields`).catch(() => null);
+  return res?.fields?.find((f) => f.name === "Media Condition")?.id || 1;
+}
 let valueCache = { at: 0, value: null };
 const VALUE_CACHE_MS = 30 * 60 * 1000; // η αξία συλλογής αλλάζει αργά
 
@@ -93,13 +103,14 @@ async function loadSummary(force) {
 
   if (!force && cache.data && cache.fingerprint === fingerprint) return cache.data;
 
-  const [releases, wants, value] = await Promise.all([
+  const [releases, wants, value, mediaFieldId] = await Promise.all([
     restOfPages(colPath, "releases", colFirst),
     restOfPages(wantsPath, "wants", wantsFirst),
     collectionValue(user),
+    mediaField(user),
   ]);
   const data = buildSummary({ username: decodeURIComponent(user), releases, wants, value });
-  cache = { fingerprint, data };
+  cache = { fingerprint, data, releases, mediaFieldId };
   console.log(`Discogs: loaded ${data.totalRecords} records, ${data.totalWantlist} wants`);
   return data;
 }
@@ -126,11 +137,22 @@ app.get("/api/discogs/summary", async (req, res) => {
     const top = await spotify.topArtists().catch(() => null);
     const compare = (list) => (list ? streamedVsOwned(list, ownedCounts) : null);
     data.streamedVsOwned = top && { year: top.year, thisYear: compare(top.thisYear), allTime: compare(top.allTime) };
+    // τιμές: ό,τι λείπει μαζεύεται στο παρασκήνιο· η κάρτα δείχνει όσα έχουν έρθει μέχρι τώρα
+    const { releases, mediaFieldId } = cache;
+    prices.refresh(releases.map((r) => ({ id: r.id, condition: conditionOf(r, mediaFieldId) })));
+    data.valueAdded = buildValueAdded({ releases, priceOf: prices.priceOf, mediaFieldId, status: prices.status() });
     res.json(data);
   } catch (error) {
     console.error(error.message);
     res.status(error.status === 401 ? 401 : 502).json({ error: error.message });
   }
+});
+
+// Μόνο το Value Added per Month, από την cache (χωρίς κλήσεις στο Discogs): η σελίδα το ξαναζητάει όσο μαζεύονται τιμές
+app.get("/api/discogs/value", (req, res) => {
+  const { releases, mediaFieldId } = cache;
+  if (!releases.length) return res.status(404).json({ error: "Collection not loaded yet" });
+  res.json(buildValueAdded({ releases, priceOf: prices.priceOf, mediaFieldId, status: prices.status() }));
 });
 
 // Συμβατότητα με τον παλιό κώδικα: μόνο τα δύο νούμερα

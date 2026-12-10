@@ -2,6 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { discogsMock } from "./discogsMock";
 
 const SUMMARY_URL = "http://localhost:3000/api/discogs/summary";
+const VALUE_URL = "http://localhost:3000/api/discogs/value";
+const VALUE_EVERY_MS = 20 * 1000;
 
 // Η σύγκριση με το Spotify από τον server· αν λείπει (π.χ. δεν υπάρχει export), μένει η sample
 function sampleCompare() {
@@ -15,7 +17,7 @@ function sampleCompare() {
 
 /**
  * Φέρνει τα δεδομένα Discogs από τον server.
- * Ό,τι δεν δίνει το API (π.χ. τιμές marketplace, BPM) μένει από το discogsMock.
+ * Ό,τι δεν δίνει ακόμα ο server (π.χ. Most Valuable, Rediscover) μένει από το discogsMock.
  * live = false σημαίνει ότι όλη η σελίδα δείχνει sample data.
  */
 export function useDiscogs() {
@@ -55,6 +57,19 @@ export function useDiscogs() {
       cancelled = true;
     };
   }, [reloadKey]);
+
+  // Όσο ο server μαζεύει τιμές (την πρώτη φορά θέλει λίγα λεπτά), ανανεώνουμε μόνο το Value Added
+  const fetchingPrices = state.live && state.data.valueAdded?.status?.running;
+  useEffect(() => {
+    if (!fetchingPrices) return undefined;
+    const timer = setInterval(() => {
+      fetch(VALUE_URL)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((valueAdded) => valueAdded && setState((s) => ({ ...s, data: { ...s.data, valueAdded } })))
+        .catch(() => {});
+    }, VALUE_EVERY_MS);
+    return () => clearInterval(timer);
+  }, [fetchingPrices]);
 
   return { ...state, refresh };
 }

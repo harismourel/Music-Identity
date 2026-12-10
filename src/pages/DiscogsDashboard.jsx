@@ -12,6 +12,7 @@ import ColumnChart from "../components/charts/ColumnChart";
 import DonutChart from "../components/charts/DonutChart";
 import { useDiscogs } from "../data/useDiscogs";
 import StreamedVsOwnedPanel from "../components/discogs/StreamedVsOwnedPanel";
+import ValueAddedPanel from "../components/discogs/ValueAddedPanel";
 
 const Loader = () => <span className="discogs-loader" />;
 
@@ -113,7 +114,7 @@ function DiscogsDashboard() {
         </Panel>
       </div>
 
-      {/* Labels / formats / BPM */}
+      {/* Labels / formats / αξία ανά μήνα */}
       <div className="dash-grid dash-grid--3">
         <Panel icon={Icon.star} title="Top Labels">
           <BarList variant="purple" items={d.labels.map((l) => ({ label: l.name, value: l.records }))} />
@@ -130,12 +131,7 @@ function DiscogsDashboard() {
             ].filter(Boolean)}
           />
         </Panel>
-        <Panel icon={Icon.heat} title="BPM Profile" extra={<Pill variant="purple">via Beatport · soon</Pill>}>
-          <ColumnChart data={d.bpm} xKey="bpm" yKey="tracks" unit="tracks" height={200} highlightIndex={4} />
-          <Insight>
-            🎧 Sweet spot: <b>{d.bpmSweetSpot}</b> · most common key <b>{d.topKey}</b>
-          </Insight>
-        </Panel>
+        <ValueAddedPanel data={d.valueAdded} collectionValue={d.value?.median} />
       </div>
     </div>
   );

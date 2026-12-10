@@ -148,3 +148,65 @@ export function buildSummary({ username, releases, wants, value, now = Date.now(
     ownedReleases: infos.map((i) => ({ title: i.title, artist: artistOf(i), year: i.year || null })),
   };
 }
+
+// "Near Mint (NM or M-)" → "NM", "Very Good Plus (VG+)" → "VG+"
+const shortCondition = (c) => c?.match(/\(([^)\s]+)/)?.[1] || null;
+
+// Η κατάσταση του δίσκου (Media Condition) από τα notes της συλλογής
+export const conditionOf = (release, mediaFieldId) => release.notes?.find((n) => n.field_id === mediaFieldId)?.value || null;
+
+/**
+ * Value Added per Month: πόσους δίσκους πρόσθεσες κάθε μήνα και πόσο αξίζουν σήμερα,
+ * και οι 5 πιο ακριβοί δίσκοι της συλλογής.
+ * @param {(id, condition) => {price, currency, source}|null} priceOf  από το discogsPrices
+ */
+export function buildValueAdded({ releases, priceOf, mediaFieldId, status, now = Date.now() }) {
+  const year = new Date(now).getFullYear();
+  const rows = releases.map((r) => {
+    const i = r.basic_information || {};
+    const condition = conditionOf(r, mediaFieldId);
+    const p = priceOf(r.id, condition);
+    return {
+      added: r.date_added ? new Date(r.date_added) : null,
+      price: p?.price ?? null,
+      currency: p?.currency || null,
+      source: p?.source || null,
+      checked: Boolean(p),
+      title: i.title,
+      artist: artistOf(i),
+      format: formatOf(i),
+      year: i.year || null,
+      condition: shortCondition(condition),
+      image: i.thumb || null,
+    };
+  });
+
+  const months = Array.from({ length: 12 }, (_, m) => ({ month: m, records: 0, value: 0 }));
+  const thisYear = rows.filter((r) => r.added?.getFullYear() === year);
+  for (const r of thisYear) {
+    months[r.added.getMonth()].records += 1;
+    months[r.added.getMonth()].value += r.price || 0;
+  }
+
+  // το νόμισμα που εμφανίζεται πιο συχνά (συνήθως EUR)
+  const currencies = rows.map((r) => r.currency).filter(Boolean);
+  const currency = currencies.sort((a, b) => currencies.filter((c) => c === b).length - currencies.filter((c) => c === a).length)[0] || "EUR";
+
+  return {
+    year,
+    currency,
+    months,
+    total: thisYear.reduce((s, r) => s + (r.price || 0), 0),
+    records: thisYear.length,
+    unpriced: thisYear.filter((r) => r.checked && r.price == null).length,
+    pending: thisYear.filter((r) => !r.checked).length,
+    suggested: rows.some((r) => r.source === "suggested"),
+    top: rows
+      .filter((r) => r.price != null)
+      .sort((a, b) => b.price - a.price)
+      .slice(0, 5)
+      .map(({ title, artist, format, year: y, condition, image, price }) => ({ title, artist, format, year: y, condition, image, price })),
+    collectionTotal: rows.reduce((s, r) => s + (r.price || 0), 0),
+    status,
+  };
+}
