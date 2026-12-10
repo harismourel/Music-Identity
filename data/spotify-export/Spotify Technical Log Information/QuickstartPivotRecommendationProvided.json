@@ -1,0 +1,42 @@
+[
+  {
+    "context_time": 1787238116858,
+    "message_interaction_id": "7E015528-7DE3-4B14-B730-3BFEF704D773",
+    "message_request_id": "",
+    "message_user_context": [
+      "car"
+    ],
+    "message_content_type": "MUSIC",
+    "message_action": "TRANSFER",
+    "message_result": "SUCCESS",
+    "message_feature_identifier": "jumpstart",
+    "message_has_tts_intro": false,
+    "message_player_state_status": "PLAYING",
+    "message_previous_content_type": "MUSIC",
+    "message_target_device_id": "4cca126280d0e729ba950b62e4761c3ba74e9c9e",
+    "message_previous_playback_device_id": null,
+    "message_recommendation_context_uri": "spotify:album:3DWP3j1ZNxx2UsFGBsGFp9",
+    "message_previous_context_uri": "spotify:album:3DWP3j1ZNxx2UsFGBsGFp9",
+    "timestamp_utc": "2026-08-20T15:01:56.858Z"
+  },
+  {
+    "context_time": 1787218597026,
+    "message_interaction_id": "A243D810-E500-4041-AA9D-7BECB49501EC",
+    "message_request_id": "",
+    "message_user_context": [
+      "car"
+    ],
+    "message_content_type": "MUSIC",
+    "message_action": "RESUME",
+    "message_result": "SUCCESS",
+    "message_feature_identifier": "jumpstart",
+    "message_has_tts_intro": false,
+    "message_player_state_status": "PAUSED",
+    "message_previous_content_type": "MUSIC",
+    "message_target_device_id": "4cca126280d0e729ba950b62e4761c3ba74e9c9e",
+    "message_previous_playback_device_id": null,
+    "message_recommendation_context_uri": "spotify:album:3DWP3j1ZNxx2UsFGBsGFp9",
+    "message_previous_context_uri": "spotify:album:3DWP3j1ZNxx2UsFGBsGFp9",
+    "timestamp_utc": "2026-08-20T09:36:37.026Z"
+  }
+]

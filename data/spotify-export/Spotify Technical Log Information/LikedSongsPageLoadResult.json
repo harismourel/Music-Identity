@@ -1,0 +1,17 @@
+[
+  {
+    "context_time": 1796227634213,
+    "context_receiver_service_timestamp": 1796227639714,
+    "context_device_manufacturer": "apple",
+    "context_device_model": "iPhone15,2",
+    "context_device_type": "mobile",
+    "context_os_name": "ios",
+    "context_os_version": "27.2.1",
+    "context_application_version": "9.2.4.2656",
+    "context_conn_country": "GR",
+    "message_success": true,
+    "message_track_count": 50,
+    "message_active_filter_chip": "",
+    "timestamp_utc": "2026-12-02T16:07:14.213Z"
+  }
+]

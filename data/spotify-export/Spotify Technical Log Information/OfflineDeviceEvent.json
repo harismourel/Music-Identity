@@ -1,0 +1,282 @@
+[
+  {
+    "context_time": 1795548150546,
+    "message_device_id": "6531343434336336633763653038316664383839343932653838383331633430",
+    "message_cache_id": "89cbe1b8a923235e69107aab987aa9e0",
+    "message_name": "iPhone",
+    "message_connect_type": "SMARTPHONE",
+    "message_platform": "IPHONE_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-11-24T19:22:30.546Z"
+  },
+  {
+    "context_time": 1791895322790,
+    "message_device_id": "46353246324633452d434532312d354130322d384238342d413934323842444331364441",
+    "message_cache_id": "ad1a883e205a19a306b4b0607fa7f7ea",
+    "message_name": "MacBook Air - harismourer",
+    "message_connect_type": "COMPUTER",
+    "message_platform": "OSX_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-10-13T12:42:02.790Z"
+  },
+  {
+    "context_time": 1792501597192,
+    "message_device_id": "46353246324633452d434532312d354130322d384238342d413934323842444331364441",
+    "message_cache_id": "ad1a883e205a19a306b4b0607fa7f7ea",
+    "message_name": "MacBook Air - harismourer",
+    "message_connect_type": "COMPUTER",
+    "message_platform": "OSX_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-10-20T13:06:37.192Z"
+  },
+  {
+    "context_time": 1796156556680,
+    "message_device_id": "6531343434336336633763653038316664383839343932653838383331633430",
+    "message_cache_id": "89cbe1b8a923235e69107aab987aa9e0",
+    "message_name": "iPhone",
+    "message_connect_type": "SMARTPHONE",
+    "message_platform": "IPHONE_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-12-01T20:22:36.680Z"
+  },
+  {
+    "context_time": 1791729646671,
+    "message_device_id": "6531343434336336633763653038316664383839343932653838383331633430",
+    "message_cache_id": "89cbe1b8a923235e69107aab987aa9e0",
+    "message_name": "iPhone",
+    "message_connect_type": "SMARTPHONE",
+    "message_platform": "IPHONE_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-10-11T14:40:46.671Z"
+  },
+  {
+    "context_time": 1792693585457,
+    "message_device_id": "c7afb4621a0bd5774d4aa98d7ac84100b2e8dca6",
+    "message_cache_id": "1cfbc2c50835f0402c90ad54213a6e2e",
+    "message_name": "Apple Watch",
+    "message_connect_type": "SMARTWATCH",
+    "message_platform": "WATCHOS",
+    "message_event": "put",
+    "timestamp_utc": "2026-10-22T18:26:25.457Z"
+  },
+  {
+    "context_time": 1795108118662,
+    "message_device_id": "46353246324633452d434532312d354130322d384238342d413934323842444331364441",
+    "message_cache_id": "ad1a883e205a19a306b4b0607fa7f7ea",
+    "message_name": "MacBook Air - harismourer",
+    "message_connect_type": "COMPUTER",
+    "message_platform": "OSX_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-11-19T17:08:38.662Z"
+  },
+  {
+    "context_time": 1793780553543,
+    "message_device_id": "46353246324633452d434532312d354130322d384238342d413934323842444331364441",
+    "message_cache_id": "ad1a883e205a19a306b4b0607fa7f7ea",
+    "message_name": "MacBook Air - harismourer",
+    "message_connect_type": "COMPUTER",
+    "message_platform": "OSX_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-11-04T08:22:33.543Z"
+  },
+  {
+    "context_time": 1793112605864,
+    "message_device_id": "46353246324633452d434532312d354130322d384238342d413934323842444331364441",
+    "message_cache_id": "ad1a883e205a19a306b4b0607fa7f7ea",
+    "message_name": "MacBook Air - harismourer",
+    "message_connect_type": "COMPUTER",
+    "message_platform": "OSX_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-10-27T14:50:05.864Z"
+  },
+  {
+    "context_time": 1792353061839,
+    "message_device_id": "6531343434336336633763653038316664383839343932653838383331633430",
+    "message_cache_id": "89cbe1b8a923235e69107aab987aa9e0",
+    "message_name": "iPhone",
+    "message_connect_type": "SMARTPHONE",
+    "message_platform": "IPHONE_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-10-18T19:51:01.839Z"
+  },
+  {
+    "context_time": 1794938642983,
+    "message_device_id": "6531343434336336633763653038316664383839343932653838383331633430",
+    "message_cache_id": "89cbe1b8a923235e69107aab987aa9e0",
+    "message_name": "iPhone",
+    "message_connect_type": "SMARTPHONE",
+    "message_platform": "IPHONE_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-11-17T18:04:02.983Z"
+  },
+  {
+    "context_time": 1794327996154,
+    "message_device_id": "6531343434336336633763653038316664383839343932653838383331633430",
+    "message_cache_id": "89cbe1b8a923235e69107aab987aa9e0",
+    "message_name": "iPhone",
+    "message_connect_type": "SMARTPHONE",
+    "message_platform": "IPHONE_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-11-10T16:26:36.154Z"
+  },
+  {
+    "context_time": 1794411744636,
+    "message_device_id": "46353246324633452d434532312d354130322d384238342d413934323842444331364441",
+    "message_cache_id": "ad1a883e205a19a306b4b0607fa7f7ea",
+    "message_name": "MacBook Air - harismourer",
+    "message_connect_type": "COMPUTER",
+    "message_platform": "OSX_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-11-11T15:42:24.636Z"
+  },
+  {
+    "context_time": 1795799753885,
+    "message_device_id": "46353246324633452d434532312d354130322d384238342d413934323842444331364441",
+    "message_cache_id": "ad1a883e205a19a306b4b0607fa7f7ea",
+    "message_name": "MacBook Air - harismourer",
+    "message_connect_type": "COMPUTER",
+    "message_platform": "OSX_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-11-27T17:15:53.885Z"
+  },
+  {
+    "context_time": 1796334930558,
+    "message_device_id": "c7afb4621a0bd5774d4aa98d7ac84100b2e8dca6",
+    "message_cache_id": "1cfbc2c50835f0402c90ad54213a6e2e",
+    "message_name": "Apple Watch",
+    "message_connect_type": "SMARTWATCH",
+    "message_platform": "WATCHOS",
+    "message_event": "put",
+    "timestamp_utc": "2026-12-03T21:55:30.558Z"
+  },
+  {
+    "context_time": 1793715256429,
+    "message_device_id": "6531343434336336633763653038316664383839343932653838383331633430",
+    "message_cache_id": "89cbe1b8a923235e69107aab987aa9e0",
+    "message_name": "iPhone",
+    "message_connect_type": "SMARTPHONE",
+    "message_platform": "IPHONE_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-11-03T14:14:16.429Z"
+  },
+  {
+    "context_time": 1793047200691,
+    "message_device_id": "6531343434336336633763653038316664383839343932653838383331633430",
+    "message_cache_id": "89cbe1b8a923235e69107aab987aa9e0",
+    "message_name": "iPhone",
+    "message_connect_type": "SMARTPHONE",
+    "message_platform": "IPHONE_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-10-26T20:40:00.691Z"
+  },
+  {
+    "context_time": 1789805703183,
+    "message_device_id": "c7afb4621a0bd5774d4aa98d7ac84100b2e8dca6",
+    "message_cache_id": "1cfbc2c50835f0402c90ad54213a6e2e",
+    "message_name": "Apple Watch",
+    "message_connect_type": "SMARTWATCH",
+    "message_platform": "WATCHOS",
+    "message_event": "put",
+    "timestamp_utc": "2026-09-19T08:15:03.183Z"
+  },
+  {
+    "context_time": 1789232664384,
+    "message_device_id": "c7afb4621a0bd5774d4aa98d7ac84100b2e8dca6",
+    "message_cache_id": "1cfbc2c50835f0402c90ad54213a6e2e",
+    "message_name": "Apple Watch",
+    "message_connect_type": "SMARTWATCH",
+    "message_platform": "WATCHOS",
+    "message_event": "put",
+    "timestamp_utc": "2026-09-12T17:04:24.384Z"
+  },
+  {
+    "context_time": 1791287421577,
+    "message_device_id": "46353246324633452d434532312d354130322d384238342d413934323842444331364441",
+    "message_cache_id": "ad1a883e205a19a306b4b0607fa7f7ea",
+    "message_name": "MacBook Air - harismourer",
+    "message_connect_type": "COMPUTER",
+    "message_platform": "OSX_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-10-06T11:50:21.577Z"
+  },
+  {
+    "context_time": 1791118424851,
+    "message_device_id": "c7afb4621a0bd5774d4aa98d7ac84100b2e8dca6",
+    "message_cache_id": "1cfbc2c50835f0402c90ad54213a6e2e",
+    "message_name": "Apple Watch",
+    "message_connect_type": "SMARTWATCH",
+    "message_platform": "WATCHOS",
+    "message_event": "put",
+    "timestamp_utc": "2026-10-04T12:53:44.851Z"
+  },
+  {
+    "context_time": 1789283508752,
+    "message_device_id": "46353246324633452d434532312d354130322d384238342d413934323842444331364441",
+    "message_cache_id": "ad1a883e205a19a306b4b0607fa7f7ea",
+    "message_name": "MacBook Air - harismourer",
+    "message_connect_type": "COMPUTER",
+    "message_platform": "OSX_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-09-13T07:11:48.752Z"
+  },
+  {
+    "context_time": 1790326253308,
+    "message_device_id": "6531343434336336633763653038316664383839343932653838383331633430",
+    "message_cache_id": "89cbe1b8a923235e69107aab987aa9e0",
+    "message_name": "iPhone",
+    "message_connect_type": "SMARTPHONE",
+    "message_platform": "IPHONE_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-09-25T08:50:53.308Z"
+  },
+  {
+    "context_time": 1790670565451,
+    "message_device_id": "46353246324633452d434532312d354130322d384238342d413934323842444331364441",
+    "message_cache_id": "ad1a883e205a19a306b4b0607fa7f7ea",
+    "message_name": "MacBook Air - harismourer",
+    "message_connect_type": "COMPUTER",
+    "message_platform": "OSX_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-09-29T08:29:25.451Z"
+  },
+  {
+    "context_time": 1789063302779,
+    "message_device_id": "6531343434336336633763653038316664383839343932653838383331633430",
+    "message_cache_id": "89cbe1b8a923235e69107aab987aa9e0",
+    "message_name": "iPhone",
+    "message_connect_type": "SMARTPHONE",
+    "message_platform": "IPHONE_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-09-10T18:01:42.779Z"
+  },
+  {
+    "context_time": 1789716354353,
+    "message_device_id": "6531343434336336633763653038316664383839343932653838383331633430",
+    "message_cache_id": "89cbe1b8a923235e69107aab987aa9e0",
+    "message_name": "iPhone",
+    "message_connect_type": "SMARTPHONE",
+    "message_platform": "IPHONE_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-09-18T07:25:54.353Z"
+  },
+  {
+    "context_time": 1791033018303,
+    "message_device_id": "6531343434336336633763653038316664383839343932653838383331633430",
+    "message_cache_id": "89cbe1b8a923235e69107aab987aa9e0",
+    "message_name": "iPhone",
+    "message_connect_type": "SMARTPHONE",
+    "message_platform": "IPHONE_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-10-03T13:10:18.303Z"
+  },
+  {
+    "context_time": 1789888740119,
+    "message_device_id": "46353246324633452d434532312d354130322d384238342d413934323842444331364441",
+    "message_cache_id": "ad1a883e205a19a306b4b0607fa7f7ea",
+    "message_name": "MacBook Air - harismourer",
+    "message_connect_type": "COMPUTER",
+    "message_platform": "OSX_ARM64",
+    "message_event": "put",
+    "timestamp_utc": "2026-09-20T07:19:00.119Z"
+  }
+]

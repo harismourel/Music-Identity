@@ -1,0 +1,20 @@
+[
+  {
+    "context_time": 1796228649619,
+    "message_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "message_response_type": "code",
+    "message_fronted_version": "NO_VERSION",
+    "message_redirect_uri": "https://support.spotify.com",
+    "message_client_app_id": "",
+    "timestamp_utc": "2026-12-02T16:24:09.619Z"
+  },
+  {
+    "context_time": 1796228649615,
+    "message_user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+    "message_response_type": "code",
+    "message_fronted_version": "NO_VERSION",
+    "message_redirect_uri": "https://support.spotify.com",
+    "message_client_app_id": "",
+    "timestamp_utc": "2026-12-02T16:24:09.615Z"
+  }
+]

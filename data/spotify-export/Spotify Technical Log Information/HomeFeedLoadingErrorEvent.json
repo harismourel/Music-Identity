@@ -1,0 +1,18 @@
+[
+  {
+    "context_time": 1796332335876,
+    "context_receiver_service_timestamp": 1796332340567,
+    "context_device_manufacturer": "apple",
+    "context_device_model": "iPhone15,2",
+    "context_device_type": "mobile",
+    "context_os_name": "ios",
+    "context_os_version": "27.2.1",
+    "context_application_version": "9.2.4.2656",
+    "context_conn_country": "GR",
+    "message_http_status_code": null,
+    "message_feed_id": "default",
+    "message_is_offline": null,
+    "message_error_message": "com.spotify.connectivity.oauth (13): Δεν ήταν δυνατή η ολοκλήρωση της λειτουργίας. (σφάλμα com.spotify.connectivity.oauth 13.)",
+    "timestamp_utc": "2026-12-03T21:12:15.876Z"
+  }
+]

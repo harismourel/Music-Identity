@@ -1,0 +1,2594 @@
+[
+  {
+    "context_time": 1795714061241,
+    "message_token": "1FAUa8nXRnz7LiWaAPQlSQ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-26T17:27:41.241Z"
+  },
+  {
+    "context_time": 1795251592857,
+    "message_token": "4ykhGbxuVfKEsFXl5kV8Bf",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-21T08:59:52.857Z"
+  },
+  {
+    "context_time": 1793965947763,
+    "message_token": "3vqYN05EjNGTvs5154ZtTC",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-06T11:52:27.763Z"
+  },
+  {
+    "context_time": 1792996496419,
+    "message_token": "6GDIrORspyK30U2xMudTio",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-26T06:34:56.419Z"
+  },
+  {
+    "context_time": 1796321853316,
+    "message_token": "5GigtdEnAupyAPK5vWKDuj",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-12-03T18:17:33.316Z"
+  },
+  {
+    "context_time": 1793316892292,
+    "message_token": "5vjKDikO50JDbr0cluyEJD",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-29T23:34:52.292Z"
+  },
+  {
+    "context_time": 1791489394990,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-08T19:56:34.990Z"
+  },
+  {
+    "context_time": 1794320603045,
+    "message_token": "3pexj0owgpaeEyVWNYHGVv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-10T14:23:23.045Z"
+  },
+  {
+    "context_time": 1794163771881,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-08T18:49:31.881Z"
+  },
+  {
+    "context_time": 1794917053758,
+    "message_token": "3Sxkmnqdv1U1jRmyqEy8L9",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-17T12:04:13.758Z"
+  },
+  {
+    "context_time": 1792426140113,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-19T16:09:00.113Z"
+  },
+  {
+    "context_time": 1795358913189,
+    "message_token": "4ykhGbxuVfKEsFXl5kV8Bf",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-22T14:48:33.189Z"
+  },
+  {
+    "context_time": 1794156097607,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-08T16:41:37.607Z"
+  },
+  {
+    "context_time": 1793302759485,
+    "message_token": "5vjKDikO50JDbr0cluyEJD",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-29T19:39:19.485Z"
+  },
+  {
+    "context_time": 1793373139194,
+    "message_token": "4wr9ZlW0fss3tqS2vKLHoO",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-30T15:12:19.194Z"
+  },
+  {
+    "context_time": 1795827907512,
+    "message_token": "3qj6K7wY7WcSJtPym1cuYD",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-28T01:05:07.512Z"
+  },
+  {
+    "context_time": 1796385937688,
+    "message_token": "5GigtdEnAupyAPK5vWKDuj",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-12-04T12:05:37.688Z"
+  },
+  {
+    "context_time": 1794131570919,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-08T09:52:50.919Z"
+  },
+  {
+    "context_time": 1791830277481,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-12T18:37:57.481Z"
+  },
+  {
+    "context_time": 1795472104397,
+    "message_token": "7kdGrLQdM9zY7wfXw26FMv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-23T22:15:04.397Z"
+  },
+  {
+    "context_time": 1794512131723,
+    "message_token": "1jC0xpax0CLpEYHn7eaaj0",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-12T19:35:31.723Z"
+  },
+  {
+    "context_time": 1794653627736,
+    "message_token": "1fyH5KIVQrpZIMDh38o8pw",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-14T10:53:47.736Z"
+  },
+  {
+    "context_time": 1791538422683,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-has-no-bluetooth-permission",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BLUETOOTH",
+    "timestamp_utc": "2026-10-09T09:33:42.683Z"
+  },
+  {
+    "context_time": 1794745350548,
+    "message_token": "1fyH5KIVQrpZIMDh38o8pw",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-15T12:22:30.548Z"
+  },
+  {
+    "context_time": 1794320603055,
+    "message_token": "3pexj0owgpaeEyVWNYHGVv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-10T14:23:23.055Z"
+  },
+  {
+    "context_time": 1792260076584,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-17T18:01:16.584Z"
+  },
+  {
+    "context_time": 1793874302462,
+    "message_token": "4pWBgE2BvFWXEs9AhWgIRR",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-05T10:25:02.462Z"
+  },
+  {
+    "context_time": 1791832605861,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-12T19:16:45.861Z"
+  },
+  {
+    "context_time": 1795177305235,
+    "message_token": "3uinZUrPhmLL2DrU1lbPuQ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-20T12:21:45.235Z"
+  },
+  {
+    "context_time": 1792482759800,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-20T07:52:39.800Z"
+  },
+  {
+    "context_time": 1795623244090,
+    "message_token": "2fbIbGpb6VRDZgDZZClG4V",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-25T16:14:04.090Z"
+  },
+  {
+    "context_time": 1791639297315,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-10T13:34:57.315Z"
+  },
+  {
+    "context_time": 1794747296829,
+    "message_token": "1fyH5KIVQrpZIMDh38o8pw",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-15T12:54:56.829Z"
+  },
+  {
+    "context_time": 1795189233396,
+    "message_token": "3uinZUrPhmLL2DrU1lbPuQ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-20T15:40:33.396Z"
+  },
+  {
+    "context_time": 1793729046429,
+    "message_token": "3bgbAwifHc0i9hBS5ZQUxO",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-03T18:04:06.429Z"
+  },
+  {
+    "context_time": 1795878595778,
+    "message_token": "3qj6K7wY7WcSJtPym1cuYD",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-28T15:09:55.778Z"
+  },
+  {
+    "context_time": 1793907072527,
+    "message_token": "3vqYN05EjNGTvs5154ZtTC",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-05T19:31:12.527Z"
+  },
+  {
+    "context_time": 1791655688431,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-10T18:08:08.431Z"
+  },
+  {
+    "context_time": 1793731046745,
+    "message_token": "2EEZH8L11t4QE2epteaYZC",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-03T18:37:26.745Z"
+  },
+  {
+    "context_time": 1793886457057,
+    "message_token": "4pWBgE2BvFWXEs9AhWgIRR",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-05T13:47:37.057Z"
+  },
+  {
+    "context_time": 1795028669909,
+    "message_token": "3uinZUrPhmLL2DrU1lbPuQ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-18T19:04:29.909Z"
+  },
+  {
+    "context_time": 1796415760075,
+    "message_token": "5GigtdEnAupyAPK5vWKDuj",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-12-04T20:22:40.075Z"
+  },
+  {
+    "context_time": 1792694339025,
+    "message_token": "3fcd3x03YHnyLTmSLcjwNs",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-22T18:38:59.025Z"
+  },
+  {
+    "context_time": 1792089593421,
+    "message_token": "1fR5O3sLpei9ivVcmCobRN",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-15T18:39:53.421Z"
+  },
+  {
+    "context_time": 1791816987483,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-12T14:56:27.483Z"
+  },
+  {
+    "context_time": 1792562573739,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-21T06:02:53.739Z"
+  },
+  {
+    "context_time": 1795248422568,
+    "message_token": "3uinZUrPhmLL2DrU1lbPuQ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-21T08:07:02.568Z"
+  },
+  {
+    "context_time": 1794846410948,
+    "message_token": "6QtidJQzk2wmoXOA2OS2JA",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-16T16:26:50.948Z"
+  },
+  {
+    "context_time": 1795636019911,
+    "message_token": "3oK7qAeLiDCiOHhSEBKNY0",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-25T19:46:59.911Z"
+  },
+  {
+    "context_time": 1794472671031,
+    "message_token": "4SfT3H4ukW0OVSmC6zzKuk",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-12T08:37:51.031Z"
+  },
+  {
+    "context_time": 1792996496417,
+    "message_token": "6GDIrORspyK30U2xMudTio",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-26T06:34:56.417Z"
+  },
+  {
+    "context_time": 1794149855012,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-08T14:57:35.012Z"
+  },
+  {
+    "context_time": 1794328001099,
+    "message_token": "04hwqYcBc31466USt3AKZu",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-10T16:26:41.099Z"
+  },
+  {
+    "context_time": 1793976552560,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-06T14:49:12.560Z"
+  },
+  {
+    "context_time": 1792846780390,
+    "message_token": "6GDIrORspyK30U2xMudTio",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-24T12:59:40.390Z"
+  },
+  {
+    "context_time": 1792089588667,
+    "message_token": "383TXt2TCXVyHYaW5uSDbB",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-15T18:39:48.667Z"
+  },
+  {
+    "context_time": 1795814789763,
+    "message_token": "3qj6K7wY7WcSJtPym1cuYD",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-27T21:26:29.763Z"
+  },
+  {
+    "context_time": 1793438704241,
+    "message_token": "4wr9ZlW0fss3tqS2vKLHoO",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-31T09:25:04.241Z"
+  },
+  {
+    "context_time": 1794747296835,
+    "message_token": "1fyH5KIVQrpZIMDh38o8pw",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-15T12:54:56.835Z"
+  },
+  {
+    "context_time": 1795346130655,
+    "message_token": "4ykhGbxuVfKEsFXl5kV8Bf",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-22T11:15:30.655Z"
+  },
+  {
+    "context_time": 1792089580172,
+    "message_token": "6HMmoExHClwCRZn9plLgEV",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-15T18:39:40.172Z"
+  },
+  {
+    "context_time": 1792686576034,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-22T16:29:36.034Z"
+  },
+  {
+    "context_time": 1793639177818,
+    "message_token": "2VQxAVqbTpYO7VNaacDwMw",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-02T17:06:17.818Z"
+  },
+  {
+    "context_time": 1795429036563,
+    "message_token": "4ykhGbxuVfKEsFXl5kV8Bf",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-23T10:17:16.563Z"
+  },
+  {
+    "context_time": 1792266002787,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-17T19:40:02.787Z"
+  },
+  {
+    "context_time": 1793819734100,
+    "message_token": "2EEZH8L11t4QE2epteaYZC",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-04T19:15:34.100Z"
+  },
+  {
+    "context_time": 1794508432781,
+    "message_token": "4SfT3H4ukW0OVSmC6zzKuk",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-12T18:33:52.781Z"
+  },
+  {
+    "context_time": 1793919381648,
+    "message_token": "3vqYN05EjNGTvs5154ZtTC",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-05T22:56:21.648Z"
+  },
+  {
+    "context_time": 1795112269314,
+    "message_token": "3uinZUrPhmLL2DrU1lbPuQ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-19T18:17:49.314Z"
+  },
+  {
+    "context_time": 1796144820742,
+    "message_token": "2sZjSnLlAGSmpMOJ0emKui",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-12-01T17:07:00.742Z"
+  },
+  {
+    "context_time": 1794302923130,
+    "message_token": "3pexj0owgpaeEyVWNYHGVv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-10T09:28:43.130Z"
+  },
+  {
+    "context_time": 1792677503115,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-22T13:58:23.115Z"
+  },
+  {
+    "context_time": 1792160731869,
+    "message_token": "7tkG4mPslVtnQ2rtoRpwgE",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-16T14:25:31.869Z"
+  },
+  {
+    "context_time": 1794607683412,
+    "message_token": "1fyH5KIVQrpZIMDh38o8pw",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-13T22:08:03.412Z"
+  },
+  {
+    "context_time": 1792941221645,
+    "message_token": "6GDIrORspyK30U2xMudTio",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-25T15:13:41.645Z"
+  },
+  {
+    "context_time": 1794860874784,
+    "message_token": "07KDkTG6KX3zZNub1N3olQ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-16T20:27:54.784Z"
+  },
+  {
+    "context_time": 1792694347142,
+    "message_token": "6hNc84C8P7YsKVg2zmDZ9j",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-22T18:39:07.142Z"
+  },
+  {
+    "context_time": 1791884284084,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-13T09:38:04.084Z"
+  },
+  {
+    "context_time": 1792584485534,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-21T12:08:05.534Z"
+  },
+  {
+    "context_time": 1791703295336,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-11T07:21:35.336Z"
+  },
+  {
+    "context_time": 1792505113561,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-20T14:05:13.561Z"
+  },
+  {
+    "context_time": 1793314040863,
+    "message_token": "5vjKDikO50JDbr0cluyEJD",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-29T22:47:20.863Z"
+  },
+  {
+    "context_time": 1795104075187,
+    "message_token": "3uinZUrPhmLL2DrU1lbPuQ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-19T16:01:15.187Z"
+  },
+  {
+    "context_time": 1792054849892,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-15T09:00:49.892Z"
+  },
+  {
+    "context_time": 1792240271826,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-17T12:31:11.826Z"
+  },
+  {
+    "context_time": 1795430339551,
+    "message_token": "7kdGrLQdM9zY7wfXw26FMv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-23T10:38:59.551Z"
+  },
+  {
+    "context_time": 1795558168739,
+    "message_token": "2fbIbGpb6VRDZgDZZClG4V",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-24T22:09:28.739Z"
+  },
+  {
+    "context_time": 1795546666262,
+    "message_token": "7kdGrLQdM9zY7wfXw26FMv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-24T18:57:46.262Z"
+  },
+  {
+    "context_time": 1796314101837,
+    "message_token": "5GigtdEnAupyAPK5vWKDuj",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-12-03T16:08:21.837Z"
+  },
+  {
+    "context_time": 1793973283889,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-06T13:54:43.889Z"
+  },
+  {
+    "context_time": 1794173639443,
+    "message_token": "3pexj0owgpaeEyVWNYHGVv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-08T21:33:59.443Z"
+  },
+  {
+    "context_time": 1791894964618,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-13T12:36:04.618Z"
+  },
+  {
+    "context_time": 1791907937519,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-13T16:12:17.519Z"
+  },
+  {
+    "context_time": 1795158273803,
+    "message_token": "3uinZUrPhmLL2DrU1lbPuQ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-20T07:04:33.803Z"
+  },
+  {
+    "context_time": 1795547769876,
+    "message_token": "1hq1WzNsYOy6rUH6xxwgmM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-24T19:16:09.876Z"
+  },
+  {
+    "context_time": 1792165653111,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-16T15:47:33.111Z"
+  },
+  {
+    "context_time": 1793715072843,
+    "message_token": "0Ut9zjHlszb6sBTsuj372X",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-03T14:11:12.843Z"
+  },
+  {
+    "context_time": 1794049487838,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-07T11:04:47.838Z"
+  },
+  {
+    "context_time": 1793316892289,
+    "message_token": "5vjKDikO50JDbr0cluyEJD",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-29T23:34:52.289Z"
+  },
+  {
+    "context_time": 1796420042868,
+    "message_token": "5GigtdEnAupyAPK5vWKDuj",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-12-04T21:34:02.868Z"
+  },
+  {
+    "context_time": 1793646543342,
+    "message_token": "0Ut9zjHlszb6sBTsuj372X",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-02T19:09:03.342Z"
+  },
+  {
+    "context_time": 1793302753821,
+    "message_token": "6wNT4JY3piEIMClpumTcGd",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-29T19:39:13.821Z"
+  },
+  {
+    "context_time": 1796227635960,
+    "message_token": "5GigtdEnAupyAPK5vWKDuj",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-12-02T16:07:15.960Z"
+  },
+  {
+    "context_time": 1796067626580,
+    "message_token": "1CDDQyICRySdAPEChwUZnv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-30T19:40:26.580Z"
+  },
+  {
+    "context_time": 1794680391406,
+    "message_token": "1fyH5KIVQrpZIMDh38o8pw",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-14T18:19:51.406Z"
+  },
+  {
+    "context_time": 1794054903084,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-07T12:35:03.084Z"
+  },
+  {
+    "context_time": 1792694357223,
+    "message_token": "6GDIrORspyK30U2xMudTio",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-22T18:39:17.223Z"
+  },
+  {
+    "context_time": 1796042635235,
+    "message_token": "3qj6K7wY7WcSJtPym1cuYD",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-30T12:43:55.235Z"
+  },
+  {
+    "context_time": 1795257515829,
+    "message_token": "4ykhGbxuVfKEsFXl5kV8Bf",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-21T10:38:35.829Z"
+  },
+  {
+    "context_time": 1795250422892,
+    "message_token": "4ykhGbxuVfKEsFXl5kV8Bf",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-21T08:40:22.892Z"
+  },
+  {
+    "context_time": 1794828435994,
+    "message_token": "6QtidJQzk2wmoXOA2OS2JA",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-16T11:27:15.994Z"
+  },
+  {
+    "context_time": 1795425412558,
+    "message_token": "4ykhGbxuVfKEsFXl5kV8Bf",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-23T09:16:52.558Z"
+  },
+  {
+    "context_time": 1796071316038,
+    "message_token": "1CDDQyICRySdAPEChwUZnv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-30T20:41:56.038Z"
+  },
+  {
+    "context_time": 1793265573066,
+    "message_token": "6wNT4JY3piEIMClpumTcGd",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-29T09:19:33.066Z"
+  },
+  {
+    "context_time": 1793445066134,
+    "message_token": "4wr9ZlW0fss3tqS2vKLHoO",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-31T11:11:06.134Z"
+  },
+  {
+    "context_time": 1794393672496,
+    "message_token": "4SfT3H4ukW0OVSmC6zzKuk",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-11T10:41:12.496Z"
+  },
+  {
+    "context_time": 1791487470912,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-08T19:24:30.912Z"
+  },
+  {
+    "context_time": 1795194723555,
+    "message_token": "3uinZUrPhmLL2DrU1lbPuQ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-20T17:12:03.555Z"
+  },
+  {
+    "context_time": 1791539946326,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-09T09:59:06.326Z"
+  },
+  {
+    "context_time": 1795706472352,
+    "message_token": "1FAUa8nXRnz7LiWaAPQlSQ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-26T15:21:12.352Z"
+  },
+  {
+    "context_time": 1796042635231,
+    "message_token": "3qj6K7wY7WcSJtPym1cuYD",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-30T12:43:55.231Z"
+  },
+  {
+    "context_time": 1792737899005,
+    "message_token": "6GDIrORspyK30U2xMudTio",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-23T06:44:59.005Z"
+  },
+  {
+    "context_time": 1794593197660,
+    "message_token": "1jC0xpax0CLpEYHn7eaaj0",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-13T18:06:37.660Z"
+  },
+  {
+    "context_time": 1795721357891,
+    "message_token": "3qj6K7wY7WcSJtPym1cuYD",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-26T19:29:17.891Z"
+  },
+  {
+    "context_time": 1796060409641,
+    "message_token": "1CDDQyICRySdAPEChwUZnv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-30T17:40:09.641Z"
+  },
+  {
+    "context_time": 1796334141291,
+    "message_token": "5GigtdEnAupyAPK5vWKDuj",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-12-03T21:42:21.291Z"
+  },
+  {
+    "context_time": 1791999874414,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-14T17:44:34.414Z"
+  },
+  {
+    "context_time": 1794335712739,
+    "message_token": "4SfT3H4ukW0OVSmC6zzKuk",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-10T18:35:12.739Z"
+  },
+  {
+    "context_time": 1793299141284,
+    "message_token": "6wNT4JY3piEIMClpumTcGd",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-29T18:39:01.284Z"
+  },
+  {
+    "context_time": 1793639927784,
+    "message_token": "2VQxAVqbTpYO7VNaacDwMw",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-02T17:18:47.784Z"
+  },
+  {
+    "context_time": 1792694342031,
+    "message_token": "2z7AazydBAe6aYQvU4HPhc",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-22T18:39:02.031Z"
+  },
+  {
+    "context_time": 1792773342497,
+    "message_token": "6GDIrORspyK30U2xMudTio",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-23T16:35:42.497Z"
+  },
+  {
+    "context_time": 1794152734917,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-08T15:45:34.917Z"
+  },
+  {
+    "context_time": 1793725838359,
+    "message_token": "3bgbAwifHc0i9hBS5ZQUxO",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-03T17:10:38.359Z"
+  },
+  {
+    "context_time": 1795073102565,
+    "message_token": "3uinZUrPhmLL2DrU1lbPuQ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-19T07:25:02.565Z"
+  },
+  {
+    "context_time": 1792615084465,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-21T20:38:04.465Z"
+  },
+  {
+    "context_time": 1794320603051,
+    "message_token": "3pexj0owgpaeEyVWNYHGVv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-10T14:23:23.051Z"
+  },
+  {
+    "context_time": 1794860874785,
+    "message_token": "07KDkTG6KX3zZNub1N3olQ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-16T20:27:54.785Z"
+  },
+  {
+    "context_time": 1796144814596,
+    "message_token": "1CDDQyICRySdAPEChwUZnv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-12-01T17:06:54.596Z"
+  },
+  {
+    "context_time": 1794685275192,
+    "message_token": "1fyH5KIVQrpZIMDh38o8pw",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-14T19:41:15.192Z"
+  },
+  {
+    "context_time": 1792089576249,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-15T18:39:36.249Z"
+  },
+  {
+    "context_time": 1793864836092,
+    "message_token": "4pWBgE2BvFWXEs9AhWgIRR",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-05T07:47:16.092Z"
+  },
+  {
+    "context_time": 1795516583039,
+    "message_token": "7kdGrLQdM9zY7wfXw26FMv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-24T10:36:23.039Z"
+  },
+  {
+    "context_time": 1794153839268,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-08T16:03:59.268Z"
+  },
+  {
+    "context_time": 1796236469796,
+    "message_token": "5GigtdEnAupyAPK5vWKDuj",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-12-02T18:34:29.796Z"
+  },
+  {
+    "context_time": 1794701403185,
+    "message_token": "1fyH5KIVQrpZIMDh38o8pw",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-15T00:10:03.185Z"
+  },
+  {
+    "context_time": 1793481675319,
+    "message_token": "5jzibn7qij4Ss6VHWfMPTX",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-31T21:21:15.319Z"
+  },
+  {
+    "context_time": 1791640816871,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-10T14:00:16.871Z"
+  },
+  {
+    "context_time": 1794087754365,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-07T21:42:34.365Z"
+  },
+  {
+    "context_time": 1795094552234,
+    "message_token": "3uinZUrPhmLL2DrU1lbPuQ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-19T13:22:32.234Z"
+  },
+  {
+    "context_time": 1795250118360,
+    "message_token": "2EDMC4CIbaoaibVPb23XQX",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-21T08:35:18.360Z"
+  },
+  {
+    "context_time": 1793602182457,
+    "message_token": "5jzibn7qij4Ss6VHWfMPTX",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-02T06:49:42.457Z"
+  },
+  {
+    "context_time": 1795623249375,
+    "message_token": "62nekpAAIqLvQS2Kl4PtyI",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-25T16:14:09.375Z"
+  },
+  {
+    "context_time": 1794147756324,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-08T14:22:36.324Z"
+  },
+  {
+    "context_time": 1793552260407,
+    "message_token": "5jzibn7qij4Ss6VHWfMPTX",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-01T16:57:40.407Z"
+  },
+  {
+    "context_time": 1794315569117,
+    "message_token": "3pexj0owgpaeEyVWNYHGVv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-10T12:59:29.117Z"
+  },
+  {
+    "context_time": 1793347227743,
+    "message_token": "4wr9ZlW0fss3tqS2vKLHoO",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-30T08:00:27.743Z"
+  },
+  {
+    "context_time": 1794253954961,
+    "message_token": "3pexj0owgpaeEyVWNYHGVv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-09T19:52:34.961Z"
+  },
+  {
+    "context_time": 1795686661714,
+    "message_token": "3oK7qAeLiDCiOHhSEBKNY0",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-26T09:51:01.714Z"
+  },
+  {
+    "context_time": 1792595679741,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-21T15:14:39.741Z"
+  },
+  {
+    "context_time": 1796332344817,
+    "message_token": "5GigtdEnAupyAPK5vWKDuj",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-12-03T21:12:24.817Z"
+  },
+  {
+    "context_time": 1795164255953,
+    "message_token": "3uinZUrPhmLL2DrU1lbPuQ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-20T08:44:15.953Z"
+  },
+  {
+    "context_time": 1793730569290,
+    "message_token": "4L2kLYLCuJCWKWF6By0QmL",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-03T18:29:29.290Z"
+  },
+  {
+    "context_time": 1792340184003,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-18T16:16:24.003Z"
+  },
+  {
+    "context_time": 1793991902289,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-06T19:05:02.289Z"
+  },
+  {
+    "context_time": 1796156284190,
+    "message_token": "5GigtdEnAupyAPK5vWKDuj",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-12-01T20:18:04.190Z"
+  },
+  {
+    "context_time": 1795686661718,
+    "message_token": "3oK7qAeLiDCiOHhSEBKNY0",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-26T09:51:01.718Z"
+  },
+  {
+    "context_time": 1796391953097,
+    "message_token": "5GigtdEnAupyAPK5vWKDuj",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-12-04T13:45:53.097Z"
+  },
+  {
+    "context_time": 1792592550410,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-has-no-bluetooth-permission",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BLUETOOTH",
+    "timestamp_utc": "2026-10-21T14:22:30.410Z"
+  },
+  {
+    "context_time": 1795427078853,
+    "message_token": "4ykhGbxuVfKEsFXl5kV8Bf",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-23T09:44:38.853Z"
+  },
+  {
+    "context_time": 1794085319219,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-07T21:01:59.219Z"
+  },
+  {
+    "context_time": 1791979025064,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-14T11:57:05.064Z"
+  },
+  {
+    "context_time": 1794425615707,
+    "message_token": "4SfT3H4ukW0OVSmC6zzKuk",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-11T19:33:35.707Z"
+  },
+  {
+    "context_time": 1794938538799,
+    "message_token": "3Sxkmnqdv1U1jRmyqEy8L9",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-17T18:02:18.799Z"
+  },
+  {
+    "context_time": 1792785910283,
+    "message_token": "6GDIrORspyK30U2xMudTio",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-23T20:05:10.283Z"
+  },
+  {
+    "context_time": 1792597805803,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-21T15:50:05.803Z"
+  },
+  {
+    "context_time": 1795873355503,
+    "message_token": "3qj6K7wY7WcSJtPym1cuYD",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-28T13:42:35.503Z"
+  },
+  {
+    "context_time": 1795356493269,
+    "message_token": "4ykhGbxuVfKEsFXl5kV8Bf",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-22T14:08:13.269Z"
+  },
+  {
+    "context_time": 1794465589950,
+    "message_token": "4SfT3H4ukW0OVSmC6zzKuk",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-12T06:39:49.950Z"
+  },
+  {
+    "context_time": 1792342628212,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-18T16:57:08.212Z"
+  },
+  {
+    "context_time": 1793730566115,
+    "message_token": "2ftzofdKrYrxL73Y0MEtKh",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-03T18:29:26.115Z"
+  },
+  {
+    "context_time": 1793965947764,
+    "message_token": "3vqYN05EjNGTvs5154ZtTC",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-06T11:52:27.764Z"
+  },
+  {
+    "context_time": 1794329522544,
+    "message_token": "4SfT3H4ukW0OVSmC6zzKuk",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-10T16:52:02.544Z"
+  },
+  {
+    "context_time": 1795363490782,
+    "message_token": "4ykhGbxuVfKEsFXl5kV8Bf",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-22T16:04:50.782Z"
+  },
+  {
+    "context_time": 1793981983769,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-06T16:19:43.769Z"
+  },
+  {
+    "context_time": 1792013611738,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-14T21:33:31.738Z"
+  },
+  {
+    "context_time": 1794522684813,
+    "message_token": "1jC0xpax0CLpEYHn7eaaj0",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-12T22:31:24.813Z"
+  },
+  {
+    "context_time": 1792239011899,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-17T12:10:11.899Z"
+  },
+  {
+    "context_time": 1793519821515,
+    "message_token": "5jzibn7qij4Ss6VHWfMPTX",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-01T07:57:01.515Z"
+  },
+  {
+    "context_time": 1793360799419,
+    "message_token": "4wr9ZlW0fss3tqS2vKLHoO",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-30T11:46:39.419Z"
+  },
+  {
+    "context_time": 1793968796363,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-06T12:39:56.363Z"
+  },
+  {
+    "context_time": 1793899138322,
+    "message_token": "4pWBgE2BvFWXEs9AhWgIRR",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-05T17:18:58.322Z"
+  },
+  {
+    "context_time": 1794070441969,
+    "message_token": "3jjss4mnxXhLCTsDeXS30g",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-07T16:54:01.969Z"
+  },
+  {
+    "context_time": 1793903983303,
+    "message_token": "4pWBgE2BvFWXEs9AhWgIRR",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-05T18:39:43.303Z"
+  },
+  {
+    "context_time": 1791816987480,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-12T14:56:27.480Z"
+  },
+  {
+    "context_time": 1794646381715,
+    "message_token": "1fyH5KIVQrpZIMDh38o8pw",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-14T08:53:01.715Z"
+  },
+  {
+    "context_time": 1793293005621,
+    "message_token": "6wNT4JY3piEIMClpumTcGd",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-29T16:56:45.621Z"
+  },
+  {
+    "context_time": 1792244162350,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-17T13:36:02.350Z"
+  },
+  {
+    "context_time": 1792154837802,
+    "message_token": "7tkG4mPslVtnQ2rtoRpwgE",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-16T12:47:17.802Z"
+  },
+  {
+    "context_time": 1792391474493,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-19T06:31:14.493Z"
+  },
+  {
+    "context_time": 1793121465663,
+    "message_token": "6wNT4JY3piEIMClpumTcGd",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-27T17:17:45.663Z"
+  },
+  {
+    "context_time": 1793208876734,
+    "message_token": "6wNT4JY3piEIMClpumTcGd",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-28T17:34:36.734Z"
+  },
+  {
+    "context_time": 1795733381687,
+    "message_token": "3qj6K7wY7WcSJtPym1cuYD",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-11-26T22:49:41.687Z"
+  },
+  {
+    "context_time": 1792513915017,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-20T16:31:55.017Z"
+  },
+  {
+    "context_time": 1792162513341,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-16T14:55:13.341Z"
+  },
+  {
+    "context_time": 1792825300107,
+    "message_token": "6GDIrORspyK30U2xMudTio",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-24T07:01:40.107Z"
+  },
+  {
+    "context_time": 1796054439189,
+    "message_token": "1CDDQyICRySdAPEChwUZnv",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-30T16:00:39.189Z"
+  },
+  {
+    "context_time": 1794609195416,
+    "message_token": "1fyH5KIVQrpZIMDh38o8pw",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-13T22:33:15.416Z"
+  },
+  {
+    "context_time": 1792354145644,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-18T20:09:05.644Z"
+  },
+  {
+    "context_time": 1793862166558,
+    "message_token": "4pWBgE2BvFWXEs9AhWgIRR",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-11-05T07:02:46.558Z"
+  },
+  {
+    "context_time": 1792591673537,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-21T14:07:53.537Z"
+  },
+  {
+    "context_time": 1792352881463,
+    "message_token": "0YWOu2PEDK1zO5LOZvq0U5",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-18T19:48:01.463Z"
+  },
+  {
+    "context_time": 1791267846746,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-06T06:24:06.746Z"
+  },
+  {
+    "context_time": 1789588727103,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-16T19:58:47.103Z"
+  },
+  {
+    "context_time": 1790263133197,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-24T15:18:53.197Z"
+  },
+  {
+    "context_time": 1790329913262,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-25T09:51:53.262Z"
+  },
+  {
+    "context_time": 1789644353074,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-17T11:25:53.074Z"
+  },
+  {
+    "context_time": 1790740185746,
+    "message_token": "6iWOufdDmnIfoBunJfKMKK",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-30T03:49:45.746Z"
+  },
+  {
+    "context_time": 1789666736233,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-17T17:38:56.233Z"
+  },
+  {
+    "context_time": 1790015882239,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-21T18:38:02.239Z"
+  },
+  {
+    "context_time": 1788794280643,
+    "message_token": "7LpRF07O31vcTM9z543sgd",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-07T15:18:00.643Z"
+  },
+  {
+    "context_time": 1790174798059,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-23T14:46:38.059Z"
+  },
+  {
+    "context_time": 1789192780187,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-12T05:59:40.187Z"
+  },
+  {
+    "context_time": 1788855788131,
+    "message_token": "7H0ylPmSKDx89kUEbWWDIZ",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-08T08:23:08.131Z"
+  },
+  {
+    "context_time": 1791067209376,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-03T22:40:09.376Z"
+  },
+  {
+    "context_time": 1789211226563,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-12T11:07:06.563Z"
+  },
+  {
+    "context_time": 1789153775969,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-11T19:09:35.969Z"
+  },
+  {
+    "context_time": 1789190940187,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-12T05:29:00.187Z"
+  },
+  {
+    "context_time": 1789737974943,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-18T13:26:14.943Z"
+  },
+  {
+    "context_time": 1790403964161,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-26T06:26:04.161Z"
+  },
+  {
+    "context_time": 1789826088580,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-19T13:54:48.580Z"
+  },
+  {
+    "context_time": 1788894057158,
+    "message_token": "428KomBfRL7tlegVKS96VG",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-08T19:00:57.158Z"
+  },
+  {
+    "context_time": 1788864276524,
+    "message_token": "3JrEcu2UMSmihucBbS1INH",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-08T10:44:36.524Z"
+  },
+  {
+    "context_time": 1789510541026,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-15T22:15:41.026Z"
+  },
+  {
+    "context_time": 1789581576416,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-16T17:59:36.416Z"
+  },
+  {
+    "context_time": 1791291482119,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-06T12:58:02.119Z"
+  },
+  {
+    "context_time": 1788901981089,
+    "message_token": "2iCRydKwqy3krMQp5SDI1T",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-08T21:13:01.089Z"
+  },
+  {
+    "context_time": 1790870455091,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-01T16:00:55.091Z"
+  },
+  {
+    "context_time": 1789140448886,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-11T15:27:28.886Z"
+  },
+  {
+    "context_time": 1789143834453,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-11T16:23:54.453Z"
+  },
+  {
+    "context_time": 1789192780185,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-12T05:59:40.185Z"
+  },
+  {
+    "context_time": 1790355359812,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-25T16:55:59.812Z"
+  },
+  {
+    "context_time": 1789120071480,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-11T09:47:51.480Z"
+  },
+  {
+    "context_time": 1788900288492,
+    "message_token": "1QjUXGUkzqfIIf3TFzGuAR",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-08T20:44:48.492Z"
+  },
+  {
+    "context_time": 1790625345967,
+    "message_token": "6iWOufdDmnIfoBunJfKMKK",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-28T19:55:45.967Z"
+  },
+  {
+    "context_time": 1788876582890,
+    "message_token": "2jnQ1080OPopu3VL2stS2p",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-08T14:09:42.890Z"
+  },
+  {
+    "context_time": 1790625345967,
+    "message_token": "6iWOufdDmnIfoBunJfKMKK",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-28T19:55:45.967Z"
+  },
+  {
+    "context_time": 1788899490387,
+    "message_token": "66BmOpiCuNWd9iTD5SO7F9",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-08T20:31:30.387Z"
+  },
+  {
+    "context_time": 1790740187314,
+    "message_token": "6iWOufdDmnIfoBunJfKMKK",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-30T03:49:47.314Z"
+  },
+  {
+    "context_time": 1790740203111,
+    "message_token": "6iWOufdDmnIfoBunJfKMKK",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-30T03:50:03.111Z"
+  },
+  {
+    "context_time": 1789161019566,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-11T21:10:19.566Z"
+  },
+  {
+    "context_time": 1790187490314,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-23T18:18:10.314Z"
+  },
+  {
+    "context_time": 1788895064054,
+    "message_token": "0JLTKwXPTkdnKwT5r5oSqF",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-08T19:17:44.054Z"
+  },
+  {
+    "context_time": 1790667988830,
+    "message_token": "6iWOufdDmnIfoBunJfKMKK",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-29T07:46:28.830Z"
+  },
+  {
+    "context_time": 1791049251229,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-03T17:40:51.229Z"
+  },
+  {
+    "context_time": 1789584726965,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-16T18:52:06.965Z"
+  },
+  {
+    "context_time": 1789063029761,
+    "message_token": "11SLMBfNuXqwpGlZ1UY5mS",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-10T17:57:09.761Z"
+  },
+  {
+    "context_time": 1788844789401,
+    "message_token": "4zvyGUsU64G2heEUdRUZL1",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-08T05:19:49.401Z"
+  },
+  {
+    "context_time": 1789233721464,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-12T17:22:01.464Z"
+  },
+  {
+    "context_time": 1790007915451,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-21T16:25:15.451Z"
+  },
+  {
+    "context_time": 1789561485746,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-16T12:24:45.746Z"
+  },
+  {
+    "context_time": 1791147057053,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-04T20:50:57.053Z"
+  },
+  {
+    "context_time": 1789163387063,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-11T21:49:47.063Z"
+  },
+  {
+    "context_time": 1789648653921,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-17T12:37:33.921Z"
+  },
+  {
+    "context_time": 1789750301464,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-18T16:51:41.464Z"
+  },
+  {
+    "context_time": 1790673811299,
+    "message_token": "6iWOufdDmnIfoBunJfKMKK",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-29T09:23:31.299Z"
+  },
+  {
+    "context_time": 1790872704240,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-01T16:38:24.240Z"
+  },
+  {
+    "context_time": 1789641214988,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-17T10:33:34.988Z"
+  },
+  {
+    "context_time": 1789143831203,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-11T16:23:51.203Z"
+  },
+  {
+    "context_time": 1789852706741,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-19T21:18:26.741Z"
+  },
+  {
+    "context_time": 1789585551014,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-16T19:05:51.014Z"
+  },
+  {
+    "context_time": 1789817839145,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-19T11:37:19.145Z"
+  },
+  {
+    "context_time": 1789330258390,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-13T20:10:58.390Z"
+  },
+  {
+    "context_time": 1791175812475,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-05T04:50:12.475Z"
+  },
+  {
+    "context_time": 1788898043513,
+    "message_token": "0yZg0trU0pClDKdZOFciZG",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-08T20:07:23.513Z"
+  },
+  {
+    "context_time": 1789825230568,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-19T13:40:30.568Z"
+  },
+  {
+    "context_time": 1788853531015,
+    "message_token": "4oq2dQxaITo5FItSDc8L3q",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-08T07:45:31.015Z"
+  },
+  {
+    "context_time": 1790740213477,
+    "message_token": "6iWOufdDmnIfoBunJfKMKK",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-30T03:50:13.477Z"
+  },
+  {
+    "context_time": 1790329913243,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-25T09:51:53.243Z"
+  },
+  {
+    "context_time": 1789250169336,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-12T21:56:09.336Z"
+  },
+  {
+    "context_time": 1790740208932,
+    "message_token": "6iWOufdDmnIfoBunJfKMKK",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-30T03:50:08.932Z"
+  },
+  {
+    "context_time": 1788939871242,
+    "message_token": "5a19Wl4FXbwymNoGRZy7eE",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-09T07:44:31.242Z"
+  },
+  {
+    "context_time": 1790172933199,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-has-no-bluetooth-permission",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BLUETOOTH",
+    "timestamp_utc": "2026-09-23T14:15:33.199Z"
+  },
+  {
+    "context_time": 1788896713494,
+    "message_token": "7jw8f80lQv7zVqo0iqkWc9",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-08T19:45:13.494Z"
+  },
+  {
+    "context_time": 1790245699572,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-24T10:28:19.572Z"
+  },
+  {
+    "context_time": 1789157898657,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-11T20:18:18.657Z"
+  },
+  {
+    "context_time": 1790326272759,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-25T08:51:12.759Z"
+  },
+  {
+    "context_time": 1791119387930,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-04T13:09:47.930Z"
+  },
+  {
+    "context_time": 1788805129049,
+    "message_token": "0kAHoe47mo3a0itPXPtSGp",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-07T18:18:49.049Z"
+  },
+  {
+    "context_time": 1789366707827,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-14T06:18:27.827Z"
+  },
+  {
+    "context_time": 1789817065849,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-19T11:24:25.849Z"
+  },
+  {
+    "context_time": 1788852582372,
+    "message_token": "5AhvcdJGp5q1ajJkV4F8Oz",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-08T07:29:42.372Z"
+  },
+  {
+    "context_time": 1789508893867,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-15T21:48:13.867Z"
+  },
+  {
+    "context_time": 1789718290133,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-18T07:58:10.133Z"
+  },
+  {
+    "context_time": 1789738674134,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-18T13:37:54.134Z"
+  },
+  {
+    "context_time": 1788939056988,
+    "message_token": "1Bzg6LnUGa9bL1QxclWYEI",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-09T07:30:56.988Z"
+  },
+  {
+    "context_time": 1790190280119,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-23T19:04:40.119Z"
+  },
+  {
+    "context_time": 1789497832801,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-15T18:43:52.801Z"
+  },
+  {
+    "context_time": 1791050709084,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-10-03T18:05:09.084Z"
+  },
+  {
+    "context_time": 1791300742061,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-06T15:32:22.061Z"
+  },
+  {
+    "context_time": 1789635834922,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-17T09:03:54.922Z"
+  },
+  {
+    "context_time": 1788870885503,
+    "message_token": "33FypPKptCSJj46n2eb6Nh",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-08T12:34:45.503Z"
+  },
+  {
+    "context_time": 1789111230932,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-11T07:20:30.932Z"
+  },
+  {
+    "context_time": 1789125816507,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-11T11:23:36.507Z"
+  },
+  {
+    "context_time": 1789922712634,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-20T16:45:12.634Z"
+  },
+  {
+    "context_time": 1790190939865,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-23T19:15:39.865Z"
+  },
+  {
+    "context_time": 1790064882609,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-22T08:14:42.609Z"
+  },
+  {
+    "context_time": 1790602015338,
+    "message_token": "6iWOufdDmnIfoBunJfKMKK",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-28T13:26:55.338Z"
+  },
+  {
+    "context_time": 1789132328934,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-11T13:12:08.934Z"
+  },
+  {
+    "context_time": 1789805926935,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-19T08:18:46.935Z"
+  },
+  {
+    "context_time": 1788891666778,
+    "message_token": "6fR9sy5oNoFPx1o2capCMG",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-08T18:21:06.778Z"
+  },
+  {
+    "context_time": 1791037512081,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-03T14:25:12.081Z"
+  },
+  {
+    "context_time": 1789643610638,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-17T11:13:30.638Z"
+  },
+  {
+    "context_time": 1789799342333,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-19T06:29:02.333Z"
+  },
+  {
+    "context_time": 1789748251811,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-18T16:17:31.811Z"
+  },
+  {
+    "context_time": 1789069132323,
+    "message_token": "5jpKFjan3mATTwZE1wxRh6",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-10T19:38:52.323Z"
+  },
+  {
+    "context_time": 1789507969133,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-15T21:32:49.133Z"
+  },
+  {
+    "context_time": 1790177109757,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-23T15:25:09.757Z"
+  },
+  {
+    "context_time": 1789773145402,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-18T23:12:25.402Z"
+  },
+  {
+    "context_time": 1789594219220,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-16T21:30:19.220Z"
+  },
+  {
+    "context_time": 1790740164424,
+    "message_token": "6iWOufdDmnIfoBunJfKMKK",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "BUILT_IN_SPEAKER",
+    "timestamp_utc": "2026-09-30T03:49:24.424Z"
+  },
+  {
+    "context_time": 1791271411924,
+    "message_token": "0o9EpbqzFI1MtvoG9Fj89M",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-10-06T07:23:31.924Z"
+  },
+  {
+    "context_time": 1790616964019,
+    "message_token": "6iWOufdDmnIfoBunJfKMKK",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-28T17:36:04.019Z"
+  },
+  {
+    "context_time": 1789664072778,
+    "message_token": "1KLmjD2l6jPL2yUu6dqAoM",
+    "message_reason": "host-is-on-phone-speaker",
+    "message_device_type": "SMARTPHONE",
+    "message_output_device_type": "",
+    "timestamp_utc": "2026-09-17T16:54:32.778Z"
+  }
+]

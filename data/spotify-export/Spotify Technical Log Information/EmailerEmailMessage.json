@@ -1,0 +1,56 @@
+[
+  {
+    "context_time": 1796136203038,
+    "message_send_at": "null",
+    "message_event_type": "EMAIL_PROVIDER_SUCCESS",
+    "timestamp_utc": "2026-12-01T14:43:23.038Z"
+  },
+  {
+    "context_time": 1795351194052,
+    "message_send_at": "null",
+    "message_event_type": "EMAIL_PROVIDER_SUCCESS",
+    "timestamp_utc": "2026-11-22T12:39:54.052Z"
+  },
+  {
+    "context_time": 1793896927893,
+    "message_send_at": "null",
+    "message_event_type": "EMAIL_PROVIDER_SUCCESS",
+    "timestamp_utc": "2026-11-05T16:42:07.893Z"
+  },
+  {
+    "context_time": 1793126666945,
+    "message_send_at": "null",
+    "message_event_type": "EMAIL_PROVIDER_SUCCESS",
+    "timestamp_utc": "2026-10-27T18:44:26.945Z"
+  },
+  {
+    "context_time": 1796228668195,
+    "message_send_at": "null",
+    "message_event_type": "EMAIL_PROVIDER_SUCCESS",
+    "timestamp_utc": "2026-12-02T16:24:28.195Z"
+  },
+  {
+    "context_time": 1795031182142,
+    "message_send_at": "null",
+    "message_event_type": "EMAIL_PROVIDER_SUCCESS",
+    "timestamp_utc": "2026-11-18T19:46:22.142Z"
+  },
+  {
+    "context_time": 1794695984106,
+    "message_send_at": "null",
+    "message_event_type": "EMAIL_PROVIDER_SUCCESS",
+    "timestamp_utc": "2026-11-14T22:39:44.106Z"
+  },
+  {
+    "context_time": 1796228620994,
+    "message_send_at": "null",
+    "message_event_type": "EMAIL_PROVIDER_SUCCESS",
+    "timestamp_utc": "2026-12-02T16:23:40.994Z"
+  },
+  {
+    "context_time": 1789657187561,
+    "message_send_at": "null",
+    "message_event_type": "EMAIL_PROVIDER_SUCCESS",
+    "timestamp_utc": "2026-09-17T14:59:47.561Z"
+  }
+]

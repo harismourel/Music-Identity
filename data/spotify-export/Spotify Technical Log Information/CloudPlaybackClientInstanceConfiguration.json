@@ -1,0 +1,38 @@
+[
+  {
+    "context_time": 1793299730223,
+    "message_client_instance_id": "d995e1ab598964269c2a107c205f450c",
+    "message_brand": "Apple",
+    "message_model": "Watch6,11",
+    "message_platform_string": "Partner piccolo_sdk Apple;Watch6,11;a6def90dca074656984e6e6968bd5866;9.1.16;",
+    "message_client_version": "integration:9.1.16",
+    "message_client_type": "SMARTWATCH",
+    "message_push_channel_enabled": true,
+    "message_user_agent": "grpc-java-inprocess/1.84.3",
+    "message_user_product": null,
+    "message_effective_license": null,
+    "message_ip_address": "2a02:1388:a47:2096:d41b:e669:324:51fc",
+    "message_registered_on_tp": true,
+    "message_client_version_string": "integration:9.1.16",
+    "message_is_employee": false,
+    "timestamp_utc": "2026-10-29T18:48:50.223Z"
+  },
+  {
+    "context_time": 1793299727266,
+    "message_client_instance_id": "d995e1ab598964269c2a107c205f450c",
+    "message_brand": "Apple",
+    "message_model": "Watch6,11",
+    "message_platform_string": "Partner piccolo_sdk Apple;Watch6,11;a6def90dca074656984e6e6968bd5866;9.1.16;",
+    "message_client_version": "integration:9.1.16",
+    "message_client_type": "SMARTWATCH",
+    "message_push_channel_enabled": true,
+    "message_user_agent": "grpc-java-inprocess/1.84.3",
+    "message_user_product": null,
+    "message_effective_license": null,
+    "message_ip_address": "2a02:1388:a47:2096:d41b:e669:324:51fc",
+    "message_registered_on_tp": true,
+    "message_client_version_string": "integration:9.1.16",
+    "message_is_employee": false,
+    "timestamp_utc": "2026-10-29T18:48:47.266Z"
+  }
+]

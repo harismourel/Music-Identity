@@ -1,0 +1,113 @@
+[
+  {
+    "context_time": 1794651778883,
+    "message_client_version": "911601449",
+    "message_request_method": "WriteContentValueRequest",
+    "message_device_descriptor": null,
+    "message_content_id": "spotify:album:7azjzKMvWGkorvqryUcr2h",
+    "message_settings": "SHUFFLE=true;CONTEXT_ENHANCEMENT=NOT_ENHANCED",
+    "message_setting_type": "content_setting",
+    "message_setting_fields": [
+      {
+        "key": "SHUFFLE",
+        "value": "true"
+      },
+      {
+        "key": "CONTEXT_ENHANCEMENT",
+        "value": "NOT_ENHANCED"
+      }
+    ],
+    "message_target_device_device_id": null,
+    "message_target_device_device_name": null,
+    "message_target_device_device_model": null,
+    "timestamp_utc": "2026-11-14T10:22:58.883Z"
+  },
+  {
+    "context_time": 1794651778882,
+    "message_client_version": "911601449",
+    "message_request_method": "WriteContentValueRequest",
+    "message_device_descriptor": null,
+    "message_content_id": "spotify:playlist:3ScudofePR0dBMXogI3TET:recommended",
+    "message_settings": "SHUFFLE=true;CONTEXT_ENHANCEMENT=NOT_ENHANCED",
+    "message_setting_type": "content_setting",
+    "message_setting_fields": [
+      {
+        "key": "SHUFFLE",
+        "value": "true"
+      },
+      {
+        "key": "CONTEXT_ENHANCEMENT",
+        "value": "NOT_ENHANCED"
+      }
+    ],
+    "message_target_device_device_id": null,
+    "message_target_device_device_name": null,
+    "message_target_device_device_model": null,
+    "timestamp_utc": "2026-11-14T10:22:58.882Z"
+  },
+  {
+    "context_time": 1794595804960,
+    "message_client_version": "130902055",
+    "message_request_method": "WriteContentValueRequest",
+    "message_device_descriptor": null,
+    "message_content_id": "spotify:playlist:69s4JvFhkOvhqdjwsM4gz7",
+    "message_settings": "SHUFFLE=true;CONTEXT_ENHANCEMENT=NOT_ENHANCED",
+    "message_setting_type": "content_setting",
+    "message_setting_fields": [
+      {
+        "key": "SHUFFLE",
+        "value": "true"
+      },
+      {
+        "key": "CONTEXT_ENHANCEMENT",
+        "value": "NOT_ENHANCED"
+      }
+    ],
+    "message_target_device_device_id": null,
+    "message_target_device_device_name": null,
+    "message_target_device_device_model": null,
+    "timestamp_utc": "2026-11-13T18:50:04.960Z"
+  },
+  {
+    "context_time": 1796227209389,
+    "message_client_version": "920402656",
+    "message_request_method": "WriteUserSettingValueRequest",
+    "message_device_descriptor": null,
+    "message_content_id": null,
+    "message_settings": "CROSSFADE_DURATION_MS=2000",
+    "message_setting_type": "user_setting",
+    "message_setting_fields": [
+      {
+        "key": "CROSSFADE_DURATION_MS",
+        "value": "2000"
+      }
+    ],
+    "message_target_device_device_id": null,
+    "message_target_device_device_name": null,
+    "message_target_device_device_model": null,
+    "timestamp_utc": "2026-12-02T16:00:09.389Z"
+  },
+  {
+    "context_time": 1794651844459,
+    "message_client_version": "130902055",
+    "message_request_method": "WriteContentValueRequest",
+    "message_device_descriptor": null,
+    "message_content_id": "spotify:album:7azjzKMvWGkorvqryUcr2h",
+    "message_settings": "SHUFFLE=true;CONTEXT_ENHANCEMENT=NOT_ENHANCED",
+    "message_setting_type": "content_setting",
+    "message_setting_fields": [
+      {
+        "key": "SHUFFLE",
+        "value": "true"
+      },
+      {
+        "key": "CONTEXT_ENHANCEMENT",
+        "value": "NOT_ENHANCED"
+      }
+    ],
+    "message_target_device_device_id": null,
+    "message_target_device_device_name": null,
+    "message_target_device_device_model": null,
+    "timestamp_utc": "2026-11-14T10:24:04.459Z"
+  }
+]

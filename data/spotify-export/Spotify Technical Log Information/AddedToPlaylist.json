@@ -1,0 +1,1190 @@
+[
+  {
+    "context_time": 1791729842536,
+    "message_playlist_uri": "spotify:playlist:3APxbTLcgUXevVvTPkYjg4",
+    "message_item_uri": "spotify:track:7KccdUP4IslFXUNNseqBc7",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-11T14:44:02.536Z"
+  },
+  {
+    "context_time": 1793293048148,
+    "message_playlist_uri": "spotify:playlist:3ScudofePR0dBMXogI3TET",
+    "message_item_uri": "spotify:track:1PuiY1MO49QlX8iP5AiU7d",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-29T16:57:28.148Z"
+  },
+  {
+    "context_time": 1793886504075,
+    "message_playlist_uri": "spotify:playlist:3ScudofePR0dBMXogI3TET",
+    "message_item_uri": "spotify:track:6skfouZ5bFFU3vxWaBla3B",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-05T13:48:24.075Z"
+  },
+  {
+    "context_time": 1792677532376,
+    "message_playlist_uri": "spotify:playlist:0YmUIjwTlPjILXi8UOo5QH",
+    "message_item_uri": "spotify:track:0vvFhJDK7LUSJRx5wRxx3f",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-22T13:58:52.376Z"
+  },
+  {
+    "context_time": 1796386447645,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:6XZKfGdf8ElWkEfvxT0VXv",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240F9-E095-731E-8AD7-27F15AEFA657",
+    "timestamp_utc": "2026-12-04T12:14:07.645Z"
+  },
+  {
+    "context_time": 1795196092894,
+    "message_playlist_uri": "spotify:playlist:7CDqnRgNoJbz2oYFmMXc9M",
+    "message_item_uri": "spotify:track:6vKVuBeExHlEh9cZ8Ppk8t",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-20T17:34:52.894Z"
+  },
+  {
+    "context_time": 1796415841652,
+    "message_playlist_uri": "spotify:playlist:1XKekMFS5fAdq6ssdXiGKw",
+    "message_item_uri": "spotify:track:2tpfPi4qSamU9EX5Q8FnNi",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A242BA-64F7-7D8D-BC8C-E5A91827CB2C",
+    "timestamp_utc": "2026-12-04T20:24:01.652Z"
+  },
+  {
+    "context_time": 1791729773697,
+    "message_playlist_uri": "spotify:playlist:3APxbTLcgUXevVvTPkYjg4",
+    "message_item_uri": "spotify:track:2ywSzBCUc4lSW2AiOZf4Tx",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-11T14:42:53.697Z"
+  },
+  {
+    "context_time": 1791561284155,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:3wRO9Pt5iPbZTs8YT1x69Q",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 43,
+    "message_save_source_interaction_id": "694ec05c-3613-4bab-862a-b7ac3622ae56",
+    "timestamp_utc": "2026-10-09T15:54:44.155Z"
+  },
+  {
+    "context_time": 1792259443436,
+    "message_playlist_uri": "spotify:playlist:3ScudofePR0dBMXogI3TET",
+    "message_item_uri": "spotify:track:1CSAUEapYQQOD50ardFG0K",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-17T17:50:43.436Z"
+  },
+  {
+    "context_time": 1794745598391,
+    "message_playlist_uri": "spotify:playlist:3APxbTLcgUXevVvTPkYjg4",
+    "message_item_uri": "spotify:track:3aw9iWUQ3VrPQltgwvN9Xu",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-15T12:26:38.391Z"
+  },
+  {
+    "context_time": 1796420053600,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:6TWbY1dq8eYtFiMiGdBlOa",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A242FA-A9E4-71D7-901D-336D7B4DF32F",
+    "timestamp_utc": "2026-12-04T21:34:13.600Z"
+  },
+  {
+    "context_time": 1791729854404,
+    "message_playlist_uri": "spotify:playlist:3APxbTLcgUXevVvTPkYjg4",
+    "message_item_uri": "spotify:track:60WcXjimfbhk6T0gj1Eufg",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-11T14:44:14.404Z"
+  },
+  {
+    "context_time": 1792353084619,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:2EnO0NlL6nSADDWMqM7jm0",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-18T19:51:24.619Z"
+  },
+  {
+    "context_time": 1796386575686,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:2nffh9MtxLFN81121DFLbC",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240FB-D4C0-7FF7-90B2-8843A679A929",
+    "timestamp_utc": "2026-12-04T12:16:15.686Z"
+  },
+  {
+    "context_time": 1796385956198,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:0qGaIVgJ1dzxyu03EEHv2a",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240F2-60FB-7599-8E3D-EF0C3C1B6FD6",
+    "timestamp_utc": "2026-12-04T12:05:56.198Z"
+  },
+  {
+    "context_time": 1793865793627,
+    "message_playlist_uri": "spotify:playlist:0YmUIjwTlPjILXi8UOo5QH",
+    "message_item_uri": "spotify:track:0BJ3pp0seBB9n0R2fV8jWu",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-05T08:03:13.627Z"
+  },
+  {
+    "context_time": 1792677532376,
+    "message_playlist_uri": "spotify:playlist:0YmUIjwTlPjILXi8UOo5QH",
+    "message_item_uri": "spotify:track:0vvFhJDK7LUSJRx5wRxx3f",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-22T13:58:52.376Z"
+  },
+  {
+    "context_time": 1796386421764,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:20L3fhFlEcAX3hwJr02Tax",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240F9-7B8B-7493-ADAF-D35E99F8F938",
+    "timestamp_utc": "2026-12-04T12:13:41.764Z"
+  },
+  {
+    "context_time": 1791729812469,
+    "message_playlist_uri": "spotify:playlist:3APxbTLcgUXevVvTPkYjg4",
+    "message_item_uri": "spotify:track:3fYmEIBNpvPZTCrrHPhrCK",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-11T14:43:32.469Z"
+  },
+  {
+    "context_time": 1792354598737,
+    "message_playlist_uri": "spotify:playlist:0YmUIjwTlPjILXi8UOo5QH",
+    "message_item_uri": "spotify:track:4A8tKYA7gwZzQ4jVwIv1sv",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-18T20:16:38.737Z"
+  },
+  {
+    "context_time": 1788891972334,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:0hdG0jv6T7cBvOI72aGqUh",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T18:26:12.334Z"
+  },
+  {
+    "context_time": 1789132609430,
+    "message_playlist_uri": "spotify:playlist:7n0g0DI8JZXOZfrsTYsMP3",
+    "message_item_uri": "spotify:track:0aYwSeY6AHMNyyh4AJyl8o",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-11T13:16:49.430Z"
+  },
+  {
+    "context_time": 1789120078471,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:7xQYVjs4wZNdCwO0EeAWMC",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-11T09:47:58.471Z"
+  },
+  {
+    "context_time": 1788855793673,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:0kqatfl1V116n4U2gKZQuV",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T08:23:13.673Z"
+  },
+  {
+    "context_time": 1788854662831,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:4WAQc8xXKNinvCyV7SFt8D",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T08:04:22.831Z"
+  },
+  {
+    "context_time": 1788853584518,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:2Gsa1rcs726Dsk4PYCoxF1",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:46:24.518Z"
+  },
+  {
+    "context_time": 1790867518732,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:5gBTBB5f1XwyWq9DRjBNQM",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-01T15:11:58.732Z"
+  },
+  {
+    "context_time": 1788891693397,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:1rwOLMfAwW4M6sehYf7Lop",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T18:21:33.397Z"
+  },
+  {
+    "context_time": 1788855805727,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:59NiB53LKACMEXxcynTdwO",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T08:23:25.727Z"
+  },
+  {
+    "context_time": 1788854407744,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:1xrSV0FyGg77IuJGYF3siH",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T08:00:07.744Z"
+  },
+  {
+    "context_time": 1789648906481,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:1uqnKeoy55KA6LqoOiW4Pm",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-17T12:41:46.481Z"
+  },
+  {
+    "context_time": 1788853689943,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:2EjN9jtgovwI8XSYnhoVmf",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:48:09.943Z"
+  },
+  {
+    "context_time": 1788854334264,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:1FzbOPWCZiNxnLjAhY1jAR",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:58:54.264Z"
+  },
+  {
+    "context_time": 1789132659330,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:5pj1lxRJRonuzTu8DfsbUz",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-11T13:17:39.330Z"
+  },
+  {
+    "context_time": 1788855993474,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:1ULtmkZQia2op5KeeNHCCs",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T08:26:33.474Z"
+  },
+  {
+    "context_time": 1788803956827,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:5p8diKLl1u9ALp50p7LP6h",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-07T17:59:16.827Z"
+  },
+  {
+    "context_time": 1788853597498,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:49X0LAl6faAusYq02PRAY6",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:46:37.498Z"
+  },
+  {
+    "context_time": 1788854159067,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:1n7omixiROWs5q6xpWiQuL",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:55:59.067Z"
+  },
+  {
+    "context_time": 1788939911160,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:1sh7B5KHWTWMZThRh8OTnP",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-09T07:45:11.160Z"
+  },
+  {
+    "context_time": 1791271418470,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:1rakaaEKMNAvqBjRJwRnx9",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-06T07:23:38.470Z"
+  },
+  {
+    "context_time": 1789046904685,
+    "message_playlist_uri": "spotify:playlist:3ScudofePR0dBMXogI3TET",
+    "message_item_uri": "spotify:track:69rHKcrQpYGfToPThOV1UB",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 43,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-10T13:28:24.685Z"
+  },
+  {
+    "context_time": 1788855879130,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:09m1TcymsKszj3ito4Hmp7",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T08:24:39.130Z"
+  },
+  {
+    "context_time": 1788853604953,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:303ccTay2FiDTZ9fZ2AdBt",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:46:44.953Z"
+  },
+  {
+    "context_time": 1788939084713,
+    "message_playlist_uri": "spotify:playlist:69s4JvFhkOvhqdjwsM4gz7",
+    "message_item_uri": "spotify:track:59NiB53LKACMEXxcynTdwO",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-09T07:31:24.713Z"
+  },
+  {
+    "context_time": 1788794305494,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:1FEGo7fhEnssnkD2N1G8JF",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-07T15:18:25.494Z"
+  },
+  {
+    "context_time": 1789648936660,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:4pk5rRwrqu5eRruS5KYz1t",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-17T12:42:16.660Z"
+  },
+  {
+    "context_time": 1789648955219,
+    "message_playlist_uri": "spotify:playlist:69s4JvFhkOvhqdjwsM4gz7",
+    "message_item_uri": "spotify:track:7opq9mMuTcHUXTY3EO3hym",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-17T12:42:35.219Z"
+  },
+  {
+    "context_time": 1790625099100,
+    "message_playlist_uri": "spotify:playlist:7vDc4bMik1x20anlOSNyB3",
+    "message_item_uri": "spotify:episode:7luS2puRFKGiPnm41Z4Ceh",
+    "message_item_uri_kind": "episode",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-28T19:51:39.100Z"
+  },
+  {
+    "context_time": 1789818430789,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:71Blq9QnHZaCsKl2Cugrjf",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 43,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-19T11:47:10.789Z"
+  },
+  {
+    "context_time": 1789132609445,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:0aYwSeY6AHMNyyh4AJyl8o",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-11T13:16:49.445Z"
+  },
+  {
+    "context_time": 1788854605301,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:6P3TrUT5OBuyrBYGrHo525",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T08:03:25.301Z"
+  },
+  {
+    "context_time": 1789773399530,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:6gIa3OeVEeQckMJi1AIrQS",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-18T23:16:39.530Z"
+  },
+  {
+    "context_time": 1789738725660,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:62hqNk13CuFLOpCw1cPMAF",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-18T13:38:45.660Z"
+  },
+  {
+    "context_time": 1788854349293,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:2aJDlirz6v2a4HREki98cP",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:59:09.293Z"
+  },
+  {
+    "context_time": 1789250260636,
+    "message_playlist_uri": "spotify:playlist:7CDqnRgNoJbz2oYFmMXc9M",
+    "message_item_uri": "spotify:track:09QcX1GC5LylW50EaLBAT5",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-12T21:57:40.636Z"
+  },
+  {
+    "context_time": 1788854180094,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:2LzEuRdNWNiHdGI1m5ALc5",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:56:20.094Z"
+  },
+  {
+    "context_time": 1789507998741,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:7lLfye0UgniLEIZ8XQSxzN",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-15T21:33:18.741Z"
+  },
+  {
+    "context_time": 1789132571694,
+    "message_playlist_uri": "spotify:playlist:3ScudofePR0dBMXogI3TET",
+    "message_item_uri": "spotify:track:5ZgSjcbX3EPbYszNBPvUHz",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-11T13:16:11.694Z"
+  },
+  {
+    "context_time": 1790355125200,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:2infXICqVSUM3bbGSOgFOY",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-25T16:52:05.200Z"
+  },
+  {
+    "context_time": 1788853958332,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:5LGX8wgoKgBd9acc1sRHgx",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:52:38.332Z"
+  },
+  {
+    "context_time": 1788854396708,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:5WEYk2b7fdg0hl42Ts3f4I",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:59:56.708Z"
+  },
+  {
+    "context_time": 1789773153530,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:0Ddvp044OQzscNPNaStvgU",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-18T23:12:33.530Z"
+  },
+  {
+    "context_time": 1789132659394,
+    "message_playlist_uri": "spotify:playlist:1XKekMFS5fAdq6ssdXiGKw",
+    "message_item_uri": "spotify:track:5pj1lxRJRonuzTu8DfsbUz",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-11T13:17:39.394Z"
+  },
+  {
+    "context_time": 1789649448153,
+    "message_playlist_uri": "spotify:playlist:69s4JvFhkOvhqdjwsM4gz7",
+    "message_item_uri": "spotify:track:4y0Dg0BsfnfqiWOy5R7lga",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-17T12:50:48.153Z"
+  },
+  {
+    "context_time": 1788853876182,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:5w1mdDSnFgF7qhnSvhdy4I",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:51:16.182Z"
+  },
+  {
+    "context_time": 1788854364727,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:5UqCQaDshqbIk3pkhy4Pjg",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:59:24.727Z"
+  },
+  {
+    "context_time": 1788855852076,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:3ZSqMer9RLSglvi18bWXYV",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T08:24:12.076Z"
+  },
+  {
+    "context_time": 1788854110087,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:2qf1aabScNL0yIFqIgYdNh",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:55:10.087Z"
+  },
+  {
+    "context_time": 1789750208493,
+    "message_playlist_uri": "spotify:playlist:1XKekMFS5fAdq6ssdXiGKw",
+    "message_item_uri": "spotify:track:5PE9c9ubXE1TeU4S2DlTZ5",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-18T16:50:08.493Z"
+  },
+  {
+    "context_time": 1790580380620,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:6OJe2GgCmRe6sJpKmQcJZc",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-28T07:26:20.620Z"
+  },
+  {
+    "context_time": 1788855821978,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:3ScJy88F8KqGDfWu8XJhHx",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T08:23:41.978Z"
+  },
+  {
+    "context_time": 1788897169653,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:6c9EGVj5CaOeoKd9ecMW1U",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T19:52:49.653Z"
+  },
+  {
+    "context_time": 1788854563583,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:1fiAUsp78LbIuQHhIqZ3ZF",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T08:02:43.583Z"
+  },
+  {
+    "context_time": 1790355125268,
+    "message_playlist_uri": "spotify:playlist:0YmUIjwTlPjILXi8UOo5QH",
+    "message_item_uri": "spotify:track:2infXICqVSUM3bbGSOgFOY",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-25T16:52:05.268Z"
+  },
+  {
+    "context_time": 1788853565576,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:0DiWol3AO6WpXZgp0goxAV",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:46:05.576Z"
+  },
+  {
+    "context_time": 1788939062481,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:6CGMZijOAZvTXG21T8t6R0",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-09T07:31:02.481Z"
+  },
+  {
+    "context_time": 1788855985271,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:5tALkmrC4bRfrSDLimAzuq",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T08:26:25.271Z"
+  },
+  {
+    "context_time": 1788891774507,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:1w1FsYsP5jJrRdx6Kzn11J",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T18:22:54.507Z"
+  },
+  {
+    "context_time": 1789648955207,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:7opq9mMuTcHUXTY3EO3hym",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-17T12:42:35.207Z"
+  },
+  {
+    "context_time": 1788855961094,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:2MKtM6VW4tlVf91tar3pPS",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T08:26:01.094Z"
+  },
+  {
+    "context_time": 1789132623715,
+    "message_playlist_uri": "spotify:playlist:7vDc4bMik1x20anlOSNyB3",
+    "message_item_uri": "spotify:track:3Dd88a41E27WH9ihyKDSPd",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-11T13:17:03.715Z"
+  },
+  {
+    "context_time": 1788855903833,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:08GQtNmMniTmNvW2tlPLPl",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T08:25:03.833Z"
+  },
+  {
+    "context_time": 1789250174338,
+    "message_playlist_uri": "spotify:playlist:7CDqnRgNoJbz2oYFmMXc9M",
+    "message_item_uri": "spotify:track:5Hk4Mpex0s2ndUpDQ5v2rU",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-12T21:56:14.338Z"
+  },
+  {
+    "context_time": 1788853843235,
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri": "spotify:track:0TBaFEx7WENZgqLXWErD0b",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:50:43.235Z"
+  },
+  {
+    "context_time": 1788853664051,
+    "message_playlist_uri": "spotify:playlist:7vDc4bMik1x20anlOSNyB3",
+    "message_item_uri": "spotify:track:0j9dAoWkMsrnJr0hzUc4FM",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-08T07:47:44.051Z"
+  },
+  {
+    "context_time": 1790245708775,
+    "message_playlist_uri": "spotify:playlist:7CDqnRgNoJbz2oYFmMXc9M",
+    "message_item_uri": "spotify:track:3UBItNVbFQiVC5hBQlBvnr",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-09-24T10:28:28.775Z"
+  },
+  {
+    "context_time": 1792677532376,
+    "message_playlist_uri": "spotify:playlist:0YmUIjwTlPjILXi8UOo5QH",
+    "message_item_uri": "spotify:track:0vvFhJDK7LUSJRx5wRxx3f",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-22T13:58:52.376Z"
+  },
+  {
+    "context_time": 1791729831242,
+    "message_playlist_uri": "spotify:playlist:3APxbTLcgUXevVvTPkYjg4",
+    "message_item_uri": "spotify:track:06wOQGz4bGB7HETrIjpIep",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-11T14:43:51.242Z"
+  },
+  {
+    "context_time": 1795827914280,
+    "message_playlist_uri": "spotify:playlist:3APxbTLcgUXevVvTPkYjg4",
+    "message_item_uri": "spotify:track:0YImOCkIJ2PWhCXaURCZnY",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-28T01:05:14.280Z"
+  },
+  {
+    "context_time": 1792505119189,
+    "message_playlist_uri": "spotify:playlist:3ScudofePR0dBMXogI3TET",
+    "message_item_uri": "spotify:track:4HCOHRCSQelz2GPX8iTamO",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-20T14:05:19.189Z"
+  },
+  {
+    "context_time": 1795196788537,
+    "message_playlist_uri": "spotify:playlist:7CDqnRgNoJbz2oYFmMXc9M",
+    "message_item_uri": "spotify:track:6CKoWCWAqEVWVjpeoJXyNH",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-20T17:46:28.537Z"
+  },
+  {
+    "context_time": 1794665075801,
+    "message_playlist_uri": "spotify:playlist:69s4JvFhkOvhqdjwsM4gz7",
+    "message_item_uri": "spotify:track:1gP9feeY5DxLh0gJsIFAoC",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-14T14:04:35.801Z"
+  },
+  {
+    "context_time": 1793976572648,
+    "message_playlist_uri": "spotify:playlist:3ScudofePR0dBMXogI3TET",
+    "message_item_uri": "spotify:track:70cHKK8bHAfJrOGVnfRG9J",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-06T14:49:32.648Z"
+  },
+  {
+    "context_time": 1796386509242,
+    "message_playlist_uri": "spotify:playlist:3ScudofePR0dBMXogI3TET",
+    "message_item_uri": "spotify:track:2Y09qmMER9UMsBsVTkRoTU",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240FA-D146-7FCE-BC08-BA772A4D7066",
+    "timestamp_utc": "2026-12-04T12:15:09.242Z"
+  },
+  {
+    "context_time": 1796386444172,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:0b17ZmK8vRhHmSFvAX5STc",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240F9-D11D-7024-8F73-8E95C4BEC3C3",
+    "timestamp_utc": "2026-12-04T12:14:04.172Z"
+  },
+  {
+    "context_time": 1792595685647,
+    "message_playlist_uri": "spotify:playlist:3ScudofePR0dBMXogI3TET",
+    "message_item_uri": "spotify:track:6QTVocXJIT6QomBx2QuBBm",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-21T15:14:45.647Z"
+  },
+  {
+    "context_time": 1796314335068,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:5HFF4r73x4L3wiQUkzEa4R",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A23CAD-86F1-7DE7-9CF4-54FE740B4615",
+    "timestamp_utc": "2026-12-03T16:12:15.068Z"
+  },
+  {
+    "context_time": 1796386436874,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:3kFATEng5hQUjUxlx4WJIT",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240F9-B697-7B99-890B-3BE78F550D3F",
+    "timestamp_utc": "2026-12-04T12:13:56.874Z"
+  },
+  {
+    "context_time": 1796386590241,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:43kY714dA6ALSFxmadB6jU",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240FC-0D7A-7B16-883C-9B02BB3F8ACA",
+    "timestamp_utc": "2026-12-04T12:16:30.241Z"
+  },
+  {
+    "context_time": 1796386653397,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:5Zck8oPzkc2hzCm3eVjryg",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240FD-03F6-7608-8BF8-3F3B98551BBC",
+    "timestamp_utc": "2026-12-04T12:17:33.397Z"
+  },
+  {
+    "context_time": 1796386553833,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:0QqEGUmnumONFyBIUCIHoc",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240FB-7F6B-7451-8C3B-812DB20EDDC2",
+    "timestamp_utc": "2026-12-04T12:15:53.833Z"
+  },
+  {
+    "context_time": 1792164103247,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:1BTZKp1hBSeApqQh1ngqpZ",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-16T15:21:43.247Z"
+  },
+  {
+    "context_time": 1793865845840,
+    "message_playlist_uri": "spotify:playlist:0YmUIjwTlPjILXi8UOo5QH",
+    "message_item_uri": "spotify:track:0vvFhJDK7LUSJRx5wRxx3f",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-05T08:04:05.840Z"
+  },
+  {
+    "context_time": 1792677532376,
+    "message_playlist_uri": "spotify:playlist:0YmUIjwTlPjILXi8UOo5QH",
+    "message_item_uri": "spotify:track:0vvFhJDK7LUSJRx5wRxx3f",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-22T13:58:52.376Z"
+  },
+  {
+    "context_time": 1796386128030,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:6QxhoiIjJug4oqQMOUqXwT",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240F5-0014-7768-98A8-78219F5C2B01",
+    "timestamp_utc": "2026-12-04T12:08:48.030Z"
+  },
+  {
+    "context_time": 1795164267639,
+    "message_playlist_uri": "spotify:playlist:3ScudofePR0dBMXogI3TET",
+    "message_item_uri": "spotify:track:2fwVnifj9tP17FAtT3Lsq3",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-20T08:44:27.639Z"
+  },
+  {
+    "context_time": 1793293084414,
+    "message_playlist_uri": "spotify:playlist:3ScudofePR0dBMXogI3TET",
+    "message_item_uri": "spotify:track:62hqNk13CuFLOpCw1cPMAF",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-29T16:58:04.414Z"
+  },
+  {
+    "context_time": 1796314402588,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:6T43o0Jt5xqTz78j5XVhg7",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A23CAE-8EBB-78B8-BB4A-61040297B7D2",
+    "timestamp_utc": "2026-12-03T16:13:22.588Z"
+  },
+  {
+    "context_time": 1796386511697,
+    "message_playlist_uri": "spotify:playlist:7vDc4bMik1x20anlOSNyB3",
+    "message_item_uri": "spotify:track:2Y09qmMER9UMsBsVTkRoTU",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240FA-DAD0-7974-B551-4B15BCA981C1",
+    "timestamp_utc": "2026-12-04T12:15:11.697Z"
+  },
+  {
+    "context_time": 1796386117683,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:31X8qgmoxhJKbWSPr6kbg1",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240F4-D7B9-70A7-9A9D-C81A3ED8DD2B",
+    "timestamp_utc": "2026-12-04T12:08:37.683Z"
+  },
+  {
+    "context_time": 1796386614837,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:1KM2SquQT02mMqDKNwVieX",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240FC-6DA6-7BE3-B370-3546D047FFE0",
+    "timestamp_utc": "2026-12-04T12:16:54.837Z"
+  },
+  {
+    "context_time": 1796386092554,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:5DL0egdleMUS9QRJ3R5Ehh",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240F4-757E-7CCC-87D1-2747511FBFBC",
+    "timestamp_utc": "2026-12-04T12:08:12.554Z"
+  },
+  {
+    "context_time": 1794302967507,
+    "message_playlist_uri": "spotify:playlist:7CDqnRgNoJbz2oYFmMXc9M",
+    "message_item_uri": "spotify:track:4qO03RMQm88DdpTJcxlglY",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-10T09:29:27.507Z"
+  },
+  {
+    "context_time": 1791747261323,
+    "message_playlist_uri": "spotify:playlist:4MjFaSPe9bGa7CTJFfuwOf",
+    "message_item_uri": "spotify:track:0KzAbK6nItSqNh8q70tb0K",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-11T19:34:21.323Z"
+  },
+  {
+    "context_time": 1796386562042,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:2enRHflolBCzZpSIUAAFIz",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240FB-9F77-7BA1-B17D-BECAD85F534C",
+    "timestamp_utc": "2026-12-04T12:16:02.042Z"
+  },
+  {
+    "context_time": 1796386550788,
+    "message_playlist_uri": "spotify:playlist:7vDc4bMik1x20anlOSNyB3",
+    "message_item_uri": "spotify:track:0QqEGUmnumONFyBIUCIHoc",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240FB-7384-7493-BA56-8491EEA2E0B2",
+    "timestamp_utc": "2026-12-04T12:15:50.788Z"
+  },
+  {
+    "context_time": 1792259444094,
+    "message_playlist_uri": "spotify:playlist:3ScudofePR0dBMXogI3TET",
+    "message_item_uri": "spotify:track:0gUJlYlu4cV90iyV2gTUmr",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-17T17:50:44.094Z"
+  },
+  {
+    "context_time": 1792354582933,
+    "message_playlist_uri": "spotify:playlist:0YmUIjwTlPjILXi8UOo5QH",
+    "message_item_uri": "spotify:track:2D9a9CXeo3HFtVeaNlzp4a",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-18T20:16:22.933Z"
+  },
+  {
+    "context_time": 1793865776070,
+    "message_playlist_uri": "spotify:playlist:0YmUIjwTlPjILXi8UOo5QH",
+    "message_item_uri": "spotify:track:2XlS3xEvc3YOQi4SSBVU1K",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-05T08:02:56.070Z"
+  },
+  {
+    "context_time": 1794828441354,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:3MbTgMRqMf7vHMvegoyAjy",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-16T11:27:21.354Z"
+  },
+  {
+    "context_time": 1792354544230,
+    "message_playlist_uri": "spotify:playlist:0YmUIjwTlPjILXi8UOo5QH",
+    "message_item_uri": "spotify:track:5p8diKLl1u9ALp50p7LP6h",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-18T20:15:44.230Z"
+  },
+  {
+    "context_time": 1796385945988,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:2q4ihvgDdJp7TxS5cNipao",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240F2-3910-78A7-945F-5300C4265DAB",
+    "timestamp_utc": "2026-12-04T12:05:45.988Z"
+  },
+  {
+    "context_time": 1793981993731,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:5nUhVpgQRiCVhkGhOayTtG",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-06T16:19:53.731Z"
+  },
+  {
+    "context_time": 1794315575380,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:2lqIo3RA26lhBY2DMDSZxG",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-10T12:59:35.380Z"
+  },
+  {
+    "context_time": 1791729794028,
+    "message_playlist_uri": "spotify:playlist:3APxbTLcgUXevVvTPkYjg4",
+    "message_item_uri": "spotify:track:3jaDgrlpO8P4t50BuvLIPS",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-11T14:43:14.028Z"
+  },
+  {
+    "context_time": 1796386000032,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:2uvaT1XcYghqv7nuwzYn0G",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240F3-0C2D-7449-94C5-459496922D35",
+    "timestamp_utc": "2026-12-04T12:06:40.032Z"
+  },
+  {
+    "context_time": 1794303010464,
+    "message_playlist_uri": "spotify:playlist:7CDqnRgNoJbz2oYFmMXc9M",
+    "message_item_uri": "spotify:track:3CgonfeyRh23O9F4aKiIbW",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-10T09:30:10.464Z"
+  },
+  {
+    "context_time": 1793899295879,
+    "message_playlist_uri": "spotify:playlist:0LfQtDzLDhVAdF7IbxpSIm",
+    "message_item_uri": "spotify:track:1Jv5SF45pxopNs7TXn8hAQ",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-05T17:21:35.879Z"
+  },
+  {
+    "context_time": 1796386497896,
+    "message_playlist_uri": "spotify:playlist:3ScudofePR0dBMXogI3TET",
+    "message_item_uri": "spotify:track:5xYS6MQKWWdMYg63hrwIiM",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": "01A240FA-A4EC-7185-8029-D4B23B05AE35",
+    "timestamp_utc": "2026-12-04T12:14:57.896Z"
+  },
+  {
+    "context_time": 1792615098845,
+    "message_playlist_uri": "spotify:playlist:7CDqnRgNoJbz2oYFmMXc9M",
+    "message_item_uri": "spotify:track:4GNilkZKILsug3l5pdLoxo",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-10-21T20:38:18.845Z"
+  },
+  {
+    "context_time": 1793865785434,
+    "message_playlist_uri": "spotify:playlist:0YmUIjwTlPjILXi8UOo5QH",
+    "message_item_uri": "spotify:track:1OGSuaHoXuG38NI37n6dli",
+    "message_item_uri_kind": "track",
+    "message_client_platform": 36,
+    "message_save_source_interaction_id": null,
+    "timestamp_utc": "2026-11-05T08:03:05.434Z"
+  }
+]

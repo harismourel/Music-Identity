@@ -17,9 +17,22 @@ import TopListPanel from "../components/spotify/TopListPanel";
 import SpotifyBottomPlayer from "../components/top-tracks/SpotifyBottomPlayer";
 import { spotifyByYear } from "../data/spotifyMock";
 import InferencesPanel from "../components/spotify/InferencesPanel";
-import { useSpotify, useSpotifyYear, useSpotifyInferences, mergeYear, timeAgo, SPOTIFY_LOGIN_URL } from "../data/useSpotify";
+import {
+  useSpotify,
+  useSpotifyYear,
+  useSpotifyInferences,
+  useSpotifyExtras,
+  mergeYear,
+  timeAgo,
+  SPOTIFY_LOGIN_URL,
+} from "../data/useSpotify";
 import WrappedSlider from "../components/spotify/WrappedSlider";
 import { NowPlaying, Equalizer } from "../components/spotify/NowPlaying";
+import DaylistsPanel from "../components/extras/DaylistsPanel";
+import GearPanel from "../components/extras/GearPanel";
+import LikesPanel from "../components/extras/LikesPanel";
+import SuperfanPanel from "../components/extras/SuperfanPanel";
+import SoundCapsulePanel from "../components/extras/SoundCapsulePanel";
 
 // Η γραμμή κάτω από τον τίτλο στη live χρονιά: λέει από πού έρχονται τα δεδομένα
 function LiveStatus({ spotify, stats, onSync }) {
@@ -54,15 +67,29 @@ function LiveStatus({ spotify, stats, onSync }) {
   return <div className="data-status">Connecting to Spotify…</div>;
 }
 
+// Η γραμμή κάτω από τον τίτλο στις παλιές χρονιές
+function ExportStatus({ year, stats }) {
+  if (!stats?.computed) {
+    return <div className="data-status">📦 Sample data · put your Spotify export in data/spotify-export/ and run npm run server</div>;
+  }
+  return (
+    <div className="data-status">
+      📦 From your Spotify export · <b>{stats.computed.plays.toLocaleString()}</b> plays in {year}
+      {stats.wrapped ? " · Wrapped included" : ""}
+    </div>
+  );
+}
+
 function SpotifyDashboard({ year }) {
   const sample = spotifyByYear[year];
   const [activeTrack, setActiveTrack] = useState(null);
   const [syncKey, setSyncKey] = useState(0);
-  // live δεδομένα μόνο για τη live χρονιά· στο 2025 δεν γίνεται καμία κλήση
+  // Now Playing κ.λπ. μόνο στη live χρονιά· τα στατιστικά κάθε χρονιάς έρχονται από το export
   const liveYear = sample?.source?.type === "live";
   const spotify = useSpotify(liveYear);
-  const stats = useSpotifyYear(year, liveYear, syncKey);
+  const stats = useSpotifyYear(year, true, syncKey, liveYear);
   const inferences = useSpotifyInferences(syncKey);
+  const extras = useSpotifyExtras(syncKey);
   const d = sample && mergeYear(sample, stats);
   const syncNow = () => {
     spotify.refresh();
@@ -76,6 +103,9 @@ function SpotifyDashboard({ year }) {
   // κάρτες που βγαίνουν μόνο από το export: στη live χρονιά δείχνουν μέχρι το τελευταίο export
   const exportTag = isLive ? <Pill variant="gray">export · until {source.exportUntil}</Pill> : null;
   const exportClass = isLive ? "panel--export" : "";
+  // Κάρτες από τα logs / account data: μόνο στη χρονιά του export (π.χ. 2026)
+  const fromLogs = extras?.year === year ? extras.recent : null;
+  const logsRow = fromLogs ? [fromLogs.daylists, fromLogs.capsule, fromLogs.likes].filter(Boolean).length : 0;
   const playTrack = (track) => setActiveTrack((cur) => (cur?.id === track.id ? null : track));
 
   // Live από το Spotify όταν είμαστε συνδεδεμένοι, αλλιώς τα sample του spotifyMock
@@ -93,7 +123,7 @@ function SpotifyDashboard({ year }) {
       {isLive ? (
         <LiveStatus spotify={spotify} stats={stats} onSync={syncNow} />
       ) : (
-        <div className="data-status">📦 {source?.note}</div>
+        <ExportStatus year={year} stats={stats} />
       )}
 
       {isLive && (
@@ -155,7 +185,11 @@ function SpotifyDashboard({ year }) {
         <Panel icon={Icon.genre} title="Genre Distribution">
           <DonutChart data={d.genres} centerTitle={year} centerSub={`${d.totalGenres} genres`} />
           <Insight>
-            {isLive ? <>Genres from <b>Spotify API</b> · approximate</> : <>Genres from your <b>playlists</b> + Spotify API</>}
+            {d.genresLive ? (
+              <>Genres from <b>Spotify API</b> · approximate</>
+            ) : (
+              <>Sample genres · connect Spotify for your real ones</>
+            )}
           </Insight>
         </Panel>
       </div>
@@ -168,7 +202,10 @@ function SpotifyDashboard({ year }) {
             🚇 <b>Commuter:</b> {d.commuterPct}% of your listening happens 07–10 &amp; 17–20
           </Insight>
         </Panel>
-        <Panel icon={Icon.fire} title="Obsessions" extra="plays in 7 days">
+        {fromLogs?.gear ? (
+          <GearPanel data={fromLogs.gear} className={exportClass} />
+        ) : (
+          <Panel icon={Icon.fire} title="Obsessions" extra="plays in 7 days">
           <RankList
             items={d.obsessions.map((o) => ({
               name: o.name,
@@ -177,7 +214,11 @@ function SpotifyDashboard({ year }) {
             }))}
           />
         </Panel>
-        <Panel icon={Icon.skip} title="Always Skipped" extra={exportTag || "skip rate"} className={exportClass}>
+        )}
+        {fromLogs?.superfan ? (
+          <SuperfanPanel data={fromLogs.superfan} className={exportClass} />
+        ) : (
+          <Panel icon={Icon.skip} title="Always Skipped" extra={exportTag || "skip rate"} className={exportClass}>
           <RankList
             items={d.skipped.map((s) => ({
               name: s.name,
@@ -186,7 +227,17 @@ function SpotifyDashboard({ year }) {
             }))}
           />
         </Panel>
+        )}
       </div>
+
+      {/* Μόνο στη live χρονιά: από τα logs / account data του export */}
+      {logsRow > 0 && (
+        <div className={`dash-grid dash-grid--${logsRow === 3 ? 3 : 2}`}>
+          {fromLogs.daylists && <DaylistsPanel data={fromLogs.daylists} className={exportClass} />}
+          {fromLogs.capsule && <SoundCapsulePanel data={fromLogs.capsule} className={exportClass} />}
+          {fromLogs.likes && <LikesPanel data={fromLogs.likes} className={exportClass} />}
+        </div>
+      )}
 
       {/* Top 10 */}
       <div className="dash-grid dash-grid--lists">
@@ -230,8 +281,15 @@ function SpotifyDashboard({ year }) {
         )}
         {d.wrapped && <WrappedSlider year={year} w={d.wrapped} />}
         <Panel icon={Icon.mic} title="Podcasts" extra={exportTag} className={exportClass}>
-          <BarList items={d.podcasts.shows.map((s) => ({ label: s.name, value: s.hours, display: `${s.hours} h` }))} />
-          <div className="text-muted-soft">{d.podcasts.totalHoursAllTime} hours of podcasts all-time</div>
+          {d.podcasts.shows.length ? (
+            <BarList items={d.podcasts.shows.map((s) => ({ label: s.name, value: s.hours, display: `${s.hours} h` }))} />
+          ) : (
+            <div className="text-muted-soft">No podcasts in {year}.</div>
+          )}
+          <div className="text-muted-soft">
+            {d.podcasts.totalHours != null && <>{d.podcasts.totalHours} h in {year} · </>}
+            {d.podcasts.totalHoursAllTime} hours of podcasts all-time
+          </div>
         </Panel>
         <InferencesPanel live={inferences} sample={d.inferences} asOf={isLive ? source.exportUntil : null} className={exportClass} />
       </div>

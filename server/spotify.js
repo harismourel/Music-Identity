@@ -13,8 +13,9 @@ import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { loadExport, recordedAfter, buildYear, buildGenres } from "./spotifyStats.js";
-import { loadInferences } from "./spotifyAccount.js";
+import { loadExport, recordedAfter, buildYear, buildGenres, buildPodcasts } from "./spotifyStats.js";
+import { loadInferences, loadWrapped } from "./spotifyAccount.js";
+import { loadExtras } from "./spotifyExtras.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TOKEN_FILE = path.join(__dirname, "spotify-token.json");
@@ -324,7 +325,7 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     for (const ids of chunks(missingArtists, 50)) {
       const data = await api(`/artists?ids=${ids.join(",")}`);
       for (const a of data?.artists || []) {
-        if (a) meta.artists[a.id] = { image: smallestImage(a.images), genres: a.genres || [] };
+        if (a) meta.artists[a.id] = { name: a.name, image: smallestImage(a.images), genres: a.genres || [] };
       }
     }
     if (missingTracks.length || missingArtists.length) writeJson(META_FILE, meta);
@@ -370,18 +371,48 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
   // Τα νούμερα μιας χρονιάς. Ξαναϋπολογίζονται μόνο όταν αλλάξει το export ή η καταγραφή.
   async function yearStats(year) {
     const exp = loadExport(EXPORT_DIR);
-    const recorded = recordedAfter(loadPlays(), exp.end);
+    const recorded = recordedAfter(loadPlays(), exp.end, exp.plays);
     const key = `${exp.signature}|${recorded.length}|${recorded.at(-1)?.ts}|${new Date().toDateString()}|${connected()}`;
     const cached = yearCache.get(year);
-    if (cached?.key === key) return cached.data;
+    if (cached?.key === key) return { ...cached.data, wrapped: await wrappedFor(year) };
 
     const all = [...exp.plays, ...recorded];
     const stats = buildYear(all, year, { exportEnd: exp.end });
     if (!stats) return null;
     const data = await enrich(stats);
     delete data.artistWeights; // χρειάζεται μόνο για τα genres
+    data.podcasts = buildPodcasts(exp.episodes, year);
     yearCache.set(year, { key, data });
-    return data;
+    return { ...data, wrapped: await wrappedFor(year) };
+  }
+
+  // Όνομα καλλιτέχνη από το id (cache στο spotify-meta.json)
+  async function artistName(id) {
+    if (!id || !connected()) return null;
+    if (!meta.artists[id]?.name) {
+      try {
+        const a = await api(`/artists/${id}`);
+        meta.artists[id] = { ...meta.artists[id], name: a.name, image: smallestImage(a.images), genres: a.genres || [] };
+        writeJson(META_FILE, meta);
+      } catch {
+        return null;
+      }
+    }
+    return meta.artists[id].name;
+  }
+
+  // Το επίσημο Wrapped της χρονιάς, αν υπάρχει WrappedXXXX.json στο export
+  async function wrappedFor(year) {
+    const w = loadWrapped(EXPORT_DIR, year);
+    if (!w) return null;
+    const { topArtistId, ...wrapped } = w;
+    return { ...wrapped, topArtist: (await artistName(topArtistId)) || wrapped.topArtist };
+  }
+
+  // Έξτρα κάρτες από logs / account data του export (Daylists, Likes, Superfan, My Evolution κ.λπ.)
+  function extras() {
+    const exp = loadExport(EXPORT_DIR);
+    return loadExtras(EXPORT_DIR, exp.habits, exp.end);
   }
 
   // Inferences.json του export (δεν είναι ανά χρονιά: μια "φωτογραφία" τη μέρα του export)
@@ -390,5 +421,5 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return data && { ...data, asOf: loadExport(EXPORT_DIR).end };
   }
 
-  return { configured, connected, authUrl, yearStats, profile, inferences, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
+  return { configured, connected, authUrl, yearStats, profile, inferences, extras, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
 }

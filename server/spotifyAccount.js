@@ -1,5 +1,5 @@
 // Αρχεία του φακέλου "Spotify Account Data" του export.
-// Διαβάζουμε ΜΟΝΟ ό,τι ζητάει το dashboard (εδώ: Inferences.json). Τα υπόλοιπα
+// Διαβάζουμε ΜΟΝΟ ό,τι ζητάει το dashboard (Inferences.json, WrappedXXXX.json). Τα υπόλοιπα
 // αρχεία του φακέλου (πληρωμές, στοιχεία λογαριασμού κ.λπ.) δεν τα ανοίγουμε ποτέ.
 
 import fs from "fs";
@@ -89,4 +89,45 @@ export function loadInferences(dir) {
   };
   cache = { signature, data };
   return data;
+}
+
+const titleCase = (text) =>
+  String(text || "")
+    .toLowerCase()
+    .split(/[_\s]+/)
+    .filter(Boolean)
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join(" ");
+const idOf = (uri) => (typeof uri === "string" ? uri.split(":")[2] || null : null);
+const percent = (n) => (typeof n === "number" ? Math.round(n) : null);
+
+/**
+ * Το επίσημο Wrapped μιας χρονιάς (WrappedXXXX.json), στο σχήμα της κάρτας WrappedSlider.
+ * topArtistId: για να βρεθεί το όνομα από το Spotify API (το αρχείο έχει μόνο το id).
+ */
+export function loadWrapped(dir, year) {
+  const file = findFile(dir, `Wrapped${year}.json`);
+  if (!file) return null;
+  const w = JSON.parse(fs.readFileSync(file, "utf8"));
+  const party = w.party || {};
+  const age = w.listeningAge || {};
+  const club = w.clubs || {};
+  return {
+    listeningAge: age.listeningAge ?? null,
+    decade: age.windowStartYear ? `${age.decadePhase || ""} ${String(age.windowStartYear).slice(2)}s`.trim() : null,
+    club: titleCase(club.userClub),
+    role: titleCase(club.role),
+    clubPct: percent((club.percentInClub ?? 0) * 100),
+    topFanPct: percent((w.topArtists?.topNPercentileFan ?? 0) * 100),
+    topArtist: "your #1 artist",
+    topArtistId: idOf(party.topArtistUri || w.topArtists?.topArtistUris?.[0]),
+    minutes: party.totalNumListeningMinutes ?? Math.round((w.yearlyMetrics?.totalMsListened || 0) / 60000),
+    days: party.totalNumListeningDays ?? null,
+    streak: party.streakNumListeningDays ?? null,
+    discovered: party.numArtistsDiscovered ?? null,
+    genres: w.topGenres?.totalNumGenres ?? null,
+    artists: w.topArtists?.numUniqueArtists ?? null,
+    nightPct: percent(party.percentListenedNight),
+    partyPct: percent(party.percentPartyTracks),
+  };
 }

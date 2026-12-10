@@ -99,7 +99,7 @@ const YEAR_EVERY_MS = 2 * 60 * 1000;
  * Επιστρέφει null όσο δεν υπάρχουν (server κλειστός, δεν υπάρχει export): τότε μένουν τα sample.
  * reloadKey: όταν αλλάζει, ξαναζητάει αμέσως (κουμπί Sync now).
  */
-export function useSpotifyYear(year, enabled, reloadKey = 0) {
+export function useSpotifyYear(year, enabled, reloadKey = 0, poll = false) {
   const [stats, setStats] = useState(null);
 
   useEffect(() => {
@@ -114,18 +114,19 @@ export function useSpotifyYear(year, enabled, reloadKey = 0) {
           if (error.status !== 404) console.warn(`Spotify ${year} stats:`, error.message);
         });
     load();
-    const timer = setInterval(load, YEAR_EVERY_MS);
+    // μόνο η live χρονιά αλλάζει· οι παλιές φορτώνονται μία φορά
+    const timer = poll ? setInterval(load, YEAR_EVERY_MS) : null;
     return () => {
       cancelled = true;
       clearInterval(timer);
     };
-  }, [year, enabled, reloadKey]);
+  }, [year, enabled, reloadKey, poll]);
 
   return enabled ? stats : null;
 }
 
 // Βάζει τα πραγματικά νούμερα πάνω στα sample. Ό,τι δεν δίνει ο server
-// (Wrapped, Podcasts, Inferences, genres χωρίς login) μένει από το spotifyMock.
+// (π.χ. genres χωρίς login, Wrapped χωρίς WrappedXXXX.json) μένει από το spotifyMock.
 export function mergeYear(sample, stats) {
   if (!stats) return sample;
   const kpis = {
@@ -139,6 +140,9 @@ export function mergeYear(sample, stats) {
     genres: stats.genres || sample.genres,
     totalGenres: stats.totalGenres || sample.totalGenres,
     skipped: stats.skipped?.length ? stats.skipped : sample.skipped,
+    podcasts: stats.podcasts || sample.podcasts,
+    wrapped: stats.wrapped || sample.wrapped,
+    genresLive: Boolean(stats.genres),
     source: { ...sample.source, exportUntil: stats.computed.exportUntil || sample.source?.exportUntil },
     liveStats: true,
   };
@@ -169,6 +173,22 @@ export function useSpotifyInferences(reloadKey = 0) {
   useEffect(() => {
     let cancelled = false;
     getJson(`${API}/inferences`)
+      .then((d) => !cancelled && setData(d))
+      .catch(() => !cancelled && setData(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadKey]);
+  return data;
+}
+
+// Έξτρα κάρτες από το export: { year, recent: {daylists, likes, gear, superfan, capsule}, allTime: {...} }
+// null όσο ο server δεν απαντάει (τότε οι κάρτες απλά δεν εμφανίζονται).
+export function useSpotifyExtras(reloadKey = 0) {
+  const [data, setData] = useState(null);
+  useEffect(() => {
+    let cancelled = false;
+    getJson(`${API}/extras`)
       .then((d) => !cancelled && setData(d))
       .catch(() => !cancelled && setData(null));
     return () => {

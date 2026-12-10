@@ -218,6 +218,16 @@ app.get("/api/spotify/inferences", (req, res) => {
 
 // Όλα τα νούμερα μιας χρονιάς (export + ό,τι έχει καταγραφεί). Δεν χρειάζεται login,
 // αλλά με login έρχονται και εξώφυλλα / φωτογραφίες / genres.
+// Έξτρα κάρτες από το export (logs, account data, συνήθειες όλων των χρόνων)
+app.get("/api/spotify/extras", (req, res) => {
+  try {
+    res.json(spotify.extras());
+  } catch (error) {
+    console.error(error.message);
+    res.status(500).json({ error: error.message });
+  }
+});
+
 app.get("/api/spotify/year/:year", async (req, res) => {
   try {
     const data = await spotify.yearStats(Number(req.params.year));

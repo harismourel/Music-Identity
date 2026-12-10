@@ -1,0 +1,17 @@
+[
+  {
+    "context_time": 1788853513636,
+    "context_receiver_service_timestamp": 1788853521420,
+    "context_device_manufacturer": "apple",
+    "context_device_model": "iPhone15,2",
+    "context_device_type": "mobile",
+    "context_os_name": "ios",
+    "context_os_version": "26.6.1",
+    "context_application_version": "9.1.16.1449",
+    "context_conn_country": "GR",
+    "message_source_view_uri": "spotify:new:playlist",
+    "message_source_context_uri": "spotify:new:playlist",
+    "message_playlist_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "timestamp_utc": "2026-09-08T07:45:13.636Z"
+  }
+]

@@ -2,7 +2,8 @@
 //
 // Το export (Account → Privacy → Download your data → Extended streaming history)
 // μπαίνει στο data/spotify-export/ (οποιοσδήποτε υποφάκελος). Διαβάζουμε ΜΟΝΟ τα
-// Streaming_History_Audio_*.json και κρατάμε μόνο ό,τι χρειάζεται (όχι IP, χώρα κ.λπ.).
+// Streaming_History_Audio_*.json και κρατάμε μόνο ό,τι χρειάζεται (ποτέ IP).
+// Χώρα, συσκευή, shuffle κ.λπ. κρατιούνται μόνο ως σύνολα (habits) για το My Evolution.
 //
 // Για ό,τι παίχτηκε μετά το τέλος του export χρησιμοποιούμε την καταγραφή
 // (server/data/spotify-plays.json). Εκεί δεν ξέρουμε πόσο ακριβώς άκουσες,
@@ -60,7 +61,41 @@ function findExportFiles(dir) {
   return out.sort();
 }
 
-let exportCache = { signature: null, plays: [], end: null };
+let exportCache = { signature: null, plays: [], episodes: [], habits: null, end: null };
+
+// "iOS 17.1 (iPhone15,2)" → "iPhone" κ.λπ.
+function deviceKind(platform) {
+  const p = String(platform || "").toLowerCase();
+  if (/web|partner/.test(p)) return "Web";
+  if (p.includes("ios")) return "iPhone";
+  if (p.includes("android")) return "Android";
+  if (/osx|os x|mac/.test(p)) return "Mac";
+  if (p.includes("windows")) return "Windows";
+  return "Other";
+}
+
+// Σύνολα για όλο το ιστορικό: συσκευή ανά χρονιά, χώρες, πώς ξεκινάει/τελειώνει ένα τραγούδι
+function newHabits() {
+  return { total: 0, shuffle: 0, offline: 0, incognito: 0, start: {}, end: {}, devices: {}, countries: {} };
+}
+function addHabit(h, r, year, date) {
+  h.total += 1;
+  if (r.shuffle) h.shuffle += 1;
+  if (r.offline) h.offline += 1;
+  if (r.incognito_mode) h.incognito += 1;
+  h.start[r.reason_start] = (h.start[r.reason_start] || 0) + 1;
+  h.end[r.reason_end] = (h.end[r.reason_end] || 0) + 1;
+  const kind = deviceKind(r.platform);
+  h.devices[year] ??= {};
+  h.devices[year][kind] = (h.devices[year][kind] || 0) + (r.ms_played || 0);
+  const code = r.conn_country;
+  if (code && code !== "ZZ") {
+    const c = (h.countries[code] ??= { plays: 0, first: date, last: date });
+    c.plays += 1;
+    if (date < c.first) c.first = date;
+    if (date > c.last) c.last = date;
+  }
+}
 
 // Διαβάζει το export μία φορά· ξανά μόνο αν αλλάξουν τα αρχεία
 export function loadExport(dir) {
@@ -69,9 +104,17 @@ export function loadExport(dir) {
   if (signature === exportCache.signature) return exportCache;
 
   const plays = [];
+  const episodes = []; // podcasts: μόνο εκπομπή, χρόνος, διάρκεια
+  const habits = newHabits();
   for (const file of files) {
     for (const r of JSON.parse(fs.readFileSync(file, "utf8"))) {
-      if (!r.master_metadata_track_name) continue; // podcasts / audiobooks
+      if (r.episode_show_name) {
+        episodes.push({ ts: r.ts, ms: r.ms_played, show: r.episode_show_name, year: localTime(r.ts).year });
+        continue;
+      }
+      if (!r.master_metadata_track_name) continue; // audiobooks κ.λπ.
+      const time = localTime(r.ts);
+      addHabit(habits, r, time.year, time.date);
       plays.push({
         ts: r.ts,
         ms: r.ms_played,
@@ -80,30 +123,38 @@ export function loadExport(dir) {
         album: r.master_metadata_album_album_name,
         id: r.spotify_track_uri?.split(":")[2] || null,
         fromExport: true,
-        ...localTime(r.ts),
+        ...time,
       });
     }
   }
   plays.sort((a, b) => a.ts.localeCompare(b.ts));
-  exportCache = { signature, plays, end: plays.at(-1)?.ts || null };
+  exportCache = { signature, plays, episodes, habits: habits.total ? habits : null, end: plays.at(-1)?.ts || null };
   if (files.length) console.log(`Spotify export: ${plays.length} plays until ${exportCache.end}`);
   return exportCache;
 }
 
 // Οι καταγραμμένες ακροάσεις που είναι μετά το τέλος του export
-export function recordedAfter(recorded, exportEnd) {
+export function recordedAfter(recorded, exportEnd, exportPlays = []) {
+  // Ίδιο track id με το export → ίδιο όνομα/καλλιτέχνη/άλμπουμ, για να μετράει στο ίδιο τραγούδι
+  // (το API μπορεί να γράφει αλλιώς τον καλλιτέχνη από το export)
+  const known = new Map();
+  for (const p of exportPlays) if (p.id && !known.has(p.id)) known.set(p.id, p);
+
   return recorded
     .filter((p) => !exportEnd || p.playedAt > exportEnd)
-    .map((p) => ({
-      ts: p.playedAt,
-      ms: p.durationMs || 0,
-      name: p.name,
-      artist: p.mainArtist || p.artist.split(", ")[0],
-      album: p.album,
-      id: p.id,
-      fromExport: false,
-      ...localTime(p.playedAt),
-    }));
+    .map((p) => {
+      const same = known.get(p.id);
+      return {
+        ts: p.playedAt,
+        ms: p.durationMs || 0,
+        name: same?.name ?? p.name,
+        artist: same?.artist ?? (p.mainArtist || p.artist.split(", ")[0]),
+        album: same?.album ?? p.album,
+        id: p.id,
+        fromExport: false,
+        ...localTime(p.playedAt),
+      };
+    });
 }
 
 // ---------- Υπολογισμοί ----------
@@ -306,4 +357,23 @@ export function buildGenres(artistWeights, genresOf) {
     totalGenres: all.size,
     topGenre: { name: top[0].name, sharePct: top[0].value },
   };
+}
+
+// Podcasts μιας χρονιάς από το export: οι 4 εκπομπές με τις περισσότερες ώρες
+export function buildPodcasts(episodes, year) {
+  if (!episodes.length) return null;
+  const byShow = new Map();
+  let yearMs = 0;
+  for (const e of episodes) {
+    if (e.year !== year) continue;
+    byShow.set(e.show, (byShow.get(e.show) || 0) + e.ms);
+    yearMs += e.ms;
+  }
+  const shows = [...byShow]
+    .map(([name, ms]) => ({ name, hours: round1(ms / 3.6e6) }))
+    .filter((s) => s.hours >= 0.1)
+    .sort((a, b) => b.hours - a.hours)
+    .slice(0, 4);
+  const allMs = episodes.reduce((sum, e) => sum + e.ms, 0);
+  return { shows, totalHours: round1(yearMs / 3.6e6), totalHoursAllTime: round1(allMs / 3.6e6) };
 }

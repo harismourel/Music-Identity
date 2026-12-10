@@ -9,10 +9,17 @@ import ColumnChart from "../components/charts/ColumnChart";
 import ListeningOverTimeChart from "../components/charts/ListeningOverTimeChart";
 import ArtistRaceChart from "../components/charts/ArtistRaceChart";
 import { evolutionMock as d } from "../data/evolutionMock";
+import HowYouPlayPanel from "../components/extras/HowYouPlayPanel";
+import DevicesByYearPanel from "../components/extras/DevicesByYearPanel";
+import CountriesPanel from "../components/extras/CountriesPanel";
+import PlaylistsPanel from "../components/extras/PlaylistsPanel";
+import { useSpotifyExtras } from "../data/useSpotify";
 import "./EvolutionDashboard.scss";
 
 function EvolutionDashboard() {
   const g = d.growthNote;
+  // Από το export: συσκευές ανά χρονιά, χώρες, πώς παίζεις, playlists (null χωρίς server)
+  const all = useSpotifyExtras()?.allTime;
 
   return (
     <div className="evolution-dashboard">
@@ -106,11 +113,33 @@ function EvolutionDashboard() {
             }))}
           />
         </Panel>
-        <Panel icon={Icon.device} title="Devices & Records">
-          <BarList items={d.devices.map((x) => ({ label: x.name, value: x.plays, display: `${x.pct}%` }))} />
-          <MiniStats items={d.records} className="mt-3" />
-        </Panel>
+        {all?.devicesByYear ? (
+          <Panel icon={Icon.trophy} title="All-time Records">
+            <MiniStats items={d.records.filter((r) => !(all.countries && r.label === "Countries"))} />
+          </Panel>
+        ) : (
+          <Panel icon={Icon.device} title="Devices & Records">
+            <BarList items={d.devices.map((x) => ({ label: x.name, value: x.plays, display: `${x.pct}%` }))} />
+            <MiniStats items={d.records} className="mt-3" />
+          </Panel>
+        )}
       </div>
+
+      {/* Συσκευές / χώρες */}
+      {all?.devicesByYear && (
+        <div className={all.countries ? "dash-grid dash-grid--2-1" : "dash-grid"}>
+          <DevicesByYearPanel years={all.devicesByYear} />
+          {all.countries && <CountriesPanel countries={all.countries} />}
+        </div>
+      )}
+
+      {/* Πώς παίζεις / playlists */}
+      {(all?.howYouPlay || all?.playlists) && (
+        <div className={all.howYouPlay && all.playlists ? "dash-grid dash-grid--2" : "dash-grid"}>
+          {all.howYouPlay && <HowYouPlayPanel data={all.howYouPlay} />}
+          {all.playlists && <PlaylistsPanel data={all.playlists} />}
+        </div>
+      )}
     </div>
   );
 }

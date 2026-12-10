@@ -1,0 +1,33 @@
+[
+  {
+    "context_time": 1791903772917,
+    "context_receiver_service_timestamp": 1791903776772,
+    "context_device_manufacturer": "apple",
+    "context_device_model": "iPhone15,2",
+    "context_device_type": "mobile",
+    "context_os_name": "ios",
+    "context_os_version": "27.0.1",
+    "context_application_version": "9.1.16.1449",
+    "context_conn_country": "GR",
+    "message_client_id": "63edd6dd2a3f4ad69c46b25a2ec42122",
+    "message_response_type": "code",
+    "message_redirect_uri": "https://bfan.link/oauth/callback",
+    "message_scopes": [
+      "user-library-modify",
+      "user-library-modify",
+      "playlist-modify-public",
+      "user-follow-modify",
+      "user-follow-modify",
+      "user-read-email"
+    ],
+    "message_is_offline": false,
+    "message_app_id": "",
+    "message_integration_initiated": true,
+    "message_auth_id": "B9B8A55F-23D0-462B-9B68-644839F4A24F",
+    "message_utm_campaign": null,
+    "message_utm_medium": null,
+    "message_utm_source": null,
+    "message_associated_content": null,
+    "timestamp_utc": "2026-10-13T15:02:52.917Z"
+  }
+]

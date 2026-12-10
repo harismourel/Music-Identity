@@ -1,0 +1,20 @@
+[
+  {
+    "context_time": 1796228649612,
+    "message_event_id": "d053a1b2-d59f-4abf-ab47-0ff6f070c2cf",
+    "message_client_id": "e9d1d50fa1664f9390a6acf86aa3c46c",
+    "message_scope": "transfer-auth-session",
+    "message_redirect_uri": "https://support.spotify.com",
+    "message_device_id": null,
+    "timestamp_utc": "2026-12-02T16:24:09.612Z"
+  },
+  {
+    "context_time": 1796228649616,
+    "message_event_id": "ff627746-d74d-49ad-90cd-ed192aa9e026",
+    "message_client_id": "31a0b2b20718446799a0f6adef1f2892",
+    "message_scope": "user-close-account,user-read-email,user-read-private",
+    "message_redirect_uri": "https://support.spotify.com",
+    "message_device_id": null,
+    "timestamp_utc": "2026-12-02T16:24:09.616Z"
+  }
+]

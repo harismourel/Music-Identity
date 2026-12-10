@@ -1,0 +1,20 @@
+[
+  {
+    "context_time": 1796228088559,
+    "context_receiver_service_timestamp": 1796228090225,
+    "context_device_manufacturer": "apple",
+    "context_device_model": "iPhone15,2",
+    "context_device_type": "mobile",
+    "context_os_name": "ios",
+    "context_os_version": "27.2.1",
+    "context_application_version": "9.2.4.2656",
+    "context_conn_country": "GR",
+    "message_share_format_id": "spotify:wrapped:top-song-journey-4:video:video",
+    "message_entity_uri": "spotify:wrapped-share:4a1567671e3a4c0f986841f05ecac4f5",
+    "message_asset_type": "video",
+    "message_generation_time_seconds": 2.5004112500464544,
+    "message_file_size_bytes": 10516426,
+    "message_interaction_id": "01A23789-75FA-7F70-B431-E53780EAEC6D",
+    "timestamp_utc": "2026-12-02T16:14:48.559Z"
+  }
+]

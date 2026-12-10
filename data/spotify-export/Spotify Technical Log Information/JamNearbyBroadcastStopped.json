@@ -1,0 +1,16 @@
+[
+  {
+    "context_time": 1791527247845,
+    "context_receiver_service_timestamp": 1791527260319,
+    "context_device_manufacturer": "apple",
+    "context_device_model": "iPhone15,2",
+    "context_device_type": "mobile",
+    "context_os_name": "ios",
+    "context_os_version": "27.0.1",
+    "context_application_version": "9.1.16.1449",
+    "context_conn_country": "GR",
+    "message_session_id": "4LAgI5Usq8LuhP926Pnwfl",
+    "message_reason": "session_changed",
+    "timestamp_utc": "2026-10-09T06:27:27.845Z"
+  }
+]

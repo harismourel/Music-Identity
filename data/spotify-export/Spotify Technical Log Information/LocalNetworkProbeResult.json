@@ -1,0 +1,15 @@
+[
+  {
+    "context_time": 1796314325129,
+    "context_receiver_service_timestamp": 1796314342032,
+    "context_device_manufacturer": "apple",
+    "context_device_model": "iPhone15,2",
+    "context_device_type": "mobile",
+    "context_os_name": "ios",
+    "context_os_version": "27.2.1",
+    "context_application_version": "9.2.4.2656",
+    "context_conn_country": "GR",
+    "message_probe_result": "denied",
+    "timestamp_utc": "2026-12-03T16:12:05.129Z"
+  }
+]

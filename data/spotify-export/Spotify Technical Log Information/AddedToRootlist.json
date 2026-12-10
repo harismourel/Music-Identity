@@ -1,0 +1,37 @@
+[
+  {
+    "context_time": 1789658754559,
+    "message_item_uri": "spotify:playlist:37i9dQZF1DX6RSJAsEDz7H",
+    "message_item_uri_kind": "playlist_v2",
+    "message_client_platform": 36,
+    "timestamp_utc": "2026-09-17T15:25:54.559Z"
+  },
+  {
+    "context_time": 1788853513978,
+    "message_item_uri": "spotify:playlist:2NOWSOB3wEzwIE7Ms0VJ8H",
+    "message_item_uri_kind": "playlist_v2",
+    "message_client_platform": 36,
+    "timestamp_utc": "2026-09-08T07:45:13.978Z"
+  },
+  {
+    "context_time": 1789667047553,
+    "message_item_uri": "spotify:playlist:37i9dQZF1DX6RSJAsEDz7H",
+    "message_item_uri_kind": "playlist_v2",
+    "message_client_platform": 36,
+    "timestamp_utc": "2026-09-17T17:44:07.553Z"
+  },
+  {
+    "context_time": 1796228124550,
+    "message_item_uri": "spotify:playlist:37i9dQZEVXgvuLLK4005a0",
+    "message_item_uri_kind": "playlist_v2",
+    "message_client_platform": 36,
+    "timestamp_utc": "2026-12-02T16:15:24.550Z"
+  },
+  {
+    "context_time": 1794646394124,
+    "message_item_uri": "spotify:playlist:1VOrAbio3g4d6BDv0um7GB",
+    "message_item_uri_kind": "playlist_v2",
+    "message_client_platform": 36,
+    "timestamp_utc": "2026-11-14T08:53:14.124Z"
+  }
+]
