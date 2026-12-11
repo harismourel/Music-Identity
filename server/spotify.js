@@ -14,6 +14,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { loadExport, recordedAfter, buildYear, buildGenres, buildPodcasts } from "./spotifyStats.js";
+import { buildEvolution } from "./spotifyEvolution.js";
 import { loadInferences, loadWrapped } from "./spotifyAccount.js";
 import { loadExtras } from "./spotifyExtras.js";
 
@@ -407,6 +408,59 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return { year, thisYear, allTime };
   }
 
+  // My Evolution: όλα τα χρόνια μαζί. Ξαναϋπολογίζεται μόνο όταν αλλάξουν οι ακροάσεις ή η μέρα.
+  let evolutionCache = { key: null, data: null };
+  async function evolution() {
+    const exp = loadExport(EXPORT_DIR);
+    const recorded = recordedAfter(loadPlays(), exp.end, exp.plays);
+    const key = `${exp.signature}|${recorded.length}|${recorded.at(-1)?.ts}|${new Date().toDateString()}|${connected()}`;
+    if (evolutionCache.key === key) return evolutionCache.data;
+
+    const all = [...exp.plays, ...recorded];
+    if (!all.length) return null;
+    const genresByName = () => new Map(Object.values(meta.artists).filter((a) => a.name && a.genres?.length).map((a) => [a.name, a.genres]));
+    let genres = genresByName();
+    let stats = buildEvolution(all, { genresOf: (name) => genres.get(name) });
+    if (!stats) return null;
+
+    // εικόνες (και genres για τις εποχές) για όσους καλλιτέχνες εμφανίζονται, αν είσαι συνδεδεμένος
+    const trackIds = [
+      stats.firstTrack.trackId,
+      ...stats.discoveryLine.map((x) => x.trackId),
+      ...stats.numberOneByYear.map((x) => x.trackId),
+      ...stats.loyalty.map((x) => x.trackId),
+      ...stats.comebacks.map((x) => x.trackId),
+    ];
+    if (connected()) {
+      try {
+        const before = genres.size;
+        await fetchMeta(trackIds);
+        genres = genresByName();
+        if (genres.size !== before) stats = buildEvolution(all, { genresOf: (name) => genres.get(name) });
+      } catch (error) {
+        if (!enrichWarned) console.warn("Spotify: no images for My Evolution:", error.message);
+        enrichWarned = true;
+      }
+    }
+    const imageByName = new Map(Object.values(meta.artists).filter((a) => a.name && a.image).map((a) => [a.name, a.image]));
+    const artistImage = (name, trackId) => imageByName.get(name) || meta.artists[meta.tracks[trackId]?.artistId]?.image || null;
+    const withImage = (list) => list.map(({ trackId, ...x }) => ({ ...x, image: artistImage(x.artist, trackId) }));
+
+    const { trackId: firstId, ...firstTrack } = stats.firstTrack;
+    const data = {
+      ...stats,
+      firstTrack: { ...firstTrack, image: meta.tracks[firstId]?.image || null },
+      discoveryLine: withImage(stats.discoveryLine),
+      numberOneByYear: withImage(stats.numberOneByYear),
+      loyalty: withImage(stats.loyalty),
+      comebacks: withImage(stats.comebacks),
+      exportUntil: exp.end,
+      livePlays: recorded.length,
+    };
+    evolutionCache = { key, data };
+    return data;
+  }
+
   // Όνομα καλλιτέχνη από το id (cache στο spotify-meta.json)
   async function artistName(id) {
     if (!id || !connected()) return null;
@@ -442,5 +496,5 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return data && { ...data, asOf: loadExport(EXPORT_DIR).end };
   }
 
-  return { configured, connected, authUrl, yearStats, topArtists, profile, inferences, extras, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
+  return { configured, connected, authUrl, yearStats, topArtists, evolution, profile, inferences, extras, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
 }

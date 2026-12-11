@@ -197,3 +197,18 @@ export function useSpotifyExtras(reloadKey = 0) {
   }, [reloadKey]);
   return data;
 }
+
+// My Evolution: όλα τα χρόνια από τον server (export + live). null όσο φορτώνει ή χωρίς server.
+export function useSpotifyEvolution(reloadKey = 0) {
+  const [state, setState] = useState({ data: null, loading: true, error: null });
+  useEffect(() => {
+    let cancelled = false;
+    getJson(`${API}/evolution`)
+      .then((data) => !cancelled && setState({ data, loading: false, error: null }))
+      .catch((error) => !cancelled && setState({ data: null, loading: false, error: error.message }));
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadKey]);
+  return state;
+}

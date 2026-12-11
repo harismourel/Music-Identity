@@ -255,6 +255,17 @@ app.get("/api/spotify/extras", (req, res) => {
   }
 });
 
+// My Evolution: όλα τα χρόνια μαζί (export + live)
+app.get("/api/spotify/evolution", async (req, res) => {
+  try {
+    const data = await spotify.evolution();
+    if (!data) return res.status(404).json({ error: "No Spotify history yet. Put your export in data/spotify-export/" });
+    res.json(data);
+  } catch (error) {
+    sendSpotifyError(res, error);
+  }
+});
+
 app.get("/api/spotify/year/:year", async (req, res) => {
   try {
     const data = await spotify.yearStats(Number(req.params.year));

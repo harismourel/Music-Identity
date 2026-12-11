@@ -4,6 +4,9 @@ import Emoji from "../extras/Emoji";
 import { artStyle } from "../ui/art";
 import "./DiscoveryLinePanel.scss";
 
+// "12.5 h" ή "40 min" για όσους άκουσες λιγότερο από μία ώρα
+const time = (y) => (y.hours >= 1 || y.minutes == null ? `${y.hours} h` : `${y.minutes} min`);
+
 // Μία γραμμή με όλες τις χρονιές: για κάθε χρονιά ο καλλιτέχνης που ανακάλυψες τότε
 // και άκουσες περισσότερο από εκεί και πέρα. Εναλλάξ πάνω / κάτω από τη γραμμή για να χωράνε.
 function DiscoveryLinePanel({ years, currentYear = new Date().getFullYear() }) {
@@ -31,7 +34,7 @@ function DiscoveryLinePanel({ years, currentYear = new Date().getFullYear() }) {
                 <i className="dline__avatar" style={artStyle(y.image, y.artist)} />
                 <b>{y.artist}</b>
                 <small>{y.firstDate} · «{y.firstSong}»</small>
-                <em>{y.hours} h</em>
+                <em>{time(y)}</em>
               </div>
             );
             const label = (
@@ -51,8 +54,8 @@ function DiscoveryLinePanel({ years, currentYear = new Date().getFullYear() }) {
         </div>
       </div>
       <Insight>
-        Your longest love: <b>{longest.artist}</b> (found {longest.year}, {longest.hours} h) · newest: <b>{newest.artist}</b>, {newest.hours} h
-        since {newest.firstDate}
+        Your longest love: <b>{longest.artist}</b> (found {longest.year}, {time(longest)}) · newest: <b>{newest.artist}</b>, {time(newest)} since{" "}
+        {newest.firstDate}
       </Insight>
     </Panel>
   );
