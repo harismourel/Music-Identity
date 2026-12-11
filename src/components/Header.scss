@@ -25,6 +25,10 @@
   &.is-radar {
     background: linear-gradient(135deg, #22d3ee, $spotify-green);
   }
+
+  &.is-time {
+    background: linear-gradient(135deg, #f472b6, #f59e0b);
+  }
 }
 
 .header__titles {

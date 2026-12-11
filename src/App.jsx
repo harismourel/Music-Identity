@@ -5,6 +5,7 @@ import SpotifyDashboard from "./pages/SpotifyDashboard";
 import DiscogsDashboard from "./pages/DiscogsDashboard";
 import EvolutionDashboard from "./pages/EvolutionDashboard";
 import RadarDashboard from "./pages/RadarDashboard";
+import TimeMachineDashboard from "./pages/TimeMachineDashboard";
 import { spotifyYears } from "./data/spotifyMock";
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
         {activeTab === "discogs" && <DiscogsDashboard />}
         {activeTab === "evolution" && <EvolutionDashboard />}
         {activeTab === "radar" && <RadarDashboard />}
+        {activeTab === "timeMachine" && <TimeMachineDashboard />}
       </main>
     </div>
   );

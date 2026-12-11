@@ -1,4 +1,4 @@
-import { SpotifyIcon, VinylIcon, EvolutionIcon, RadarIcon, SpotifyLogoBig, VinylLogoBig, EvolutionLogoBig, RadarLogoBig } from "../components/ui/Icons";
+import { SpotifyIcon, VinylIcon, EvolutionIcon, RadarIcon, TimeMachineIcon, SpotifyLogoBig, VinylLogoBig, EvolutionLogoBig, RadarLogoBig, TimeMachineLogoBig } from "../components/ui/Icons";
 
 // Ρυθμίσεις κάθε tab: τι δείχνει το sidebar και το header
 export const tabInfo = {
@@ -30,11 +30,19 @@ export const tabInfo = {
   },
   radar: {
     label: "Radar",
-    badge: "New",
     title: "Music Radar",
     subtitle: () => "New releases picked from what you love this month",
     NavIcon: RadarIcon,
     Logo: RadarLogoBig,
     logoClass: "is-radar",
+  },
+  timeMachine: {
+    label: "Time Machine",
+    badge: "New",
+    title: "Time Machine",
+    subtitle: () => "Memories from your listening",
+    NavIcon: TimeMachineIcon,
+    Logo: TimeMachineLogoBig,
+    logoClass: "is-time",
   },
 };

@@ -278,6 +278,17 @@ app.get("/api/spotify/radar", async (req, res) => {
   }
 });
 
+// Time Machine: Released / Born on this day, Time travel, Longest love
+app.get("/api/spotify/time-machine", async (req, res) => {
+  try {
+    const data = await spotify.timeMachine();
+    if (!data) return res.status(404).json({ error: "No listening history yet" });
+    res.json(data);
+  } catch (error) {
+    sendSpotifyError(res, error);
+  }
+});
+
 // 👎 σε πρόταση του Radar: { artist }
 app.post("/api/spotify/radar/dislike", express.json(), (req, res) => {
   try {
@@ -340,4 +351,5 @@ app.listen(PORT, () => {
   else console.log("Spotify: connected");
   spotify.startRecorder();
   spotify.startRadar();
+  spotify.startTimeMachine();
 });

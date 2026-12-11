@@ -260,3 +260,27 @@ export function useSpotifyRadar() {
   }, []);
   return { ...state, refresh, dislike };
 }
+
+// Time Machine: { today, released, born, months, love, lookup } ή null αν δεν υπάρχει server.
+// Όσο ο server ψάχνει ημερομηνίες στο MusicBrainz (ή περιμένει να ξαναδοκιμάσει), ξαναρωτάει κάθε 30".
+export function useSpotifyTimeMachine() {
+  const [state, setState] = useState({ data: null, loading: true, error: null });
+  useEffect(() => {
+    let cancelled = false;
+    let timer = null;
+    const load = () =>
+      getJson(`${API}/time-machine`)
+        .then((data) => {
+          if (cancelled) return;
+          setState({ data, loading: false, error: null });
+          if (data.lookup?.running || data.lookup?.paused) timer = setTimeout(load, 30000);
+        })
+        .catch((error) => !cancelled && setState({ data: null, loading: false, error: error.message }));
+    load();
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, []);
+  return state;
+}

@@ -17,7 +17,9 @@ import { loadExport, recordedAfter, buildYear, buildGenres, buildOnThisDay } fro
 import { buildEvolution } from "./spotifyEvolution.js";
 import { loadInferences, loadWrapped } from "./spotifyAccount.js";
 import { loadExtras } from "./spotifyExtras.js";
-import { buildRadar, norm } from "./radar.js";
+import { buildRadar, norm, artistGenre, athensDate } from "./radar.js";
+import { createMusicBrainz } from "./musicbrainz.js";
+import { TIME_MACHINE, library, releasedToday, forgottenGem, lookupOrder, monthlyTop, longestLove } from "./timeMachine.js";
 import { createDeezer } from "./deezer.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -27,6 +29,8 @@ const LAST_SEEN_FILE = path.join(__dirname, "data", "spotify-last-seen.json");
 const META_FILE = path.join(__dirname, "data", "spotify-meta.json"); // εξώφυλλα, φωτογραφίες, genres ανά id
 const DEEZER_IDS_FILE = path.join(__dirname, "data", "deezer-artists.json"); // όνομα καλλιτέχνη → Deezer id
 const RADAR_FILE = path.join(__dirname, "data", "radar.json"); // η τελευταία σάρωση, για να μη ξαναγίνεται σε restart
+const MUSICBRAINZ_FILE = path.join(__dirname, "data", "musicbrainz.json"); // ημερομηνίες κυκλοφορίας / γέννησης
+const DEEZER_GENRES_FILE = path.join(__dirname, "data", "deezer-genres.json"); // είδος ανά καλλιτέχνη (για να κόβουμε το Rap)
 const RADAR_DISLIKES_FILE = path.join(__dirname, "data", "radar-dislikes.json"); // όσους πάτησες 👎
 const EXPORT_DIR = process.env.SPOTIFY_EXPORT_DIR || path.join(__dirname, "..", "data", "spotify-export");
 
@@ -319,11 +323,12 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
 
   // Φέρνει από το API ό,τι δεν έχουμε ήδη στο server/data/spotify-meta.json
   async function fetchMeta(trackIds) {
-    const missingTracks = [...new Set(trackIds.filter((id) => id && !meta.tracks[id]))];
+    // released: ημερομηνία του άλμπουμ στο Spotify (χρειάζεται για τη σειρά αναζήτησης του Time Machine)
+    const missingTracks = [...new Set(trackIds.filter((id) => id && (!meta.tracks[id] || meta.tracks[id].released === undefined)))];
     for (const ids of chunks(missingTracks, 50)) {
       const data = await api(`/tracks?ids=${ids.join(",")}`);
       for (const t of data?.tracks || []) {
-        if (t) meta.tracks[t.id] = { image: smallestImage(t.album?.images), artistId: t.artists?.[0]?.id || null };
+        if (t) meta.tracks[t.id] = { image: smallestImage(t.album?.images), artistId: t.artists?.[0]?.id || null, released: t.album?.release_date || null };
       }
     }
     const artistIds = trackIds.map((id) => meta.tracks[id]?.artistId);
@@ -569,6 +574,177 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     setInterval(run, 60 * 60 * 1000);
   }
 
+  // ----- Time Machine -----
+
+  const musicbrainz = createMusicBrainz({
+    apiUrl: process.env.MUSICBRAINZ_API_URL || "https://musicbrainz.org/ws/2",
+    ...(process.env.MUSICBRAINZ_USER_AGENT && { userAgent: process.env.MUSICBRAINZ_USER_AGENT }),
+  });
+  // { tracks: { "artist|name": { d: {date, release} | null, at } } }
+  // (κρατάμε μόνο τα κομμάτια· παλιά δεδομένα γενεθλίων από προηγούμενη έκδοση πετιούνται)
+  const mb = { tracks: readJson(MUSICBRAINZ_FILE, {}).tracks || {} };
+  const deezerGenres = new Map(Object.entries(readJson(DEEZER_GENRES_FILE, {})));
+  const RECHECK_MS = 60 * 24 * 60 * 60 * 1000; // όσα δεν βρέθηκαν ξαναψάχνονται μετά από 2 μήνες
+  // started: έχει ξεκινήσει έστω μία φορά· paused: η τελευταία προσπάθεια σταμάτησε σε σφάλμα
+  // error: γιατί σταμάτησε η τελευταία προσπάθεια (για να φαίνεται στη σελίδα)
+  let lookup = { started: false, running: false, paused: false, error: null, tracksDone: 0, tracksTotal: 0, version: 0 };
+  const LOOKUP_MAX_FAILS = 5; // τόσα λάθη στη σειρά = το MusicBrainz δεν απαντάει, ξαναδοκιμάζουμε αργότερα
+  const LOOKUP_RETRY_MS = 10 * 60 * 1000;
+
+  const allPlays = () => {
+    const exp = loadExport(EXPORT_DIR);
+    return { exp, plays: [...exp.plays, ...recordedAfter(loadPlays(), exp.end, exp.plays)] };
+  };
+  const needsLookup = (entry) => !entry || (entry.d === null && Date.now() - Date.parse(entry.at) > RECHECK_MS);
+
+  // Βρίσκει στο MusicBrainz τις ημερομηνίες που λείπουν (~1 κλήση/δευτερόλεπτο).
+  // Την πρώτη φορά, για ~1.600 κομμάτια, θέλει γύρω στα 35 λεπτά· μετά μόνο τα καινούρια.
+  // Ψάχνει με προτεραιότητα (lookupOrder), οπότε οι κάρτες του σήμερα γεμίζουν από τα πρώτα λεπτά.
+  async function runLookups() {
+    if (lookup.running) return;
+    const { plays } = allPlays();
+    const tracks = library(plays).filter((t) => t.plays >= TIME_MACHINE.libraryMinPlays).slice(0, TIME_MACHINE.libraryMax);
+    const todoTracks = tracks.filter((t) => needsLookup(mb.tracks[t.key]));
+    lookup = {
+      ...lookup,
+      started: true,
+      running: true,
+      tracksTotal: tracks.length,
+      tracksDone: tracks.length - todoTracks.length,
+    };
+    if (!todoTracks.length) return void (lookup.running = false);
+    console.log(`Time Machine: looking up ${todoTracks.length} release dates on MusicBrainz`);
+
+    // ημερομηνίες του Spotify (50 κομμάτια ανά κλήση, λίγα δευτερόλεπτα) για να ξέρουμε τι να ψάξουμε πρώτο
+    if (connected()) {
+      try {
+        await fetchMeta(todoTracks.map((t) => t.trackId).filter(Boolean));
+      } catch (error) {
+        console.warn("Time Machine: no Spotify release dates, looking up by plays:", error.message);
+      }
+    }
+    const { first, rest } = lookupOrder({ tracks: todoTracks, spotifyDate: (t) => meta.tracks[t.trackId]?.released, today: athensDate() });
+    const jobs = [...first, ...rest];
+
+    const save = () => {
+      writeJson(MUSICBRAINZ_FILE, mb);
+      lookup.version += 1;
+    };
+    let sinceSave = 0;
+    let fails = 0;
+    let failed = 0;
+    // Ένα λάθος σε ένα όνομα δεν σταματάει όλη την αναζήτηση: το αφήνουμε για την επόμενη φορά
+    const attempt = async (find) => {
+      try {
+        const d = await find();
+        fails = 0;
+        return { d, at: new Date().toISOString() };
+      } catch (error) {
+        fails += 1;
+        failed += 1;
+        // π.χ. "timeout", "ENOTFOUND" (δεν υπάρχει δίκτυο/DNS), "MusicBrainz answered 503"
+        lookup.error = error.name === "TimeoutError" ? "timeout" : error.cause?.code || error.message;
+        return undefined;
+      }
+    };
+    try {
+      for (const [i, t] of jobs.entries()) {
+        if (fails >= LOOKUP_MAX_FAILS) break;
+        // μόλις τελειώσουν τα κομμάτια του σήμερα, η σελίδα τα δείχνει αμέσως
+        if (i === first.length) sinceSave = 20;
+        if (sinceSave >= 20) {
+          save();
+          sinceSave = 0;
+        }
+        const found = await attempt(() => musicbrainz.releaseDate(t.name, t.artist));
+        if (found) mb.tracks[t.key] = found;
+        lookup.tracksDone += 1;
+        sinceSave += 1;
+      }
+      lookup.paused = fails >= LOOKUP_MAX_FAILS;
+      if (lookup.paused) {
+        console.warn(`Time Machine: MusicBrainz is not answering (${lookup.error}), trying again in 10 minutes`);
+        setTimeout(() => runLookups().catch(() => {}), LOOKUP_RETRY_MS);
+      } else {
+        lookup.error = null;
+        console.log(`Time Machine: release dates are up to date${failed ? ` (${failed} to retry later)` : ""}`);
+      }
+    } finally {
+      save();
+      lookup.running = false;
+    }
+  }
+
+  // Ξεκινάει λίγο μετά την εκκίνηση και ξαναελέγχει κάθε ώρα για νέα κομμάτια
+  function startTimeMachine() {
+    const run = () => runLookups().catch((e) => console.warn("Time Machine:", e.message));
+    setTimeout(run, 15000);
+    setInterval(run, 60 * 60 * 1000);
+  }
+
+  // Rap/Hip Hop; πρώτα από τα genres του Spotify (αν τα έχουμε), αλλιώς από το Deezer
+  async function isRap(artist) {
+    const spotifyGenres = Object.values(meta.artists).find((a) => a.name === artist)?.genres || [];
+    if (spotifyGenres.some((g) => /\b(rap|hip hop|trap|drill)\b/i.test(g))) return true;
+    if (spotifyGenres.length) return false;
+    if (!deezerGenres.has(artist)) {
+      try {
+        const found = await deezer.searchArtist(artist);
+        const match = found.find((a) => norm(a.name) === norm(artist));
+        const genre = match ? artistGenre(await deezer.albums(match.id)) : null;
+        deezerGenres.set(artist, genre);
+        writeJson(DEEZER_GENRES_FILE, Object.fromEntries(deezerGenres));
+      } catch {
+        return false; // δεν ξέρουμε: δεν το κόβουμε
+      }
+    }
+    return deezerGenres.get(artist) === 116; // Rap/Hip Hop στο Deezer
+  }
+
+  let timeMachineCache = { key: null, data: null };
+  async function timeMachine() {
+    const { exp, plays } = allPlays();
+    if (!plays.length) return null;
+    const today = athensDate();
+    const key = `${exp.signature}|${plays.length}|${today}|${connected()}|${lookup.version}`;
+    if (timeMachineCache.key === key) return { ...timeMachineCache.data, lookup: lookupStatus() };
+
+    const lib = library(plays);
+    const tracks = lib.filter((t) => t.plays >= TIME_MACHINE.libraryMinPlays);
+    const released = await releasedToday({ tracks, releaseOf: (k) => mb.tracks[k]?.d, today, isRap });
+    const gem = forgottenGem(lib, today);
+    const months = monthlyTop(plays);
+    const love = longestLove(lib);
+
+    // εξώφυλλα και φωτογραφίες, αν είσαι συνδεδεμένος
+    const ids = [released?.trackId, gem?.trackId, ...love.map((t) => t.trackId), ...months.flatMap((m) => m.top.map((t) => t.trackId))];
+    if (connected()) {
+      try {
+        await fetchMeta(ids.filter(Boolean));
+      } catch (error) {
+        if (!enrichWarned) console.warn("Spotify: no images for Time Machine:", error.message);
+        enrichWarned = true;
+      }
+    }
+    const image = (id) => meta.tracks[id]?.image || null;
+
+    const data = {
+      today,
+      released: released && { ...released, image: image(released.trackId) },
+      gem: gem && { ...gem, image: image(gem.trackId) },
+      months: months.map((m) => ({ ...m, top: m.top.map((t) => ({ ...t, image: image(t.trackId) })) })),
+      love: love.map((t) => ({ ...t, image: image(t.trackId) })),
+    };
+    timeMachineCache = { key, data };
+    return { ...data, lookup: lookupStatus() };
+  }
+
+  const lookupStatus = () => {
+    const { started, running, paused, error, tracksDone, tracksTotal } = lookup;
+    // πριν την πρώτη αναζήτηση (15" μετά την εκκίνηση) τη δείχνουμε ήδη ως "σε εξέλιξη"
+    return { running: running || !started, paused, error: paused ? error : null, tracksDone, tracksTotal };
+  };
+
   // Όνομα καλλιτέχνη από το id (cache στο spotify-meta.json)
   async function artistName(id) {
     if (!id || !connected()) return null;
@@ -604,5 +780,5 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return data && { ...data, asOf: loadExport(EXPORT_DIR).end };
   }
 
-  return { configured, connected, authUrl, yearStats, topArtists, evolution, onThisDay, radar, dislike, startRadar, profile, inferences, extras, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
+  return { configured, connected, authUrl, yearStats, topArtists, evolution, onThisDay, radar, dislike, startRadar, timeMachine, startTimeMachine, profile, inferences, extras, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
 }

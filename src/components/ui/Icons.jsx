@@ -40,6 +40,14 @@ export const RadarIcon = ({ size = 32, color = "#e5e9ee" }) => (
   </svg>
 );
 
+export const TimeMachineIcon = ({ size = 32, color = "#e5e9ee" }) => (
+  <svg width={size} height={size} viewBox="0 0 32 32" fill="none" stroke={color} strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M5 16a11 11 0 1 0 3.2-7.8" />
+    <path d="M5 5v5h5" />
+    <path d="M16 10v6l4 3" />
+  </svg>
+);
+
 // Μεγάλα λογότυπα για το header
 export const SpotifyLogoBig = () => (
   <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#0b0f14" strokeLinecap="round">
@@ -62,3 +70,4 @@ export const VinylLogoBig = () => (
 
 export const EvolutionLogoBig = () => <EvolutionIcon size={50} color="#0b0f14" />;
 export const RadarLogoBig = () => <RadarIcon size={50} color="#0b0f14" />;
+export const TimeMachineLogoBig = () => <TimeMachineIcon size={50} color="#0b0f14" />;
