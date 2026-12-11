@@ -289,6 +289,17 @@ app.get("/api/spotify/time-machine", async (req, res) => {
   }
 });
 
+// Your daily playlist: 10 κομμάτια σου κάθε μέρα (στο Radar)
+app.get("/api/spotify/daily", async (req, res) => {
+  try {
+    const data = await spotify.daily();
+    if (!data) return res.status(404).json({ error: "No listening history yet" });
+    res.json(data);
+  } catch (error) {
+    sendSpotifyError(res, error);
+  }
+});
+
 // 👎 σε πρόταση του Radar: { artist }
 app.post("/api/spotify/radar/dislike", express.json(), (req, res) => {
   try {
@@ -352,4 +363,5 @@ app.listen(PORT, () => {
   spotify.startRecorder();
   spotify.startRadar();
   spotify.startTimeMachine();
+  spotify.startDaily();
 });

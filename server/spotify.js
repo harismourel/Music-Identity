@@ -21,6 +21,7 @@ import { buildRadar, norm, artistGenre, athensDate } from "./radar.js";
 import { createMusicBrainz } from "./musicbrainz.js";
 import { TIME_MACHINE, library, releasedToday, forgottenGem, lookupOrder, monthlyTop, longestLove } from "./timeMachine.js";
 import { createDeezer } from "./deezer.js";
+import { DAILY, broadGenre, buildDailyPlaylist, recentKeys, trackStats } from "./dailyPlaylist.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TOKEN_FILE = path.join(__dirname, "spotify-token.json");
@@ -32,6 +33,7 @@ const RADAR_FILE = path.join(__dirname, "data", "radar.json"); // η τελευ�
 const MUSICBRAINZ_FILE = path.join(__dirname, "data", "musicbrainz.json"); // ημερομηνίες κυκλοφορίας / γέννησης
 const DEEZER_GENRES_FILE = path.join(__dirname, "data", "deezer-genres.json"); // είδος ανά καλλιτέχνη (για να κόβουμε το Rap)
 const RADAR_DISLIKES_FILE = path.join(__dirname, "data", "radar-dislikes.json"); // όσους πάτησες 👎
+const DAILY_FILE = path.join(__dirname, "data", "daily-playlist.json"); // η playlist κάθε μέρας (για να μην ξαναβγαίνουν τα ίδια)
 const EXPORT_DIR = process.env.SPOTIFY_EXPORT_DIR || path.join(__dirname, "..", "data", "spotify-export");
 
 const SCOPES = [
@@ -537,10 +539,11 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
       findOnSpotify,
       artistIds: deezerIds,
       disliked: dislikes,
+      similarPicks: false, // το "Picked for your taste" δεν εμφανίζεται πια
       log: (message) => console.warn("Radar:", message),
     })
       .then((data) => {
-        if (data) console.log(`Radar: ${data.similar.length} picks, ${data.calls} Deezer calls in ${((Date.now() - started) / 1000).toFixed(1)}s`);
+        if (data) console.log(`Radar: ${data.fromYourArtists.length} new releases, ${data.calls} Deezer calls in ${((Date.now() - started) / 1000).toFixed(1)}s`);
         writeJson(DEEZER_IDS_FILE, Object.fromEntries(deezerIds));
         radarCache = { key, data: data && { ...data, connected: connected() }, pending: null };
         writeJson(RADAR_FILE, { key: radarCache.key, data: radarCache.data });
@@ -687,18 +690,23 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     const spotifyGenres = Object.values(meta.artists).find((a) => a.name === artist)?.genres || [];
     if (spotifyGenres.some((g) => /\b(rap|hip hop|trap|drill)\b/i.test(g))) return true;
     if (spotifyGenres.length) return false;
-    if (!deezerGenres.has(artist)) {
-      try {
-        const found = await deezer.searchArtist(artist);
-        const match = found.find((a) => norm(a.name) === norm(artist));
-        const genre = match ? artistGenre(await deezer.albums(match.id)) : null;
-        deezerGenres.set(artist, genre);
-        writeJson(DEEZER_GENRES_FILE, Object.fromEntries(deezerGenres));
-      } catch {
-        return false; // δεν ξέρουμε: δεν το κόβουμε
-      }
+    try {
+      return (await deezerGenre(artist)) === 116; // Rap/Hip Hop στο Deezer
+    } catch {
+      return false; // δεν ξέρουμε: δεν το κόβουμε
     }
-    return deezerGenres.get(artist) === 116; // Rap/Hip Hop στο Deezer
+  }
+
+  // Το είδος ενός καλλιτέχνη στο Deezer (genre_id ή null), μία φορά για πάντα (deezer-genres.json).
+  // Πετάει σφάλμα αν το Deezer δεν απαντήσει, για να ξαναδοκιμαστεί αργότερα.
+  async function deezerGenre(artist) {
+    if (!deezerGenres.has(artist)) {
+      const found = await deezer.searchArtist(artist);
+      const match = found.find((a) => norm(a.name) === norm(artist));
+      deezerGenres.set(artist, match ? artistGenre(await deezer.albums(match.id)) : null);
+      writeJson(DEEZER_GENRES_FILE, Object.fromEntries(deezerGenres));
+    }
+    return deezerGenres.get(artist);
   }
 
   let timeMachineCache = { key: null, data: null };
@@ -737,6 +745,100 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     };
     timeMachineCache = { key, data };
     return { ...data, lookup: lookupStatus() };
+  }
+
+  // ----- Your daily playlist (στο Radar) -----
+
+  // { days: { "2026-12-11": { genre, weekGenre, tracks: [{ criterion, name, artist, trackId, key } | { criterion, pending }] } } }
+  const dailySaved = readJson(DAILY_FILE, { days: {} });
+  let genreJob = { started: false, running: false, error: null };
+
+  // Τα genres του Spotify για τους καλλιτέχνες των αγαπημένων σου κομματιών (5+ ακροάσεις).
+  // 50 τη φορά, οπότε λίγα δευτερόλεπτα· όσα έχουμε ήδη (spotify-meta.json) δεν ξαναζητιούνται.
+  async function runGenreLookups() {
+    if (genreJob.running || !connected()) return;
+    const { plays } = allPlays();
+    const ids = [...trackStats(plays).values()].filter((t) => t.plays >= DAILY.genreMinPlays && t.trackId).map((t) => t.trackId);
+    genreJob = { started: true, running: true, error: null };
+    try {
+      await fetchMeta(ids);
+    } catch (error) {
+      genreJob.error = error.message;
+      console.warn("Daily playlist: no genres from Spotify:", error.message);
+    } finally {
+      genreJob.running = false;
+    }
+  }
+
+  // Περιμένουμε τα genres μόνο αν είσαι συνδεδεμένος και η αναζήτηση δεν έχει τελειώσει
+  const genresPending = () => connected() && (!genreJob.started || genreJob.running);
+
+  // Το μεγάλο είδος κάθε καλλιτέχνη (όπως τον γράφει το ιστορικό σου), από τα κομμάτια του
+  function genresByArtist(plays) {
+    const byArtist = new Map();
+    for (const t of trackStats(plays).values()) {
+      if (byArtist.get(t.artist)) continue;
+      const genres = meta.artists[meta.tracks[t.trackId]?.artistId]?.genres;
+      if (genres?.length) byArtist.set(t.artist, broadGenre(genres));
+    }
+    return byArtist;
+  }
+
+  function saveDay(today, day) {
+    const keep = Object.keys(dailySaved.days).filter((d) => d !== today).sort().slice(-29); // οι τελευταίες 30 μέρες
+    dailySaved.days = Object.fromEntries(keep.map((d) => [d, dailySaved.days[d]]));
+    dailySaved.days[today] = day;
+    writeJson(DAILY_FILE, dailySaved);
+  }
+
+  // Η λίστα κλειδώνει με την πρώτη φορά που βγαίνει. Μόνο οι θέσεις 🎸/🔀 περιμένουν τα είδη
+  // και γεμίζουν μετά, στη θέση τους, χωρίς να αλλάξει κανένα άλλο κομμάτι.
+  async function daily() {
+    const { plays } = allPlays();
+    if (!plays.length) return null;
+    const today = athensDate();
+    const history = () => Object.fromEntries(Object.entries(dailySaved.days).map(([d, v]) => [d, v.tracks]));
+    const genres = genresByArtist(plays);
+    const genreOf = (artist) => genres.get(artist) || null;
+
+    let day = dailySaved.days[today];
+    if (!day) {
+      const built = buildDailyPlaylist({ plays, today, genreOf, recent: recentKeys(history(), today), genresReady: !genresPending() });
+      if (!built) return null;
+      day = { genre: built.genre, weekGenre: built.weekGenre, tracks: built.tracks };
+      saveDay(today, day);
+    } else if (day.tracks.some((t) => t.pending) && !genresPending()) {
+      const built = buildDailyPlaylist({ plays, today, genreOf, recent: recentKeys(history(), today), keep: day.tracks });
+      day = { genre: built.genre, weekGenre: built.weekGenre, tracks: built.tracks };
+      saveDay(today, day);
+    }
+    const waiting = day.tracks.some((t) => t.pending);
+
+    // εξώφυλλα, αν είσαι συνδεδεμένος
+    if (connected()) {
+      try {
+        await fetchMeta(day.tracks.map((t) => t.trackId).filter(Boolean));
+      } catch (error) {
+        if (!enrichWarned) console.warn("Spotify: no images for the daily playlist:", error.message);
+        enrichWarned = true;
+      }
+    }
+    return {
+      date: today,
+      genre: day.genre,
+      weekGenre: day.weekGenre,
+      tracks: day.tracks.map(({ criterion, name, artist, trackId, pending }) =>
+        pending ? { criterion, pending: true } : { criterion, name, artist, trackId, image: meta.tracks[trackId]?.image || null },
+      ),
+      genres: { pending: waiting, connected: connected() },
+    };
+  }
+
+  // Τα genres λίγο μετά την εκκίνηση και ξαναέλεγχος κάθε ώρα για νέους καλλιτέχνες
+  function startDaily() {
+    const run = () => runGenreLookups().catch((e) => console.warn("Daily playlist:", e.message));
+    setTimeout(run, 3000);
+    setInterval(run, 60 * 60 * 1000);
   }
 
   const lookupStatus = () => {
@@ -780,5 +882,5 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return data && { ...data, asOf: loadExport(EXPORT_DIR).end };
   }
 
-  return { configured, connected, authUrl, yearStats, topArtists, evolution, onThisDay, radar, dislike, startRadar, timeMachine, startTimeMachine, profile, inferences, extras, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
+  return { configured, connected, authUrl, yearStats, topArtists, evolution, onThisDay, radar, dislike, startRadar, timeMachine, startTimeMachine, daily, startDaily, profile, inferences, extras, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
 }

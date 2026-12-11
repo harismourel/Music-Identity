@@ -30,3 +30,41 @@
 
 
 
+
+/* Λίστα στη σειρά (Your daily playlist): ετικέτα και ⏮ ⏭ πάνω από τον player */
+.spotify-queue-player__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -4px 52px 8px 0;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    background: none;
+    color: #fff;
+    font-size: 13px;
+    cursor: pointer;
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+  }
+}
+
+.spotify-queue-player__label {
+  flex: 1;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.spotify-queue-player__host iframe {
+  display: block;
+  border: 0;
+}

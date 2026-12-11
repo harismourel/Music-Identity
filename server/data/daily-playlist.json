@@ -1,0 +1,80 @@
+{
+  "days": {
+    "2026-12-12": {
+      "genre": "Soundtracks",
+      "weekGenre": "Electro",
+      "tracks": [
+        {
+          "criterion": "opener",
+          "name": "I Know",
+          "artist": "Desire",
+          "trackId": "1360bN00ygnhb9bH03JGMs",
+          "key": "Desire|I Know"
+        },
+        {
+          "criterion": "month",
+          "name": "Rapture - (DiM2Play & Techcrasher Remix)",
+          "artist": "Andrey Exx",
+          "trackId": "0RvAGJFZ74YBVaOopJNHLB",
+          "key": "Andrey Exx|Rapture - (DiM2Play & Techcrasher Remix)"
+        },
+        {
+          "criterion": "timeless",
+          "name": "Without You",
+          "artist": "Audiomachine",
+          "trackId": "324rhzrPD6I0XsYLiLWme1",
+          "key": "Audiomachine|Without You"
+        },
+        {
+          "criterion": "signature",
+          "name": "Graffiti",
+          "artist": "LEX",
+          "trackId": "72F8Vzk3VP5VjnKD6xNwFF",
+          "key": "LEX|Graffiti"
+        },
+        {
+          "criterion": "opposite",
+          "name": "So Close",
+          "artist": "Ólafur Arnalds",
+          "trackId": "19GNIVLIe9CB4WL53OEEvX",
+          "key": "Ólafur Arnalds|So Close"
+        },
+        {
+          "criterion": "genre",
+          "name": "To Ashes and Blood (from the series Arcane League of Legends)",
+          "artist": "Arcane",
+          "trackId": "1NzNNQuppVgVYrm2hvrPK2",
+          "key": "Arcane|To Ashes and Blood (from the series Arcane League of Legends)"
+        },
+        {
+          "criterion": "gem",
+          "name": "CHROMA 008 TANGZ",
+          "artist": "BICEP",
+          "trackId": "5CQ8kbCeDFZmASjXzp2I6b",
+          "key": "BICEP|CHROMA 008 TANGZ"
+        },
+        {
+          "criterion": "season",
+          "name": "One More Time",
+          "artist": "Jay Aliyev",
+          "trackId": "1RTphiNpIonBtht9yiUvGu",
+          "key": "Jay Aliyev|One More Time"
+        },
+        {
+          "criterion": "rising",
+          "name": "Blood In Your Eyes",
+          "artist": "Tove Lo",
+          "trackId": "606u5IuPr3lDZR5LnzgxxW",
+          "key": "Tove Lo|Blood In Your Eyes"
+        },
+        {
+          "criterion": "closer",
+          "name": "Ladies Man",
+          "artist": "Yet More",
+          "trackId": "31sNGRa0IZQyXimw0XPaSn",
+          "key": "Yet More|Ladies Man"
+        }
+      ]
+    }
+  }
+}

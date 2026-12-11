@@ -284,3 +284,26 @@ export function useSpotifyTimeMachine() {
   }, []);
   return state;
 }
+
+// Your daily playlist (Radar). Όσο έρχονται ακόμα τα genres από το Spotify, ξαναρωτάει σε λίγα δευτερόλεπτα.
+export function useSpotifyDaily() {
+  const [state, setState] = useState({ data: null, loading: true, error: null });
+  useEffect(() => {
+    let cancelled = false;
+    let timer = null;
+    const load = () =>
+      getJson(`${API}/daily`)
+        .then((data) => {
+          if (cancelled) return;
+          setState({ data, loading: false, error: null });
+          if (data.genres?.pending) timer = setTimeout(load, 5000);
+        })
+        .catch((error) => !cancelled && setState({ data: null, loading: false, error: error.message }));
+    load();
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, []);
+  return state;
+}

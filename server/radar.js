@@ -205,6 +205,7 @@ export async function buildRadar({
   findOnSpotify = async () => null,
   artistIds = new Map(),
   disliked = new Set(),
+  similarPicks = true, // false: μόνο "New from your favorites" (χωρίς τις κλήσεις για τους παρόμοιους)
   log = () => {},
 }) {
   const today = athensDate(now);
@@ -265,6 +266,20 @@ export async function buildRadar({
     .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate))
     .slice(0, RADAR.ownShown * 2);
   const fromYourArtists = (await Promise.all(ownUnique.map(withTrack))).filter(Boolean).slice(0, RADAR.ownShown);
+
+  if (!similarPicks) {
+    if (calls && firstError && !favs.length) throw firstError;
+    return {
+      generatedAt: now.toISOString(),
+      today,
+      favorites: profile.favorites.map((f) => f.name),
+      genres: allowed ? [...allowed].map(genreName) : [],
+      ownDays: RADAR.ownDays,
+      calls,
+      fromYourArtists,
+      similar: [],
+    };
+  }
 
   // ----- 2. Picked for your taste -----
   const candidates = scoreCandidates(
