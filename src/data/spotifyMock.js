@@ -119,16 +119,6 @@ export const spotifyByYear = {
     // το Wrapped 2026 θα έρθει με το επόμενο export (Wrapped2026.json)
     wrapped: null,
 
-    podcasts: {
-      totalHoursAllTime: 67.5,
-      shows: [
-        { name: "El Sombrero stories", hours: 14.2 },
-        { name: "Σκληρές αλήθειες", hours: 13.0 },
-        { name: "Αυτά Είναι", hours: 1.2 },
-        { name: "Ellinofreneia", hours: 0.6 },
-      ],
-    },
-
     inferences: {
       highlighted: ["Indie music fan", "International traveler"],
       other: ["Concert goer", "Food & Drink", "Business & Finance", "Action gamer", "Cat owner 🐈", "Mid-market car buyer", "Bottled water buyer 💧"],
@@ -259,15 +249,6 @@ export const spotifyByYear = {
     wrapped: { listeningAge: 58, decade: "early 80s", club: "Full Charge Crew", role: "Scout", clubPct: 20, topFanPct: 11, topArtist: "your #1 artist",
       minutes: 14316, days: 278, streak: 35, discovered: 348, genres: 264, artists: 1230, nightPct: 35, partyPct: 65 },
 
-    podcasts: {
-      totalHoursAllTime: 67.5,
-      shows: [
-        { name: "Αυτά Είναι", hours: 21.3 },
-        { name: "El Sombrero", hours: 19.0 },
-        { name: "Σκληρές αλήθειες", hours: 13.0 },
-        { name: "Μικροπράγματα", hours: 8.5 },
-      ],
-    },
 
     // από το Inferences.json του export
     inferences: {

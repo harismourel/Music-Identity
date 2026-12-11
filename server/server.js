@@ -266,6 +266,17 @@ app.get("/api/spotify/evolution", async (req, res) => {
   }
 });
 
+// On This Day: ένα γεγονός για τη σημερινή μέρα από προηγούμενες χρονιές
+app.get("/api/spotify/on-this-day", async (req, res) => {
+  try {
+    const data = await spotify.onThisDay();
+    if (!data) return res.status(404).json({ error: "Nothing played on this day in past years" });
+    res.json(data);
+  } catch (error) {
+    sendSpotifyError(res, error);
+  }
+});
+
 app.get("/api/spotify/year/:year", async (req, res) => {
   try {
     const data = await spotify.yearStats(Number(req.params.year));

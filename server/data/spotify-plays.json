@@ -868,5 +868,29 @@
     "albumId": "5C80ezqC3nTkrTM33WuUqf",
     "image": "https://i.scdn.co/image/ab67616d000048518476568138d46ae52c914170",
     "durationMs": 216998
+  },
+  {
+    "playedAt": "2026-12-11T12:10:23.951Z",
+    "id": "4y7O0hMC3IlGnTrORMxj9f",
+    "name": "My Only Vice (feat. The Weeknd) [From GTAVI: Original Score]",
+    "artist": "Justice, The Weeknd, Grand Theft Auto VI",
+    "mainArtist": "Justice",
+    "artistId": "1gR0gsQYfi6joyO1dlp76N",
+    "album": "My Only Vice (feat. The Weeknd) [From GTAVI: Original Score]",
+    "albumId": "45njppkfSKl8oSeC8FDWQs",
+    "image": "https://i.scdn.co/image/ab67616d0000485164ce4d493d2a983e4fa1eaa6",
+    "durationMs": 299887
+  },
+  {
+    "playedAt": "2026-12-11T16:08:55.667Z",
+    "id": "2YzJU1k9F9TSXbN9wGzOTl",
+    "name": "My Only Vice (feat. The Weeknd)",
+    "artist": "Justice, The Weeknd, Grand Theft Auto VI",
+    "mainArtist": "Justice",
+    "artistId": "1gR0gsQYfi6joyO1dlp76N",
+    "album": "Grand Theft Auto VI: Original Score",
+    "albumId": "4Snp23EanbkhgtzUbrS0qF",
+    "image": "https://i.scdn.co/image/ab67616d00004851f5c39659ecbfe9caadcd00b5",
+    "durationMs": 299887
   }
 ]

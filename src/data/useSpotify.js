@@ -140,7 +140,6 @@ export function mergeYear(sample, stats) {
     genres: stats.genres || sample.genres,
     totalGenres: stats.totalGenres || sample.totalGenres,
     skipped: stats.skipped?.length ? stats.skipped : sample.skipped,
-    podcasts: stats.podcasts || sample.podcasts,
     wrapped: stats.wrapped || sample.wrapped,
     genresLive: Boolean(stats.genres),
     source: { ...sample.source, exportUntil: stats.computed.exportUntil || sample.source?.exportUntil },
@@ -211,4 +210,19 @@ export function useSpotifyEvolution(reloadKey = 0) {
     };
   }, [reloadKey]);
   return state;
+}
+
+// On This Day: { kind, yearsAgo, name, artist, trackId, plays, image } ή null (τότε η κάρτα δεν εμφανίζεται)
+export function useSpotifyOnThisDay(reloadKey = 0) {
+  const [data, setData] = useState(null);
+  useEffect(() => {
+    let cancelled = false;
+    getJson(`${API}/on-this-day`)
+      .then((d) => !cancelled && setData(d))
+      .catch(() => !cancelled && setData(null));
+    return () => {
+      cancelled = true;
+    };
+  }, [reloadKey]);
+  return data;
 }

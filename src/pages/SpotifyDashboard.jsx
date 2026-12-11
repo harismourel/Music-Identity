@@ -2,7 +2,6 @@ import { useState } from "react";
 import StatCard from "../components/cards/StatCard";
 import Panel from "../components/ui/Panel";
 import RankList from "../components/ui/RankList";
-import BarList from "../components/ui/BarList";
 import MiniStats from "../components/ui/MiniStats";
 import Insight from "../components/ui/Insight";
 import Pill from "../components/ui/Pill";
@@ -22,6 +21,7 @@ import {
   useSpotifyYear,
   useSpotifyInferences,
   useSpotifyExtras,
+  useSpotifyOnThisDay,
   mergeYear,
   timeAgo,
   SPOTIFY_LOGIN_URL,
@@ -35,6 +35,7 @@ import SuperfanPanel from "../components/extras/SuperfanPanel";
 import SoundCapsulePanel from "../components/extras/SoundCapsulePanel";
 import SeasonsPanels from "../components/spotify/SeasonsPanel";
 import TodayPanel from "../components/spotify/TodayPanel";
+import OnThisDayPanel from "../components/spotify/OnThisDayPanel";
 
 // Η γραμμή κάτω από τον τίτλο στη live χρονιά: λέει από πού έρχονται τα δεδομένα
 function LiveStatus({ spotify, stats, onSync }) {
@@ -92,6 +93,7 @@ function SpotifyDashboard({ year }) {
   const stats = useSpotifyYear(year, true, syncKey, liveYear);
   const inferences = useSpotifyInferences(syncKey);
   const extras = useSpotifyExtras(syncKey);
+  const onThisDay = useSpotifyOnThisDay(syncKey);
   const d = sample && mergeYear(sample, stats);
   const syncNow = () => {
     spotify.refresh();
@@ -278,7 +280,7 @@ function SpotifyDashboard({ year }) {
         </Panel>
       </div>
 
-      {/* Wrapped / podcasts / inferences */}
+      {/* Wrapped / on this day / inferences */}
       <div className="dash-grid dash-grid--3">
         {!d.wrapped && (
           <Panel icon={Icon.star} title={`Spotify Wrapped ${year}`} extra={<Pill variant="gray">not yet</Pill>} className="panel--export">
@@ -290,17 +292,13 @@ function SpotifyDashboard({ year }) {
           </Panel>
         )}
         {d.wrapped && <WrappedSlider year={year} w={d.wrapped} />}
-        <Panel icon={Icon.mic} title="Podcasts" extra={exportTag} className={exportClass}>
-          {d.podcasts.shows.length ? (
-            <BarList items={d.podcasts.shows.map((s) => ({ label: s.name, value: s.hours, display: `${s.hours} h` }))} />
-          ) : (
-            <div className="text-muted-soft">No podcasts in {year}.</div>
-          )}
-          <div className="text-muted-soft">
-            {d.podcasts.totalHours != null && <>{d.podcasts.totalHours} h in {year} · </>}
-            {d.podcasts.totalHoursAllTime} hours of podcasts all-time
-          </div>
-        </Panel>
+        {onThisDay && (
+          <OnThisDayPanel
+            fact={onThisDay}
+            active={activeTrack?.id === onThisDay.trackId}
+            onPlay={() => playTrack({ id: onThisDay.trackId, name: onThisDay.name, artist: onThisDay.artist })}
+          />
+        )}
         <InferencesPanel live={inferences} sample={d.inferences} asOf={isLive ? source.exportUntil : null} className={exportClass} />
       </div>
 

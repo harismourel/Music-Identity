@@ -61,7 +61,7 @@ function findExportFiles(dir) {
   return out.sort();
 }
 
-let exportCache = { signature: null, plays: [], episodes: [], habits: null, end: null };
+let exportCache = { signature: null, plays: [], habits: null, end: null };
 
 // "iOS 17.1 (iPhone15,2)" → "iPhone" κ.λπ.
 function deviceKind(platform) {
@@ -104,15 +104,10 @@ export function loadExport(dir) {
   if (signature === exportCache.signature) return exportCache;
 
   const plays = [];
-  const episodes = []; // podcasts: μόνο εκπομπή, χρόνος, διάρκεια
   const habits = newHabits();
   for (const file of files) {
     for (const r of JSON.parse(fs.readFileSync(file, "utf8"))) {
-      if (r.episode_show_name) {
-        episodes.push({ ts: r.ts, ms: r.ms_played, show: r.episode_show_name, year: localTime(r.ts).year });
-        continue;
-      }
-      if (!r.master_metadata_track_name) continue; // audiobooks κ.λπ.
+      if (!r.master_metadata_track_name) continue; // podcasts, audiobooks κ.λπ.
       const time = localTime(r.ts);
       addHabit(habits, r, time.year, time.date);
       plays.push({
@@ -128,7 +123,7 @@ export function loadExport(dir) {
     }
   }
   plays.sort((a, b) => a.ts.localeCompare(b.ts));
-  exportCache = { signature, plays, episodes, habits: habits.total ? habits : null, end: plays.at(-1)?.ts || null };
+  exportCache = { signature, plays, habits: habits.total ? habits : null, end: plays.at(-1)?.ts || null };
   if (files.length) console.log(`Spotify export: ${plays.length} plays until ${exportCache.end}`);
   return exportCache;
 }
@@ -405,21 +400,52 @@ export function buildGenres(artistWeights, genresOf) {
   };
 }
 
-// Podcasts μιας χρονιάς από το export: οι 4 εκπομπές με τις περισσότερες ώρες
-export function buildPodcasts(episodes, year) {
-  if (!episodes.length) return null;
-  const byShow = new Map();
-  let yearMs = 0;
-  for (const e of episodes) {
-    if (e.year !== year) continue;
-    byShow.set(e.show, (byShow.get(e.show) || 0) + e.ms);
-    yearMs += e.ms;
+// On This Day: ένα μόνο γεγονός για τη σημερινή μέρα (ίδιος μήνας και μέρα) από προηγούμενες χρονιές.
+// Πρώτα ένα τραγούδι που άκουσες πρώτη φορά σαν σήμερα και έγινε αγαπημένο.
+// Αλλιώς το τραγούδι που έπαιξες τις περισσότερες φορές σαν σήμερα (σε ισοπαλία η πιο πρόσφατη χρονιά).
+const FIRST_HEARD_MIN_PLAYS = 10;
+
+export function buildOnThisDay(allPlays, now = new Date()) {
+  const today = localTime(now.toISOString());
+  const monthDay = today.date.slice(5);
+  const keyOf = (p) => `${p.name}|${p.artist}`;
+  const counted = allPlays.filter((p) => p.ms >= MIN_PLAY_MS).sort((a, b) => a.ts.localeCompare(b.ts));
+
+  const firstPlay = new Map();
+  const total = new Map();
+  for (const p of counted) {
+    const key = keyOf(p);
+    if (!firstPlay.has(key)) firstPlay.set(key, p);
+    total.set(key, (total.get(key) || 0) + 1);
   }
-  const shows = [...byShow]
-    .map(([name, ms]) => ({ name, hours: round1(ms / 3.6e6) }))
-    .filter((s) => s.hours >= 0.1)
-    .sort((a, b) => b.hours - a.hours)
-    .slice(0, 4);
-  const allMs = episodes.reduce((sum, e) => sum + e.ms, 0);
-  return { shows, totalHours: round1(yearMs / 3.6e6), totalHoursAllTime: round1(allMs / 3.6e6) };
+  const isThisDay = (p) => p.year < today.year && p.date.slice(5) === monthDay;
+  const fact = (p, kind, plays) => ({
+    kind,
+    yearsAgo: today.year - p.year,
+    date: p.date,
+    name: p.name,
+    artist: p.artist,
+    trackId: p.id,
+    plays,
+  });
+
+  const firsts = [...firstPlay.values()].filter(isThisDay);
+  if (firsts.length) {
+    const best = firsts.reduce((a, b) => (total.get(keyOf(b)) > total.get(keyOf(a)) ? b : a));
+    if (total.get(keyOf(best)) >= FIRST_HEARD_MIN_PLAYS) return fact(best, "first", total.get(keyOf(best)));
+  }
+
+  const byTrackYear = new Map();
+  for (const p of counted) {
+    if (!isThisDay(p)) continue;
+    const key = `${p.year}|${keyOf(p)}`;
+    const cur = byTrackYear.get(key) || { p, plays: 0 };
+    cur.plays += 1;
+    byTrackYear.set(key, cur);
+  }
+  if (!byTrackYear.size) return null;
+  const top = [...byTrackYear.values()].reduce((a, b) =>
+    b.plays > a.plays || (b.plays === a.plays && b.p.year > a.p.year) ? b : a,
+  );
+  return fact(top.p, "played", top.plays);
 }

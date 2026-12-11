@@ -13,7 +13,7 @@ import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { loadExport, recordedAfter, buildYear, buildGenres, buildPodcasts } from "./spotifyStats.js";
+import { loadExport, recordedAfter, buildYear, buildGenres, buildOnThisDay } from "./spotifyStats.js";
 import { buildEvolution } from "./spotifyEvolution.js";
 import { loadInferences, loadWrapped } from "./spotifyAccount.js";
 import { loadExtras } from "./spotifyExtras.js";
@@ -382,7 +382,6 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     if (!stats) return null;
     const data = await enrich(stats);
     delete data.artistWeights; // χρειάζεται μόνο για τα genres
-    data.podcasts = buildPodcasts(exp.episodes, year);
     yearCache.set(year, { key, data });
     return { ...data, wrapped: await wrappedFor(year) };
   }
@@ -406,6 +405,28 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     const stats = await yearStats(year).catch(() => null);
     const thisYear = stats?.topArtists?.slice(0, n).map((a) => ({ name: a.name, hours: a.hours, image: a.image || null })) || null;
     return { year, thisYear, allTime };
+  }
+
+  // On This Day: ένα γεγονός για τη σημερινή μέρα από προηγούμενες χρονιές, με εξώφυλλο αν είσαι συνδεδεμένος
+  let onThisDayCache = { key: null, data: null };
+  async function onThisDay() {
+    const exp = loadExport(EXPORT_DIR);
+    const recorded = recordedAfter(loadPlays(), exp.end, exp.plays);
+    const key = `${exp.signature}|${recorded.length}|${recorded.at(-1)?.ts}|${new Date().toDateString()}|${connected()}`;
+    if (onThisDayCache.key === key) return onThisDayCache.data;
+
+    const fact = buildOnThisDay([...exp.plays, ...recorded]);
+    if (fact?.trackId && connected()) {
+      try {
+        await fetchMeta([fact.trackId]);
+      } catch (error) {
+        if (!enrichWarned) console.warn("Spotify: no image for On This Day:", error.message);
+        enrichWarned = true;
+      }
+    }
+    const data = fact && { ...fact, image: meta.tracks[fact.trackId]?.image || null };
+    onThisDayCache = { key, data };
+    return data;
   }
 
   // My Evolution: όλα τα χρόνια μαζί. Ξαναϋπολογίζεται μόνο όταν αλλάξουν οι ακροάσεις ή η μέρα.
@@ -496,5 +517,5 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return data && { ...data, asOf: loadExport(EXPORT_DIR).end };
   }
 
-  return { configured, connected, authUrl, yearStats, topArtists, evolution, profile, inferences, extras, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
+  return { configured, connected, authUrl, yearStats, topArtists, evolution, onThisDay, profile, inferences, extras, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
 }
