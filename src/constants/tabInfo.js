@@ -38,7 +38,6 @@ export const tabInfo = {
   },
   timeMachine: {
     label: "Time Machine",
-    badge: "New",
     title: "Time Machine",
     subtitle: () => "Memories from your listening",
     NavIcon: TimeMachineIcon,
