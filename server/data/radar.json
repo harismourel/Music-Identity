@@ -1,0 +1,325 @@
+{
+  "key": "/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2013.json:246674:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2014.json:325275:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2015.json:68874:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2016.json:41143:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2017.json:47457:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2018.json:79911:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2019.json:250425:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2020.json:211129:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2021.json:388385:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2022.json:4140848:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2023.json:5468360:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2024.json:12395965:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2024_1.json:3815005:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2025.json:12336315:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2025_1.json:7534560:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2026.json:12322097:1796495160000|/Users/harismourer/Documents/GitHub/Music-Identity/data/spotify-export/Spotify Extended Streaming History/Streaming_History_Audio_2026_1.json:1647465:1796495160000|Fri Dec 11 2026|true|8",
+  "data": {
+    "generatedAt": "2026-12-11T17:31:15.472Z",
+    "today": "2026-12-11",
+    "favorites": [
+      "Ethismos",
+      "DarkMatters -GR",
+      "LEX",
+      "ADÉLA",
+      "Feel In'",
+      "Fred again..",
+      "Justice",
+      "CA7RIEL & Paco Amoroso",
+      "Felix Raphael",
+      "ARTBAT",
+      "Pete Tong",
+      "Getdown Services"
+    ],
+    "genres": [
+      "Rap/Hip Hop",
+      "Electro"
+    ],
+    "ownDays": 28,
+    "similarDays": 180,
+    "relaxed": true,
+    "funnel": {
+      "favorites": 12,
+      "onDeezer": 12,
+      "candidates": 40,
+      "inGenre": 25,
+      "withRelease": 15,
+      "mutualChecked": 15,
+      "mutual2": 0,
+      "picks": 8
+    },
+    "picks": 5,
+    "calls": 96,
+    "fromYourArtists": [
+      {
+        "albumId": 1166298332,
+        "title": "Grand Theft Auto VI: Original Score",
+        "type": "album",
+        "releaseDate": "2026-12-11",
+        "daysAgo": 0,
+        "cover": "https://cdn-images.dzcdn.net/images/cover/e79f46f73f256fb9f7dcacc0cc344d1b/250x250-000000-80-0-0.jpg",
+        "link": "https://www.deezer.com/album/1166298332",
+        "artist": "Justice",
+        "track": {
+          "name": "The Night's Coming (feat. Djo)",
+          "spotifyId": "2rRn59Rk1I23iUsFD59FCN",
+          "preview": "https://cdnt-preview.dzcdn.net/api/1/1/c/c/8/0/cc834f7dc569c6da8e99bbd727ead839.mp3?hdnea=exp=1797011178~acl=/api/1/1/c/c/8/0/cc834f7dc569c6da8e99bbd727ead839.mp3*~data=user_id=0,application_id=42~hmac=9a49b55b5036650e698300b47639341e71d131860497cc866446f0202e5272ff",
+          "link": "https://www.deezer.com/track/4468146032"
+        }
+      },
+      {
+        "albumId": 1161616732,
+        "title": "The Night's Coming (feat. Djo) [From GTAVI: Original Score]",
+        "type": "single",
+        "releaseDate": "2026-12-10",
+        "daysAgo": 1,
+        "cover": "https://cdn-images.dzcdn.net/images/cover/e79f46f73f256fb9f7dcacc0cc344d1b/250x250-000000-80-0-0.jpg",
+        "link": "https://www.deezer.com/album/1161616732",
+        "artist": "Justice",
+        "track": {
+          "name": "The Night's Coming (feat. Djo) [From GTAVI: Original Score]",
+          "spotifyId": "2rRn59Rk1I23iUsFD59FCN",
+          "preview": "https://cdnt-preview.dzcdn.net/api/1/1/a/2/1/0/a21e87891141a5de21fe74a69a5d7a6f.mp3?hdnea=exp=1797011178~acl=/api/1/1/a/2/1/0/a21e87891141a5de21fe74a69a5d7a6f.mp3*~data=user_id=0,application_id=42~hmac=c2ccb5455fb51f6be1e9ef8d1921b4bbd87dd7413a8654585ba7cb8c41906c4b",
+          "link": "https://www.deezer.com/track/4455322512"
+        }
+      },
+      {
+        "albumId": 1161634562,
+        "title": "Checked Out (feat. Boys Noize) [From GTAVI: Original Score]",
+        "type": "single",
+        "releaseDate": "2026-12-10",
+        "daysAgo": 1,
+        "cover": "https://cdn-images.dzcdn.net/images/cover/e79f46f73f256fb9f7dcacc0cc344d1b/250x250-000000-80-0-0.jpg",
+        "link": "https://www.deezer.com/album/1161634562",
+        "artist": "Justice",
+        "track": {
+          "name": "Checked Out (feat. Boys Noize) [From GTAVI: Original Score]",
+          "spotifyId": "2Q943dMrhMxvNM6Z8lU6Hs",
+          "preview": "https://cdnt-preview.dzcdn.net/api/1/1/9/0/e/0/90ee2c385d3bd3ffb4862a990c9082e9.mp3?hdnea=exp=1797011178~acl=/api/1/1/9/0/e/0/90ee2c385d3bd3ffb4862a990c9082e9.mp3*~data=user_id=0,application_id=42~hmac=80360b97b788750441200e9090d64c07350c28074fe00e3f9beb87d98e9e3a31",
+          "link": "https://www.deezer.com/track/4455362672"
+        }
+      },
+      {
+        "albumId": 1157139941,
+        "title": "Ambulance Ride | Speedboat Sunset [From GTAVI: Original Score]",
+        "type": "single",
+        "releaseDate": "2026-12-03",
+        "daysAgo": 8,
+        "cover": "https://cdn-images.dzcdn.net/images/cover/e79f46f73f256fb9f7dcacc0cc344d1b/250x250-000000-80-0-0.jpg",
+        "link": "https://www.deezer.com/album/1157139941",
+        "artist": "Justice",
+        "track": {
+          "name": "Speedboat Sunset [From GTAVI: Original Score]",
+          "spotifyId": "3xoM5oSmwRO4VjLgGstJxh",
+          "preview": "https://cdnt-preview.dzcdn.net/api/1/1/a/a/e/0/aae843dee2c3d24b9e11b6255b83270e.mp3?hdnea=exp=1797011178~acl=/api/1/1/a/a/e/0/aae843dee2c3d24b9e11b6255b83270e.mp3*~data=user_id=0,application_id=42~hmac=ca37d2a57989f4a8d9d4a1460a398f93b93b332580d610eaadcf255d4da1e464",
+          "link": "https://www.deezer.com/track/4443555631"
+        }
+      },
+      {
+        "albumId": 1117922512,
+        "title": "Pete Tong + Friends: Ibiza Classics (5 Year Anniversary Edition)",
+        "type": "album",
+        "releaseDate": "2026-11-27",
+        "daysAgo": 14,
+        "cover": "https://cdn-images.dzcdn.net/images/cover/9daf33d4b67f9975a6f99cf9d4750454/250x250-000000-80-0-0.jpg",
+        "link": "https://www.deezer.com/album/1117922512",
+        "artist": "Pete Tong",
+        "track": {
+          "name": "Crystallise",
+          "spotifyId": "04PMmnPJM0dQ61G8xtkIku",
+          "preview": "https://cdnt-preview.dzcdn.net/api/1/1/1/f/0/0/1f069bbb2f1b255efbc2c6237ae01dca.mp3?hdnea=exp=1797011178~acl=/api/1/1/1/f/0/0/1f069bbb2f1b255efbc2c6237ae01dca.mp3*~data=user_id=0,application_id=42~hmac=4163d4b3a4fa7ea1fd3c12ebcf41c5bc3947399732ad7f0bb125c390f4512f4e",
+          "link": "https://www.deezer.com/track/4338865692"
+        }
+      },
+      {
+        "albumId": 1117035512,
+        "title": "One Foot In The Bardo",
+        "type": "single",
+        "releaseDate": "2026-11-26",
+        "daysAgo": 15,
+        "cover": "https://cdn-images.dzcdn.net/images/cover/9c16a93e9c400f3294aaf9e52f1197b5/250x250-000000-80-0-0.jpg",
+        "link": "https://www.deezer.com/album/1117035512",
+        "artist": "Getdown Services",
+        "track": {
+          "name": "One Foot In The Bardo",
+          "spotifyId": "6Uyz3YUWDLYq1pT01xdOiu",
+          "preview": "https://cdnt-preview.dzcdn.net/api/1/1/f/a/1/0/fa1363ff47fd9d656ff630367b72c7b7.mp3?hdnea=exp=1797011179~acl=/api/1/1/f/a/1/0/fa1363ff47fd9d656ff630367b72c7b7.mp3*~data=user_id=0,application_id=42~hmac=6ef50ea9f02d7061ffce918cd5e374c3a17041ef229b47915c809d7667c9b5fd",
+          "link": "https://www.deezer.com/track/4336490892"
+        }
+      }
+    ],
+    "similar": [
+      {
+        "albumId": 1157308791,
+        "title": "Singles 93 - 03 (Deluxe)",
+        "type": "album",
+        "releaseDate": "2026-12-03",
+        "daysAgo": 8,
+        "cover": "https://cdn-images.dzcdn.net/images/cover/63799c275686cfc820577705db6c239c/250x250-000000-80-0-0.jpg",
+        "link": "https://www.deezer.com/album/1157308791",
+        "artist": "The Chemical Brothers",
+        "genre": "Electro",
+        "fans": 1461578,
+        "matches": 1,
+        "strict": false,
+        "because": [
+          "Justice"
+        ],
+        "track": {
+          "name": "Song To The Siren",
+          "spotifyId": "4fbmJgpGG7wAKplpEdY3fY",
+          "preview": "https://cdnt-preview.dzcdn.net/api/1/1/8/4/3/0/84314f0c2c2eab5e487950de33ad122d.mp3?hdnea=exp=1797011187~acl=/api/1/1/8/4/3/0/84314f0c2c2eab5e487950de33ad122d.mp3*~data=user_id=0,application_id=42~hmac=214a3052cfd553a840ff71c53176abf623a62f3b1d941ee5aecdb9ce35df3cc4",
+          "link": "https://www.deezer.com/track/4444014011"
+        }
+      },
+      {
+        "albumId": 1136679921,
+        "title": "DJ TOOL VOL 2",
+        "type": "album",
+        "releaseDate": "2026-12-11",
+        "daysAgo": 0,
+        "cover": "https://cdn-images.dzcdn.net/images/cover/254d8cb92084c27d474892079cf0d13a/250x250-000000-80-0-0.jpg",
+        "link": "https://www.deezer.com/album/1136679921",
+        "artist": "Cassius",
+        "genre": "Electro",
+        "fans": 136583,
+        "matches": 1,
+        "strict": false,
+        "because": [
+          "Justice"
+        ],
+        "track": {
+          "name": "La Mouche (Harry Romero Remix)",
+          "spotifyId": "6sVIC0PWI1Jq1wCm5CZqlZ",
+          "preview": "https://cdnt-preview.dzcdn.net/api/1/1/b/c/4/0/bc4325adedde8eaa69621e63903aab94.mp3?hdnea=exp=1797011187~acl=/api/1/1/b/c/4/0/bc4325adedde8eaa69621e63903aab94.mp3*~data=user_id=0,application_id=42~hmac=93ba2b6130e3df2cfb66fab64e941776c2a7cb56ae3b9f4aad8c13747ce2e79b",
+          "link": "https://www.deezer.com/track/4386024741"
+        }
+      },
+      {
+        "albumId": 1103226332,
+        "title": "7LLVSION",
+        "type": "album",
+        "releaseDate": "2026-11-06",
+        "daysAgo": 35,
+        "cover": "https://cdn-images.dzcdn.net/images/cover/601f0dfe75ef61b034c72e8202a295bf/250x250-000000-80-0-0.jpg",
+        "link": "https://www.deezer.com/album/1103226332",
+        "artist": "Boys Noize",
+        "genre": "Electro",
+        "fans": 169991,
+        "matches": 1,
+        "strict": false,
+        "because": [
+          "Justice"
+        ],
+        "track": {
+          "name": "HYYTUP",
+          "spotifyId": "4CsUkpfcanns0INdQsOIsa",
+          "preview": "https://cdnt-preview.dzcdn.net/api/1/1/0/a/a/0/0aaa0469235dfca1702257075887a48f.mp3?hdnea=exp=1797011188~acl=/api/1/1/0/a/a/0/0aaa0469235dfca1702257075887a48f.mp3*~data=user_id=0,application_id=42~hmac=80df9495deaf28443db2cb5aa4f64f553d7d3464586de7492155e72560ea34d0",
+          "link": "https://www.deezer.com/track/4303030102"
+        }
+      },
+      {
+        "albumId": 1153770891,
+        "title": "Feel Feels",
+        "type": "single",
+        "releaseDate": "2026-12-04",
+        "daysAgo": 7,
+        "cover": "https://cdn-images.dzcdn.net/images/cover/e96a396de205f3160404ce7bcac1b860/250x250-000000-80-0-0.jpg",
+        "link": "https://www.deezer.com/album/1153770891",
+        "artist": "Mathame",
+        "genre": "Electro",
+        "fans": 11800,
+        "matches": 1,
+        "strict": false,
+        "because": [
+          "ARTBAT"
+        ],
+        "track": {
+          "name": "Feel Feels",
+          "spotifyId": "70HxjZ8NLsx6vOmd450Nhe",
+          "preview": "https://cdnt-preview.dzcdn.net/api/1/1/8/1/b/0/81b7642d6f01aa75e7520a56e5c4b663.mp3?hdnea=exp=1797011188~acl=/api/1/1/8/1/b/0/81b7642d6f01aa75e7520a56e5c4b663.mp3*~data=user_id=0,application_id=42~hmac=a1ee600d5cd1e186204ebe97793c8bbd0ff094d1074bfab8a2d7a9e143c27a42",
+          "link": "https://www.deezer.com/track/4434063401"
+        }
+      },
+      {
+        "albumId": 1132739121,
+        "title": "Undertone",
+        "type": "single",
+        "releaseDate": "2026-11-13",
+        "daysAgo": 28,
+        "cover": "https://cdn-images.dzcdn.net/images/cover/36196aa09378ecb4f5ee3d1464f96d45/250x250-000000-80-0-0.jpg",
+        "link": "https://www.deezer.com/album/1132739121",
+        "artist": "Miss Monique",
+        "genre": "Electro",
+        "fans": 25526,
+        "matches": 1,
+        "strict": false,
+        "because": [
+          "ARTBAT"
+        ],
+        "track": {
+          "name": "Undertone",
+          "spotifyId": "5AFINGs0La7oRTsG8foLA9",
+          "preview": "https://cdnt-preview.dzcdn.net/api/1/1/d/e/9/0/de9e3f1fd7955b47559edab9c9b5af90.mp3?hdnea=exp=1797011188~acl=/api/1/1/d/e/9/0/de9e3f1fd7955b47559edab9c9b5af90.mp3*~data=user_id=0,application_id=42~hmac=044a60fb572e8fc54251de853b0f1ec43ebca9c7777f8f9e733f269dc6616b1b",
+          "link": "https://www.deezer.com/track/4376538411"
+        }
+      },
+      {
+        "albumId": 1064436191,
+        "title": "Le nouveau monde (Live au grand auditorium de Radio France)",
+        "type": "album",
+        "releaseDate": "2026-09-11",
+        "daysAgo": 91,
+        "cover": "https://cdn-images.dzcdn.net/images/cover/51b35405d4591ce91c6b90df4c7add6e/250x250-000000-80-0-0.jpg",
+        "link": "https://www.deezer.com/album/1064436191",
+        "artist": "Yuksek",
+        "genre": "Electro",
+        "fans": 119356,
+        "matches": 1,
+        "strict": false,
+        "because": [
+          "Justice"
+        ],
+        "track": {
+          "name": "Allegro con fuoco, pt. 1",
+          "spotifyId": "5bsBSp85DO3rFtmu1o4PyL",
+          "preview": "https://cdnt-preview.dzcdn.net/api/1/1/d/e/6/0/de6c5f572c35bf05bb49dba135ee5a72.mp3?hdnea=exp=1797011188~acl=/api/1/1/d/e/6/0/de6c5f572c35bf05bb49dba135ee5a72.mp3*~data=user_id=0,application_id=42~hmac=1e65058df885064ece78d218f021408ac03842130da0ed5bc0793b3421e24a85",
+          "link": "https://www.deezer.com/track/4249517171"
+        }
+      },
+      {
+        "albumId": 1108230582,
+        "title": "Love Triangle",
+        "type": "single",
+        "releaseDate": "2026-09-29",
+        "daysAgo": 73,
+        "cover": "https://cdn-images.dzcdn.net/images/cover/15196a8a1146ca37e56a400e6f824d2c/250x250-000000-80-0-0.jpg",
+        "link": "https://www.deezer.com/album/1108230582",
+        "artist": "SebastiAn",
+        "genre": "Electro",
+        "fans": 78143,
+        "matches": 1,
+        "strict": false,
+        "because": [
+          "Justice"
+        ],
+        "track": {
+          "name": "Love Triangle",
+          "spotifyId": "20jexfi4zz6EewsqNELN4J",
+          "preview": "https://cdnt-preview.dzcdn.net/api/1/1/0/0/e/0/00e45882088b325b4dc68f9da81dc610.mp3?hdnea=exp=1797011188~acl=/api/1/1/0/0/e/0/00e45882088b325b4dc68f9da81dc610.mp3*~data=user_id=0,application_id=42~hmac=5ad2e824bc8ffa9e2da2cfced8d5ca43b33ca0f92186c5aef3317b1396ae9593",
+          "link": "https://www.deezer.com/track/4314366852"
+        }
+      },
+      {
+        "albumId": 1006302831,
+        "title": "Paris Worldwide",
+        "type": "single",
+        "releaseDate": "2026-06-21",
+        "daysAgo": 173,
+        "cover": "https://cdn-images.dzcdn.net/images/cover/39fabc0b8572d7906b7cec941ee71efc/250x250-000000-80-0-0.jpg",
+        "link": "https://www.deezer.com/album/1006302831",
+        "artist": "Busy P",
+        "genre": "Electro",
+        "fans": 67508,
+        "matches": 1,
+        "strict": false,
+        "because": [
+          "Justice"
+        ],
+        "track": {
+          "name": "Paris Worldwide",
+          "spotifyId": "0ZKT7SvligG7WRzPSiYUjk",
+          "preview": "https://cdnt-preview.dzcdn.net/api/1/1/2/a/f/0/2af9590668e720660dd0a6d6509a9216.mp3?hdnea=exp=1797011188~acl=/api/1/1/2/a/f/0/2af9590668e720660dd0a6d6509a9216.mp3*~data=user_id=0,application_id=42~hmac=deb82b53831523fa0ec58a8866f38fa59c118dec0cda91fddebc763a0f0ce9a1",
+          "link": "https://www.deezer.com/track/4088911501"
+        }
+      }
+    ],
+    "connected": true
+  }
+}

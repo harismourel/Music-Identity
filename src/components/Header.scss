@@ -21,6 +21,10 @@
   &.is-evolution {
     background: linear-gradient(135deg, $purple, $spotify-green);
   }
+
+  &.is-radar {
+    background: linear-gradient(135deg, #22d3ee, $spotify-green);
+  }
 }
 
 .header__titles {

@@ -226,3 +226,37 @@ export function useSpotifyOnThisDay(reloadKey = 0) {
   }, [reloadKey]);
   return data;
 }
+
+// Music Radar: { fromYourArtists, similar, picks, ownDays, similarDays, connected, generatedAt } ή error.
+// Η σάρωση γίνεται στο παρασκήνιο από τον server (μία φορά τη μέρα), οπότε συνήθως είναι έτοιμη.
+// refresh() ξαναψάχνει από την αρχή, dislike(artist) κρύβει έναν καλλιτέχνη για πάντα.
+export function useSpotifyRadar() {
+  const [state, setState] = useState({ data: null, loading: true, error: null });
+  const [request, setRequest] = useState({ n: 0, force: false });
+  useEffect(() => {
+    let cancelled = false;
+    getJson(`${API}/radar${request.force ? "?refresh=1" : ""}`)
+      .then((data) => !cancelled && setState({ data, loading: false, error: null }))
+      .catch((error) => !cancelled && setState((s) => ({ data: s.data, loading: false, error: error.message })));
+    return () => {
+      cancelled = true;
+    };
+  }, [request]);
+  const refresh = useCallback(() => {
+    setState((s) => ({ ...s, loading: true, error: null }));
+    setRequest((r) => ({ n: r.n + 1, force: true }));
+  }, []);
+  const dislike = useCallback((artist) => {
+    // αμέσως στην οθόνη· ο server το θυμάται και φέρνει την επόμενη πρόταση
+    setState((s) => s.data && { ...s, data: { ...s.data, similar: s.data.similar.filter((r) => r.artist !== artist) } });
+    fetch(`${API}/radar/dislike`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ artist }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => data?.similar && setState((s) => ({ ...s, data: { ...s.data, similar: data.similar } })))
+      .catch(() => {});
+  }, []);
+  return { ...state, refresh, dislike };
+}

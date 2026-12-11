@@ -1,4 +1,4 @@
-import { SpotifyIcon, VinylIcon, EvolutionIcon, SpotifyLogoBig, VinylLogoBig, EvolutionLogoBig } from "../components/ui/Icons";
+import { SpotifyIcon, VinylIcon, EvolutionIcon, RadarIcon, SpotifyLogoBig, VinylLogoBig, EvolutionLogoBig, RadarLogoBig } from "../components/ui/Icons";
 
 // Ρυθμίσεις κάθε tab: τι δείχνει το sidebar και το header
 export const tabInfo = {
@@ -21,12 +21,20 @@ export const tabInfo = {
   },
   evolution: {
     label: "My Evolution",
-    badge: "New",
     title: "My Evolution",
     subtitle: () => "Your music journey 2013 → 2026",
     NavIcon: EvolutionIcon,
     Logo: EvolutionLogoBig,
     logoClass: "is-evolution",
     pill: "All time",
+  },
+  radar: {
+    label: "Radar",
+    badge: "New",
+    title: "Music Radar",
+    subtitle: () => "New releases picked from what you love this month",
+    NavIcon: RadarIcon,
+    Logo: RadarLogoBig,
+    logoClass: "is-radar",
   },
 };

@@ -267,6 +267,26 @@ app.get("/api/spotify/evolution", async (req, res) => {
 });
 
 // On This Day: ένα γεγονός για τη σημερινή μέρα από προηγούμενες χρονιές
+// Music Radar: νέες κυκλοφορίες από τους καλλιτέχνες σου και από παρόμοιους. ?refresh=1 για ξανά από την αρχή.
+app.get("/api/spotify/radar", async (req, res) => {
+  try {
+    const data = await spotify.radar(req.query.refresh === "1");
+    if (!data) return res.status(404).json({ error: "No listening history yet" });
+    res.json(data);
+  } catch (error) {
+    sendSpotifyError(res, error);
+  }
+});
+
+// 👎 σε πρόταση του Radar: { artist }
+app.post("/api/spotify/radar/dislike", express.json(), (req, res) => {
+  try {
+    res.json(spotify.dislike(req.body?.artist) || {});
+  } catch (error) {
+    res.status(error.status || 500).json({ error: error.message });
+  }
+});
+
 app.get("/api/spotify/on-this-day", async (req, res) => {
   try {
     const data = await spotify.onThisDay();
@@ -319,4 +339,5 @@ app.listen(PORT, () => {
   else if (!spotify.connected()) console.log(`Spotify: not connected, open http://127.0.0.1:${PORT}/auth/spotify`);
   else console.log("Spotify: connected");
   spotify.startRecorder();
+  spotify.startRadar();
 });

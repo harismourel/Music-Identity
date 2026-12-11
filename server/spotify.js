@@ -17,12 +17,17 @@ import { loadExport, recordedAfter, buildYear, buildGenres, buildOnThisDay } fro
 import { buildEvolution } from "./spotifyEvolution.js";
 import { loadInferences, loadWrapped } from "./spotifyAccount.js";
 import { loadExtras } from "./spotifyExtras.js";
+import { buildRadar, norm } from "./radar.js";
+import { createDeezer } from "./deezer.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const TOKEN_FILE = path.join(__dirname, "spotify-token.json");
 const PLAYS_FILE = path.join(__dirname, "data", "spotify-plays.json");
 const LAST_SEEN_FILE = path.join(__dirname, "data", "spotify-last-seen.json");
 const META_FILE = path.join(__dirname, "data", "spotify-meta.json"); // εξώφυλλα, φωτογραφίες, genres ανά id
+const DEEZER_IDS_FILE = path.join(__dirname, "data", "deezer-artists.json"); // όνομα καλλιτέχνη → Deezer id
+const RADAR_FILE = path.join(__dirname, "data", "radar.json"); // η τελευταία σάρωση, για να μη ξαναγίνεται σε restart
+const RADAR_DISLIKES_FILE = path.join(__dirname, "data", "radar-dislikes.json"); // όσους πάτησες 👎
 const EXPORT_DIR = process.env.SPOTIFY_EXPORT_DIR || path.join(__dirname, "..", "data", "spotify-export");
 
 const SCOPES = [
@@ -482,6 +487,88 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return data;
   }
 
+  // ----- Music Radar (νέες κυκλοφορίες, με Deezer για τους παρόμοιους καλλιτέχνες) -----
+
+  const deezer = createDeezer({ apiUrl: process.env.DEEZER_API_URL || "https://api.deezer.com" });
+  // μόνο όσοι βρέθηκαν: τα παλιά "δεν βρέθηκε" (0) ξαναψάχνονται
+  const deezerIds = new Map(Object.entries(readJson(DEEZER_IDS_FILE, {})).filter(([, id]) => id));
+  const dislikes = new Set(readJson(RADAR_DISLIKES_FILE, []));
+  let radarCache = { ...readJson(RADAR_FILE, { key: null, data: null }), pending: null };
+
+  // Το ίδιο κομμάτι στο Spotify: πρώτα με το ISRC, αλλιώς με τίτλο + καλλιτέχνη
+  let spotifySearchOff = false; // αν το search αποτύχει μία φορά, δεν ξαναδοκιμάζουμε μέχρι την επόμενη σάρωση
+  async function findOnSpotify({ isrc, title, artist }) {
+    if (!connected() || spotifySearchOff) return null;
+    const search = async (query) => (await api(`/search?type=track&limit=1&q=${encodeURIComponent(query)}`))?.tracks?.items?.[0] || null;
+    try {
+      const byIsrc = isrc ? await search(`isrc:${isrc}`) : null;
+      if (byIsrc) return byIsrc.id;
+      const byName = await search(`track:${title} artist:${artist}`);
+      const same = byName && byName.name.toLowerCase().startsWith(title.toLowerCase().slice(0, 12));
+      return same ? byName.id : null;
+    } catch (error) {
+      console.warn("Radar: Spotify search failed, using Deezer previews:", error.message);
+      spotifySearchOff = true;
+      return null;
+    }
+  }
+
+  // Χωρίς όσους πάτησες 👎 (και μετά τη σάρωση)
+  const withoutDislikes = (data) => data && { ...data, similar: data.similar.filter((r) => !dislikes.has(norm(r.artist))) };
+
+  // Μία φορά τη μέρα (ή με refresh). Αν τρέχει ήδη, περιμένει το ίδιο αποτέλεσμα.
+  async function radar(force = false) {
+    const exp = loadExport(EXPORT_DIR);
+    const key = `${exp.signature}|${new Date().toDateString()}|${connected()}|${dislikes.size}`;
+    if (radarCache.pending) return radarCache.pending.then(withoutDislikes);
+    if (!force && radarCache.key === key) return withoutDislikes(radarCache.data);
+    spotifySearchOff = false;
+
+    const recorded = recordedAfter(loadPlays(), exp.end, exp.plays);
+    const started = Date.now();
+    const pending = buildRadar({
+      plays: [...exp.plays, ...recorded],
+      deezer,
+      findOnSpotify,
+      artistIds: deezerIds,
+      disliked: dislikes,
+      log: (message) => console.warn("Radar:", message),
+    })
+      .then((data) => {
+        if (data) console.log(`Radar: ${data.similar.length} picks, ${data.calls} Deezer calls in ${((Date.now() - started) / 1000).toFixed(1)}s`);
+        writeJson(DEEZER_IDS_FILE, Object.fromEntries(deezerIds));
+        radarCache = { key, data: data && { ...data, connected: connected() }, pending: null };
+        writeJson(RADAR_FILE, { key: radarCache.key, data: radarCache.data });
+        return radarCache.data;
+      })
+      .catch((error) => {
+        radarCache = { ...radarCache, pending: null };
+        throw error;
+      });
+    radarCache.pending = pending;
+    return pending.then(withoutDislikes);
+  }
+
+  // 👎: δεν ξαναπροτείνεται. Η θέση του γεμίζει από τις έξτρα προτάσεις της σάρωσης.
+  function dislike(artist) {
+    if (!artist) throw Object.assign(new Error("Missing artist"), { status: 400 });
+    dislikes.add(norm(artist));
+    writeJson(RADAR_DISLIKES_FILE, [...dislikes]);
+    if (radarCache.key) {
+      radarCache.key = radarCache.key.replace(/\|\d+$/, `|${dislikes.size}`); // όχι νέα σάρωση
+      writeJson(RADAR_FILE, { key: radarCache.key, data: radarCache.data });
+    }
+    return withoutDislikes(radarCache.data);
+  }
+
+  // Σάρωση στο παρασκήνιο: λίγο μετά την εκκίνηση και κάθε ώρα (ξανατρέχει μόνο όταν αλλάξει η μέρα),
+  // ώστε όταν ανοίγεις το Radar να είναι ήδη έτοιμο
+  function startRadar() {
+    const run = () => radar().catch((e) => console.warn("Radar:", e.message));
+    setTimeout(run, 5000);
+    setInterval(run, 60 * 60 * 1000);
+  }
+
   // Όνομα καλλιτέχνη από το id (cache στο spotify-meta.json)
   async function artistName(id) {
     if (!id || !connected()) return null;
@@ -517,5 +604,5 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return data && { ...data, asOf: loadExport(EXPORT_DIR).end };
   }
 
-  return { configured, connected, authUrl, yearStats, topArtists, evolution, onThisDay, profile, inferences, extras, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
+  return { configured, connected, authUrl, yearStats, topArtists, evolution, onThisDay, radar, dislike, startRadar, profile, inferences, extras, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
 }
