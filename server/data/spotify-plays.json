@@ -1182,6 +1182,30 @@
     "durationMs": 143636
   },
   {
+    "playedAt": "2026-12-11T18:46:42.004Z",
+    "id": "6TWbY1dq8eYtFiMiGdBlOa",
+    "name": "Free Your Mind",
+    "artist": "Prospa, Cloonee, Sybil",
+    "mainArtist": "Prospa",
+    "artistId": "6HabM2PUM519iIxervGWSb",
+    "album": "Free Your Mind",
+    "albumId": "0uo2O3BcYrZJzCnHk0I0BU",
+    "image": "https://i.scdn.co/image/ab67616d0000485138974737cba5770d9dba1cd6",
+    "durationMs": 201700
+  },
+  {
+    "playedAt": "2026-12-11T21:06:55.675Z",
+    "id": "6YZOQTTaraG4XGEsQXeDH7",
+    "name": "Starting From Zero (feat. Michael McDonald)",
+    "artist": "Justice, Michael McDonald",
+    "mainArtist": "Justice",
+    "artistId": "1gR0gsQYfi6joyO1dlp76N",
+    "album": "Grand Theft Auto VI: The Album (Deluxe Edition)",
+    "albumId": "2O7j5mKjiyJRLNUo4RZKzs",
+    "image": "https://i.scdn.co/image/ab67616d000048512f829d812e6ae4908490c150",
+    "durationMs": 190538
+  },
+  {
     "playedAt": "2026-12-11T22:23:42.985Z",
     "id": "6PhhdTdVEUMpwR5f3VpJSa",
     "name": "DANGEROUE ANAMAL",
@@ -1324,5 +1348,137 @@
     "albumId": "6Wd9dZkgRUD5j0soYPCu0r",
     "image": "https://i.scdn.co/image/ab67616d00004851147adb170e718e46d3253fab",
     "durationMs": 383606
+  },
+  {
+    "playedAt": "2026-12-12T00:11:03.677Z",
+    "id": "56oReVXIfUO9xkX7pHmEU0",
+    "name": "On the Nature of Daylight",
+    "artist": "Max Richter, Louisa Fuller, Natalia Bonner, John Metcalfe, Philip Sheppard, Chris Worsey",
+    "mainArtist": "Max Richter",
+    "artistId": "2VZNmg4vCnew4Pavo8zDdW",
+    "album": "The Blue Notebooks (15 Years)",
+    "albumId": "1rTHmwhZwhhvivx3pdXXdo",
+    "image": "https://i.scdn.co/image/ab67616d00004851e2821b1458ab996fdf2c47ad",
+    "durationMs": 371746
+  },
+  {
+    "playedAt": "2026-12-12T00:12:20.910Z",
+    "id": "31sNGRa0IZQyXimw0XPaSn",
+    "name": "Ladies Man",
+    "artist": "Yet More",
+    "mainArtist": "Yet More",
+    "artistId": "56brJyNkgCiv9ncSNkV99C",
+    "album": "Just Wanna",
+    "albumId": "07fxQdGm1eu6RV1g5bQJg5",
+    "image": "https://i.scdn.co/image/ab67616d0000485142a1fc220cb000f5b968e0cc",
+    "durationMs": 400110
+  },
+  {
+    "playedAt": "2026-12-12T07:53:52.689Z",
+    "id": "4y7O0hMC3IlGnTrORMxj9f",
+    "name": "My Only Vice (feat. The Weeknd) [From GTAVI: Original Score]",
+    "artist": "Justice, The Weeknd, Grand Theft Auto VI",
+    "mainArtist": "Justice",
+    "artistId": "1gR0gsQYfi6joyO1dlp76N",
+    "album": "My Only Vice (feat. The Weeknd) [From GTAVI: Original Score]",
+    "albumId": "45njppkfSKl8oSeC8FDWQs",
+    "image": "https://i.scdn.co/image/ab67616d0000485164ce4d493d2a983e4fa1eaa6",
+    "durationMs": 299887
+  },
+  {
+    "playedAt": "2026-12-12T13:34:59.821Z",
+    "id": "1l3zKHug2ZGwXIWhsLyBHs",
+    "name": "The Night's Coming (feat. Djo)",
+    "artist": "Justice, Djo",
+    "mainArtist": "Justice",
+    "artistId": "1gR0gsQYfi6joyO1dlp76N",
+    "album": "Grand Theft Auto VI: The Album (Deluxe Edition)",
+    "albumId": "7iZp3qA9yrvOyUixYmGqBs",
+    "image": "https://i.scdn.co/image/ab67616d000048513765e063414d9cc901ac7a53",
+    "durationMs": 258700
+  },
+  {
+    "playedAt": "2026-12-12T13:41:33.819Z",
+    "id": "20L3fhFlEcAX3hwJr02Tax",
+    "name": "Intro - Live at L'Olympia",
+    "artist": "Scratch Massive, Maud Geffray",
+    "mainArtist": "Scratch Massive",
+    "artistId": "5udXThiZTVoHa4g0GDjgxA",
+    "album": "Live at L'Olympia",
+    "albumId": "25yVa6gN3fqaLWU2xdrBlE",
+    "image": "https://i.scdn.co/image/ab67616d00004851f70d3e9393fb872500cc0be5",
+    "durationMs": 203359
+  },
+  {
+    "playedAt": "2026-12-12T13:47:13.620Z",
+    "id": "72VEQ4SlLUpUxzk2cfRDeN",
+    "name": "Last Dance - Live at L'Olympia",
+    "artist": "Scratch Massive, Maud Geffray",
+    "mainArtist": "Scratch Massive",
+    "artistId": "5udXThiZTVoHa4g0GDjgxA",
+    "album": "Live at L'Olympia",
+    "albumId": "25yVa6gN3fqaLWU2xdrBlE",
+    "image": "https://i.scdn.co/image/ab67616d00004851f70d3e9393fb872500cc0be5",
+    "durationMs": 339765
+  },
+  {
+    "playedAt": "2026-12-12T13:53:04.764Z",
+    "id": "7FHVY9wWPcEw8C8HnEfmIE",
+    "name": "Sti Discothèque",
+    "artist": "Imiskoubria, Elpida",
+    "mainArtist": "Imiskoubria",
+    "artistId": "5A4ExW2nMBFRy2JDoYUcUE",
+    "album": "Ta Afthentika: O Diskos Pou Diafimizete / 30 Chronia Epitihies",
+    "albumId": "4XNiWgK9GUoIQvCcTXwoir",
+    "image": "https://i.scdn.co/image/ab67616d00004851990e202babd0f39b3fedb68f",
+    "durationMs": 257252
+  },
+  {
+    "playedAt": "2026-12-12T13:56:38.717Z",
+    "id": "3HRPeJ9fOyWsM4tOA0G9ez",
+    "name": "Brazil-Imiz 1-0",
+    "artist": "Imiskoubria",
+    "mainArtist": "Imiskoubria",
+    "artistId": "5A4ExW2nMBFRy2JDoYUcUE",
+    "album": "I Apli Methodos Ton Trion",
+    "albumId": "3gCVfPdf5Xl3xrzOS8Dy5u",
+    "image": "https://i.scdn.co/image/ab67616d000048514b6fbfdc2be98b4db7984d2a",
+    "durationMs": 213430
+  },
+  {
+    "playedAt": "2026-12-12T14:02:14.925Z",
+    "id": "6itPtYM6uM3oZrUZVQCYoL",
+    "name": "Pame Oloi Mazi Se Mia Paralia (feat. Mariletta)",
+    "artist": "Imiskoubria, Mariletta",
+    "mainArtist": "Imiskoubria",
+    "artistId": "5A4ExW2nMBFRy2JDoYUcUE",
+    "album": "2030: Bonus Tracks",
+    "albumId": "1MCLbtweqXXntU995DiHT0",
+    "image": "https://i.scdn.co/image/ab67616d00004851b8d26dde3b9daac007746ec4",
+    "durationMs": 335706
+  },
+  {
+    "playedAt": "2026-12-12T14:06:04.524Z",
+    "id": "2lDypzJ8TqcHFKntQcvH3E",
+    "name": "To Sex",
+    "artist": "Imiskoubria",
+    "mainArtist": "Imiskoubria",
+    "artistId": "5A4ExW2nMBFRy2JDoYUcUE",
+    "album": "Ginekologies",
+    "albumId": "20edBmNkaNMY7zE96iZKps",
+    "image": "https://i.scdn.co/image/ab67616d00004851154ef10683f84c4bf8e0e740",
+    "durationMs": 229120
+  },
+  {
+    "playedAt": "2026-12-12T14:09:58.221Z",
+    "id": "2SFUepFC4hvAgKq6h4yZkt",
+    "name": "Greek Lover (Yes Hello)",
+    "artist": "Imiskoubria",
+    "mainArtist": "Imiskoubria",
+    "artistId": "5A4ExW2nMBFRy2JDoYUcUE",
+    "album": "Ginekologies",
+    "albumId": "20edBmNkaNMY7zE96iZKps",
+    "image": "https://i.scdn.co/image/ab67616d00004851154ef10683f84c4bf8e0e740",
+    "durationMs": 233706
   }
 ]

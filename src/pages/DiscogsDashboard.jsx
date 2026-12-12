@@ -12,7 +12,7 @@ import DonutChart from "../components/charts/DonutChart";
 import { useDiscogs } from "../data/useDiscogs";
 import StreamedVsOwnedPanel from "../components/discogs/StreamedVsOwnedPanel";
 import ValueAddedPanel from "../components/discogs/ValueAddedPanel";
-import OnThisDayPanel from "../components/discogs/OnThisDayPanel";
+import ShelfInTimePanel from "../components/discogs/ShelfInTimePanel";
 
 const Loader = () => <span className="discogs-loader" />;
 
@@ -111,7 +111,7 @@ function DiscogsDashboard() {
             </Insight>
           </Panel>
         )}
-        <OnThisDayPanel data={d.onThisDay} currency={va?.currency} />
+        <ShelfInTimePanel data={d.shelf} />
       </div>
 
       {/* Labels / formats / αξία ανά μήνα */}

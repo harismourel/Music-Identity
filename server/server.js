@@ -4,8 +4,9 @@ import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
 import { createDiscogsAuth } from "./discogsAuth.js";
-import { buildSummary, streamedVsOwned, buildValueAdded, buildOnThisDay, conditionOf } from "./discogsStats.js";
+import { buildSummary, streamedVsOwned, buildValueAdded, buildShelfInTime, conditionOf } from "./discogsStats.js";
 import { createPrices } from "./discogsPrices.js";
+import { createCommunity } from "./discogsCommunity.js";
 import { createSpotify } from "./spotify.js";
 
 // Το .env διαβάζεται από τον φάκελο του project, από όπου κι αν τρέξει ο server
@@ -71,6 +72,19 @@ let cache = { fingerprint: null, data: null, releases: [], mediaFieldId: 1 };
 
 // Τιμές marketplace ανά δίσκο (μαζεύονται αργά στο παρασκήνιο)
 const prices = createPrices({ discogs, file: path.join(__dirname, "data", "discogs-prices.json") });
+
+// Πόσοι συλλέκτες έχουν κάθε δίσκο (για το "Popular" του Your Shelf In Time)
+const community = createCommunity({ discogs, file: path.join(__dirname, "data", "discogs-community.json") });
+
+// Your Shelf In Time από την cache. Η μέτρηση συλλεκτών ξεκινάει όταν τελειώσουν οι τιμές,
+// για να μην ξεπεράσουμε μαζί το όριο των 60 κλήσεων το λεπτό του Discogs.
+function shelfInTime() {
+  const { releases } = cache;
+  const pricesBusy = prices.status().running;
+  if (!pricesBusy) community.refresh(releases.map((r) => r.id));
+  const status = community.status();
+  return buildShelfInTime({ releases, haveOf: community.haveOf, status: { ...status, waiting: pricesBusy && !status.running } });
+}
 
 // Ποιο πεδίο της συλλογής είναι το "Media Condition" (συνήθως το 1)
 async function mediaField(user) {
@@ -141,7 +155,7 @@ app.get("/api/discogs/summary", async (req, res) => {
     const { releases, mediaFieldId } = cache;
     prices.refresh(releases.map((r) => ({ id: r.id, condition: conditionOf(r, mediaFieldId) })));
     data.valueAdded = buildValueAdded({ releases, priceOf: prices.priceOf, mediaFieldId, status: prices.status() });
-    data.onThisDay = buildOnThisDay({ releases, priceOf: prices.priceOf, mediaFieldId });
+    data.shelf = shelfInTime();
     res.json(data);
   } catch (error) {
     console.error(error.message);
@@ -154,6 +168,12 @@ app.get("/api/discogs/value", (req, res) => {
   const { releases, mediaFieldId } = cache;
   if (!releases.length) return res.status(404).json({ error: "Collection not loaded yet" });
   res.json(buildValueAdded({ releases, priceOf: prices.priceOf, mediaFieldId, status: prices.status() }));
+});
+
+// Μόνο το Your Shelf In Time, από την cache: η σελίδα το ξαναζητάει όσο μετράμε συλλέκτες
+app.get("/api/discogs/shelf", (req, res) => {
+  if (!cache.releases.length) return res.status(404).json({ error: "Collection not loaded yet" });
+  res.json(shelfInTime());
 });
 
 // Συμβατότητα με τον παλιό κώδικα: μόνο τα δύο νούμερα

@@ -4,6 +4,7 @@ import { discogsMock } from "./discogsMock";
 const SUMMARY_URL = "http://localhost:3000/api/discogs/summary";
 const VALUE_URL = "http://localhost:3000/api/discogs/value";
 const VALUE_EVERY_MS = 20 * 1000;
+const SHELF_URL = "http://localhost:3000/api/discogs/shelf";
 
 // Η σύγκριση με το Spotify από τον server· αν λείπει (π.χ. δεν υπάρχει export), μένει η sample
 function sampleCompare() {
@@ -70,6 +71,20 @@ export function useDiscogs() {
     }, VALUE_EVERY_MS);
     return () => clearInterval(timer);
   }, [fetchingPrices]);
+
+  // Όσο ο server μετράει συλλέκτες για το "Popular" (ή περιμένει να τελειώσουν οι τιμές), ανανεώνουμε μόνο το Your Shelf In Time
+  const shelfStatus = state.data.shelf?.popular?.status;
+  const countingCollectors = state.live && (shelfStatus?.running || shelfStatus?.waiting);
+  useEffect(() => {
+    if (!countingCollectors) return undefined;
+    const timer = setInterval(() => {
+      fetch(SHELF_URL)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((shelf) => shelf && setState((s) => ({ ...s, data: { ...s.data, shelf } })))
+        .catch(() => {});
+    }, VALUE_EVERY_MS);
+    return () => clearInterval(timer);
+  }, [countingCollectors]);
 
   return { ...state, refresh };
 }

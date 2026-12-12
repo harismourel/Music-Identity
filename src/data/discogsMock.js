@@ -2,39 +2,6 @@
 // Τα totalRecords / totalWantlist αντικαθίστανται από το /api/discogs/stats όταν τρέχει ο server.
 // Οι λίστες "Streamed vs Owned" και "Wishlist" χρησιμοποιούν καλλιτέχνες/albums από το Spotify ιστορικό.
 
-const SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-function sampleOnThisDay(now = new Date()) {
-  const year = now.getFullYear();
-  const month = now.getMonth();
-  const day = now.getDate();
-  const label = `${SHORT[month]} ${day}`;
-  const rec = (id, title, artist, format, y, ago, price, condition = "VG+") => ({
-    id, title, artist, format, year: y, condition, image: null, price,
-    addedOn: `${day} ${SHORT[month]} ${year - ago}`, day: label, yearsAgo: ago,
-  });
-  const near = new Date(year, month, day - 2); // 2 μέρες πριν, για το "same week"
-  const melody = rec(3, "Melody A.M.", "Röyksopp", "2xLP", 2001, 5, 145);
-  return {
-    date: { month, day, label },
-    hero: { ...melody, exact: true },
-    dayCount: 3,
-    dayYears: 3,
-    dayValue: 225,
-    weekCount: 1,
-    monthCount: 14,
-    sameDay: [
-      { year: year - 1, yearsAgo: 1, items: [rec(1, "Moon Safari", "Air", "LP", 1998, 1, 40, "NM")] },
-      { year: year - 2, yearsAgo: 2, items: [rec(2, "Berlin Calling", "Paul Kalkbrenner", "2xLP", 2008, 2, 40)] },
-      { year: year - 5, yearsAgo: 5, items: [melody] },
-    ],
-    sameWeek: [
-      { year: year - 3, yearsAgo: 3, items: [{ ...rec(4, "Homework", "Daft Punk", "2xLP", 1997, 3, 95), day: `${SHORT[near.getMonth()]} ${near.getDate()}` }] },
-    ],
-    busiestMonth: { month, records: 14 },
-  };
-}
-
 export const discogsMock = {
   totalRecords: 186,
   addedThisYear: 24,
@@ -92,8 +59,43 @@ export const discogsMock = {
     { title: "Ayto to Ploio Poy Olo Ftanei", artist: "Pavlos Pavlidis", priceFrom: 46 },
   ],
 
-  // On This Day (sample): η ημερομηνία είναι πάντα η σημερινή
-  onThisDay: sampleOnThisDay(),
+  // Your Shelf In Time (sample)
+  shelf: {
+    sample: true,
+    total: 186,
+    birthdays: {
+      count: 5,
+      items: [
+        { id: 12, title: "Second Toughest In The Infants", artist: "Underworld", format: "2xLP", year: 1996, age: 30 },
+        { id: 13, title: "Discovery", artist: "Daft Punk", format: "2xLP", year: 2001, age: 25 },
+        { id: 2, title: "Melody A.M.", artist: "Röyksopp", format: "2xLP", year: 2001, age: 25 },
+        { id: 3, title: "Movements", artist: "Booka Shade", format: "2xLP", year: 2006, age: 20 },
+        { id: 4, title: "Woman", artist: "Justice", format: "2xLP", year: 2016, age: 10 },
+      ],
+    },
+    oldest: {
+      oldestAge: 47,
+      averageYear: 2009,
+      items: [
+        { id: 6, title: "Bad Girls", artist: "Donna Summer", format: "2xLP", year: 1979 },
+        { id: 7, title: "Blue Monday", artist: "New Order", format: '12"', year: 1983 },
+        { id: 8, title: "Tainted Love", artist: "Soft Cell", format: '7"', year: 1984 },
+        { id: 9, title: "Violator", artist: "Depeche Mode", format: "LP", year: 1990 },
+        { id: 1, title: "Homework", artist: "Daft Punk", format: "2xLP", year: 1997 },
+      ],
+    },
+    popular: {
+      counted: 186,
+      status: { running: false, done: 0, total: 0, waiting: false },
+      items: [
+        { id: 1, title: "Homework", artist: "Daft Punk", format: "2xLP", year: 1997, have: 48200 },
+        { id: 10, title: "Moon Safari", artist: "Air", format: "LP", year: 1998, have: 41700 },
+        { id: 9, title: "Violator", artist: "Depeche Mode", format: "LP", year: 1990, have: 39900 },
+        { id: 2, title: "Melody A.M.", artist: "Röyksopp", format: "2xLP", year: 2001, have: 18300 },
+        { id: 11, title: "Black Sands", artist: "Bonobo", format: "2xLP", year: 2010, have: 15100 },
+      ],
+    },
+  },
 
   labels: [
     { name: "Anjunadeep", records: 21 },
