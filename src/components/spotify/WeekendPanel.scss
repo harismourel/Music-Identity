@@ -1,0 +1,5 @@
+.weekend-panel { display: flex; flex-direction: column; }
+.weekend-panel__sides { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.weekend-panel__bar { height: 12px; margin-bottom: 14px; }
+.weekend-panel__bar i { background: linear-gradient(90deg, $spotify-green, #38bdf8); }
+.weekend-panel > .insight { margin-top: auto; }

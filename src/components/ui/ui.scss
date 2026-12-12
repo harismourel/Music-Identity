@@ -172,7 +172,7 @@
 /* ---------- MiniStats ---------- */
 .mini-stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 18px 16px;
 }
 
@@ -196,8 +196,11 @@
 }
 
 .mini-stats__sub {
+  overflow: hidden;
   font-size: 14px;
   color: $text-secondary;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* ---------- Insight / Pill ---------- */

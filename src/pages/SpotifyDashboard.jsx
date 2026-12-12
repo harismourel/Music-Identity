@@ -29,9 +29,9 @@ import {
 import WrappedSlider from "../components/spotify/WrappedSlider";
 import { NowPlaying, Equalizer } from "../components/spotify/NowPlaying";
 import GearPanel from "../components/extras/GearPanel";
-import SuperfanPanel from "../components/extras/SuperfanPanel";
 import SeasonsPanels from "../components/spotify/SeasonsPanel";
 import TodayPanel from "../components/spotify/TodayPanel";
+import WeekendPanel from "../components/spotify/WeekendPanel";
 import OnThisDayPanel from "../components/spotify/OnThisDayPanel";
 
 // Η γραμμή κάτω από τον τίτλο στη live χρονιά: λέει από πού έρχονται τα δεδομένα
@@ -223,8 +223,8 @@ function SpotifyDashboard({ year }) {
           />
         </Panel>
         )}
-        {fromLogs?.superfan ? (
-          <SuperfanPanel data={fromLogs.superfan} className={exportClass} />
+        {isLive && d.weekparts ? (
+          <WeekendPanel data={d.weekparts} year={year} />
         ) : (
           <Panel icon={Icon.skip} title="Always Skipped" extra={exportTag || "skip rate"} className={exportClass}>
           <RankList

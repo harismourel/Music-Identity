@@ -270,6 +270,63 @@ function todayStats(yearPlays, today, totalMs) {
   };
 }
 
+// Καθημερινές (Δευ–Παρ) και Σαββατοκύριακο (Σαβ–Κυρ): top καλλιτέχνες και πόσο ακούς το ΣΚ.
+// weights: ώρες ανά καλλιτέχνη, για το genre κάθε πλευράς (το βάζει το enrich, μετά σβήνονται)
+const WEEKEND = new Set([5, 6]);
+function weekparts(yearPlays, totalMs) {
+  const side = (plays) => {
+    const artists = countBy(plays, (p) => p.artist).sort((a, b) => b.ms - a.ms);
+    return {
+      top: artists.slice(0, 3).map((a) => ({ name: a.first.artist, hours: round1(a.ms / 3.6e6), trackId: a.first.id })),
+      weights: artists.slice(0, 30).map((a) => ({ name: a.first.artist, ms: a.ms, trackId: a.first.id })),
+    };
+  };
+  const weekend = yearPlays.filter((p) => WEEKEND.has(p.weekday));
+  const weekday = yearPlays.filter((p) => !WEEKEND.has(p.weekday));
+  if (!weekend.length || !weekday.length) return null;
+  const weekendMs = weekend.reduce((s, p) => s + p.ms, 0);
+  return { weekday: side(weekday), weekend: side(weekend), weekendPct: Math.round(pct(weekendMs, totalMs)) };
+}
+
+// genreOf(weights) → το πρώτο genre της πλευράς (ή null). Σβήνει τα weights.
+export function finishWeekparts(wp, genreOf = () => null, imageOf = () => null) {
+  if (!wp) return null;
+  const finish = ({ top, weights }) => ({
+    top: top.map(({ trackId, ...a }) => ({ ...a, image: imageOf(trackId) })),
+    genre: genreOf(weights),
+  });
+  if (!wp.weekday.weights) return wp; // ήδη έτοιμο
+  return { ...wp, weekday: finish(wp.weekday), weekend: finish(wp.weekend) };
+}
+
+// Το τραγούδι που έφτασε πιο γρήγορα τα 20 ακούσματα (στο Records: "4 days" + το όνομα) (από το πρώτο του άκουσμα, σε όλο το ιστορικό).
+// Μετράει μόνο αν το 20ό άκουσμα έγινε μέσα στη χρονιά.
+const OBSESSION_PLAYS = 20;
+function fastestObsession(allPlays, year) {
+  const byTrack = new Map();
+  for (const p of allPlays) {
+    if (p.ms < MIN_PLAY_MS) continue;
+    const key = `${p.name}\u0000${p.artist}`;
+    const list = byTrack.get(key) || [];
+    if (list.length < OBSESSION_PLAYS) list.push(p);
+    byTrack.set(key, list);
+  }
+  let best = null;
+  for (const list of byTrack.values()) {
+    if (list.length < OBSESSION_PLAYS) continue;
+    const last = list[OBSESSION_PLAYS - 1];
+    if (last.year !== year) continue;
+    const ms = Date.parse(last.ts) - Date.parse(list[0].ts);
+    if (!best || ms < best.ms) best = { ms, name: last.name, artist: last.artist };
+  }
+  if (!best) return null;
+  const hours = best.ms / 3.6e6;
+  const value = hours < 24 ? `${Math.max(1, Math.round(hours))} hours` : `${Math.ceil(hours / 24)} days`;
+  return { value: value.replace(/^1 (hour|day)s$/, "1 $1"), name: best.name, artist: best.artist };
+}
+
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
 export function buildYear(allPlays, year, { now = new Date(), exportEnd = null } = {}) {
   const today = localTime(now.toISOString());
   const isCurrent = year === today.year;
@@ -318,6 +375,8 @@ export function buildYear(allPlays, year, { now = new Date(), exportEnd = null }
   const topAlbums = albums.slice(0, 10).map((a) => ({ name: a.first.album, artist: a.first.artist, trackId: a.first.id }));
 
   const [bigDay, bigMs] = [...byDay.entries()].sort((a, b) => b[1] - a[1])[0];
+  const bestMonth = monthly.reduce((best, m, i) => (m.minutes > monthly[best].minutes ? i : best), 0);
+  const obsession = fastestObsession(allPlays, year);
   const streak = longestStreak(counted.map((p) => p.date), today.date);
   const changePct = prevMs ? Math.round(((totalMs - prevMs) / prevMs) * 100) : null;
 
@@ -355,6 +414,7 @@ export function buildYear(allPlays, year, { now = new Date(), exportEnd = null }
     topTracks,
     topArtists,
     topAlbums,
+    weekparts: weekparts(yearPlays, totalMs),
     seasons: seasons(yearPlays, isCurrent, today),
     today: isCurrent ? todayStats(yearPlays, today, totalMs) : null,
     records: [
@@ -370,6 +430,10 @@ export function buildYear(allPlays, year, { now = new Date(), exportEnd = null }
         value: new Set(yearPlays.map((p) => `${p.name}\u0000${p.artist}`)).size.toLocaleString("en-US"),
         sub: `${artists.length.toLocaleString("en-US")} artists`,
       },
+      { label: "Best month", value: MONTH_NAMES[bestMonth], sub: `${round1(monthly[bestMonth].minutes / 60)} h` },
+      obsession
+        ? { label: "Fastest obsession", value: obsession.value, sub: obsession.name }
+        : { label: "Fastest obsession", value: "—", sub: `no song hit ${OBSESSION_PLAYS} plays yet` },
     ],
     // για τα genres: ώρες ανά καλλιτέχνη (τα genres τα δίνει το API ανά καλλιτέχνη)
     artistWeights: artists.slice(0, 50).map((a) => ({ name: a.first.artist, ms: a.ms, trackId: a.first.id })),

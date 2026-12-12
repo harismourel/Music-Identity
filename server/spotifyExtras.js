@@ -2,7 +2,7 @@
 //
 // Διαβάζουμε ΜΟΝΟ αυτά τα αρχεία, και από αυτά μόνο τα πεδία που δείχνει η σελίδα:
 //   Technical Log Information: AudioRouteSegmentEnd, ExternalAccessoryRemoteInteraction
-//   Account Data:              Marquee, Playlist*.json
+//   Account Data:              Playlist*.json
 // Ποτέ device ids, IP, στοιχεία λογαριασμού ή άλλους χρήστες.
 
 import fs from "fs";
@@ -101,18 +101,6 @@ function gear(routes, remote) {
   };
 }
 
-// Marquee.json: σε ποια ομάδα ακροατών σε βάζει το Spotify για κάθε καλλιτέχνη
-function superfan(marquee) {
-  if (!Array.isArray(marquee) || !marquee.length) return null;
-  const bySegment = (s) => marquee.filter((m) => String(m.segment).toLowerCase() === s);
-  return {
-    superArtists: bySegment("super listeners").map((m) => m.artistName),
-    moderate: bySegment("moderate listeners").length,
-    light: bySegment("light listeners").length,
-    previous: bySegment("previously active listeners").length,
-  };
-}
-
 // ---------- Όλα τα χρόνια (από το ιστορικό) ----------
 
 function howYouPlay(h) {
@@ -177,7 +165,7 @@ function playlists(dir) {
 // ---------- Όλα μαζί ----------
 
 const LOG_FILES = ["AudioRouteSegmentEnd", "ExternalAccessoryRemoteInteraction"];
-const ACCOUNT_FILES = ["Marquee", "Playlist1"];
+const ACCOUNT_FILES = ["Playlist1"];
 
 let cache = { key: null, data: null };
 
@@ -197,7 +185,6 @@ export function loadExtras(dir, habits, exportEnd) {
   const read = (name) => readJson(paths[name]);
   const recent = {
     gear: gear(read("AudioRouteSegmentEnd"), read("ExternalAccessoryRemoteInteraction")),
-    superfan: superfan(read("Marquee")),
   };
   const allTime = {
     howYouPlay: howYouPlay(habits),

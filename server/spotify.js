@@ -13,7 +13,7 @@ import crypto from "crypto";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { loadExport, recordedAfter, buildYear, buildGenres, buildOnThisDay } from "./spotifyStats.js";
+import { loadExport, recordedAfter, buildYear, buildGenres, buildOnThisDay, finishWeekparts } from "./spotifyStats.js";
 import { buildEvolution } from "./spotifyEvolution.js";
 import { loadInferences, loadWrapped } from "./spotifyAccount.js";
 import { loadExtras } from "./spotifyExtras.js";
@@ -351,6 +351,7 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
       ...stats.topTracks.map((t) => t.id),
       ...stats.topAlbums.map((a) => a.trackId),
       ...stats.artistWeights.map((a) => a.trackId),
+      ...(stats.weekparts ? [...stats.weekparts.weekday.weights, ...stats.weekparts.weekend.weights].map((a) => a.trackId) : []),
     ];
     try {
       await fetchMeta(ids);
@@ -366,8 +367,14 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     const topAlbums = stats.topAlbums.map((a) => ({ ...a, image: trackImage(a.trackId) }));
     const topArtists = stats.topArtists.map((a) => ({ ...a, image: artistOf(a.trackId)?.image || null }));
     const genres = buildGenres(stats.artistWeights, (a) => artistOf(a.trackId)?.genres);
+    const weekparts = finishWeekparts(
+      stats.weekparts,
+      (weights) => buildGenres(weights, (a) => artistOf(a.trackId)?.genres)?.topGenre.name || null,
+      (trackId) => artistOf(trackId)?.image || null,
+    );
     return {
       ...stats,
+      weekparts,
       topTracks,
       topAlbums,
       topArtists,
@@ -394,6 +401,7 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     if (!stats) return null;
     const data = await enrich(stats);
     delete data.artistWeights; // χρειάζεται μόνο για τα genres
+    data.weekparts = finishWeekparts(data.weekparts); // χωρίς σύνδεση: χωρίς genres και φωτογραφίες
     yearCache.set(year, { key, data });
     return { ...data, wrapped: await wrappedFor(year) };
   }
@@ -870,7 +878,7 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return { ...wrapped, topArtist: (await artistName(topArtistId)) || wrapped.topArtist };
   }
 
-  // Έξτρα κάρτες από logs / account data του export (Gear, Superfan, My Evolution κ.λπ.)
+  // Έξτρα κάρτες από logs / account data του export (Gear, My Evolution κ.λπ.)
   function extras() {
     const exp = loadExport(EXPORT_DIR);
     return loadExtras(EXPORT_DIR, exp.habits, exp.end);
