@@ -870,7 +870,7 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return { ...wrapped, topArtist: (await artistName(topArtistId)) || wrapped.topArtist };
   }
 
-  // Έξτρα κάρτες από logs / account data του export (Daylists, Likes, Superfan, My Evolution κ.λπ.)
+  // Έξτρα κάρτες από logs / account data του export (Gear, Superfan, My Evolution κ.λπ.)
   function extras() {
     const exp = loadExport(EXPORT_DIR);
     return loadExtras(EXPORT_DIR, exp.habits, exp.end);

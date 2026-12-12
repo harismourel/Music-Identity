@@ -1480,5 +1480,29 @@
     "albumId": "20edBmNkaNMY7zE96iZKps",
     "image": "https://i.scdn.co/image/ab67616d00004851154ef10683f84c4bf8e0e740",
     "durationMs": 233706
+  },
+  {
+    "playedAt": "2026-12-12T14:14:09.221Z",
+    "id": "1Ea5yPELGER2tHUFCN1VbF",
+    "name": "An Isoun Allos",
+    "artist": "Imiskoubria, Evridiki",
+    "mainArtist": "Imiskoubria",
+    "artistId": "5A4ExW2nMBFRy2JDoYUcUE",
+    "album": "I Apli Methodos Ton Trion",
+    "albumId": "3gCVfPdf5Xl3xrzOS8Dy5u",
+    "image": "https://i.scdn.co/image/ab67616d000048514b6fbfdc2be98b4db7984d2a",
+    "durationMs": 250464
+  },
+  {
+    "playedAt": "2026-12-12T14:18:18.845Z",
+    "id": "7kZ0seopjnHKPGlr8vdLAn",
+    "name": "Je Suis Bossu",
+    "artist": "Imiskoubria, Fivos Delivorias",
+    "mainArtist": "Imiskoubria",
+    "artistId": "5A4ExW2nMBFRy2JDoYUcUE",
+    "album": "Ta Afthentika: O Diskos Pou Diafimizete / 30 Chronia Epitihies",
+    "albumId": "4XNiWgK9GUoIQvCcTXwoir",
+    "image": "https://i.scdn.co/image/ab67616d00004851990e202babd0f39b3fedb68f",
+    "durationMs": 249173
   }
 ]

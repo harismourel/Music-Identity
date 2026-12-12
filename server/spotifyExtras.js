@@ -1,9 +1,8 @@
 // Οι "έξτρα" κάρτες από το Spotify export: logs και account data.
 //
 // Διαβάζουμε ΜΟΝΟ αυτά τα αρχεία, και από αυτά μόνο τα πεδία που δείχνει η σελίδα:
-//   Technical Log Information: DaylistGenerated, AddedToCollection, RemovedFromCollection,
-//                              AudioRouteSegmentEnd, ExternalAccessoryRemoteInteraction
-//   Account Data:              Marquee, YourSoundCapsule, Playlist*.json
+//   Technical Log Information: AudioRouteSegmentEnd, ExternalAccessoryRemoteInteraction
+//   Account Data:              Marquee, Playlist*.json
 // Ποτέ device ids, IP, στοιχεία λογαριασμού ή άλλους χρήστες.
 
 import fs from "fs";
@@ -38,7 +37,6 @@ const monthRange = (from, to) => {
   const left = fy === ty ? MONTHS[fm - 1] : `${MONTHS[fm - 1]} ${fy}`;
   return fy === ty && fm === tm ? `${MONTHS[tm - 1]} ${ty}` : `${left} – ${MONTHS[tm - 1]} ${ty}`;
 };
-const flag = (code) => String.fromCodePoint(...[...String(code).toUpperCase()].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
 const countryName = (code) => {
   try {
     return COUNTRY_NAMES.of(code) || code;
@@ -62,67 +60,6 @@ function rangeOf(records) {
 }
 
 // ---------- Μόνο για τη χρονιά του export (logs) ----------
-
-// Τα daylists: οι λέξεις των τίτλων = οι "διαθέσεις" σου, και τι ώρα φτιάχτηκαν
-function daylists(records) {
-  if (!records?.length) return null;
-  const sorted = [...records].sort((a, b) => String(a.message_timestamp).localeCompare(String(b.message_timestamp)));
-  const moods = countBy(
-    sorted.flatMap((r) => (Array.isArray(r.message_title_terms) ? r.message_title_terms : [])),
-    (t) => String(t).toLowerCase().trim() || null,
-  );
-  const range = rangeOf(sorted);
-  return {
-    range: monthRange(range.from, range.to),
-    total: sorted.length,
-    latest: sorted.at(-1).message_playlist_title || null,
-    moods: topEntries(moods, 10).map(([term, count]) => ({ term, count })),
-    dayparts: topEntries(countBy(sorted, (r) => r.message_daypart || null), 4).map(([part, count]) => ({ part, count })),
-  };
-}
-
-// Likes / unlikes: "collection" = Liked Songs (και albums), "listenlater", "prerelease" = pre-save
-function likes(added, removed) {
-  if (!added?.length && !removed?.length) return null;
-  added = added || [];
-  removed = removed || [];
-  const liked = added.filter((r) => r.message_set === "collection");
-  const unliked = removed.filter((r) => r.message_set === "collection");
-
-  // Πόσα έγιναν unlike σε λιγότερο από 1 λεπτό, και πόσα έμειναν τελικά
-  const events = [
-    ...liked.map((r) => ({ t: Date.parse(r.timestamp_utc), add: true, uri: r.message_item_uri })),
-    ...unliked.map((r) => ({ t: Date.parse(r.timestamp_utc), add: false, uri: r.message_item_uri })),
-  ].sort((a, b) => a.t - b.t);
-  const lastAdd = new Map();
-  const state = new Map();
-  let quickUndo = 0;
-  for (const e of events) {
-    if (e.add) lastAdd.set(e.uri, e.t);
-    else if (lastAdd.has(e.uri) && e.t - lastAdd.get(e.uri) < 60000) quickUndo += 1;
-    state.set(e.uri, e.add);
-  }
-
-  const monthKey = (r) => String(r.timestamp_utc).slice(0, 7);
-  const likedPerMonth = countBy(liked, monthKey);
-  const unlikedPerMonth = countBy(unliked, monthKey);
-  const months = [...new Set([...Object.keys(likedPerMonth), ...Object.keys(unlikedPerMonth)])].sort();
-  const range = rangeOf([...liked, ...unliked]);
-  return {
-    range: monthRange(range.from, range.to),
-    liked: liked.length,
-    unliked: unliked.length,
-    kept: [...state.values()].filter(Boolean).length,
-    later: added.filter((r) => r.message_set === "listenlater").length,
-    presaves: added.filter((r) => r.message_set === "prerelease").length,
-    quickUndo,
-    months: months.map((m) => ({
-      month: MONTHS[Number(m.slice(5, 7)) - 1],
-      liked: likedPerMonth[m] || 0,
-      unliked: unlikedPerMonth[m] || 0,
-    })),
-  };
-}
 
 // Όνομα και είδος συσκευής ήχου. Βγάζουμε το όνομα του κατόχου ("AirPods-Name" → "AirPods").
 function gearOf(route) {
@@ -173,38 +110,6 @@ function superfan(marquee) {
     moderate: bySegment("moderate listeners").length,
     light: bySegment("light listeners").length,
     previous: bySegment("previously active listeners").length,
-  };
-}
-
-// Sound Capsule: κρατάμε τα highlights που λένε κάτι για σένα
-function capsule(data) {
-  const list = data?.highlights;
-  if (!Array.isArray(list) || !list.length) return null;
-  const out = [];
-  for (const h of list) {
-    const when = shortDate(h.date);
-    const first = h.firstToDiscoverHighlight;
-    const fans = h.fansLikeYouHighlight;
-    const standout = h.youStandOutHighlight;
-    const streak = h.streaksHighlight;
-    if (first) {
-      out.push({ type: "first", rank: 0, order: first.position, title: first.entity, sub: `first to discover · ${when}`, value: `#${Number(first.position).toLocaleString("en")} in ${flag(first.country || "GR")}` });
-    } else if (fans) {
-      out.push({ type: "fans", rank: 1, order: fans.position, title: fans.entity, sub: `fans like you · of ${Number(fans.numberOfListeners).toLocaleString("en")} listeners`, value: `top ${fans.position}` });
-    } else if (standout) {
-      const avg = round1((standout.marketAvgSecondsPlayed || 0) / 3600);
-      out.push({ type: "standout", rank: 2, order: 0, title: standout.entity, sub: `you stand out · ${flag(standout.country || "GR")} average ${avg} h`, value: `${round1(standout.secondsPlayed / 3600)} h` });
-    } else if (streak) {
-      out.push({ type: "streak", rank: 3, order: -streak.dayStreaks, title: streak.entity, sub: `listening streak · ${when}`, value: `${streak.dayStreaks} days` });
-    }
-  }
-  if (!out.length) return null;
-  out.sort((a, b) => a.rank - b.rank || a.order - b.order);
-  const range = rangeOf(list.map((h) => ({ timestamp_utc: h.date })));
-  return {
-    range: monthRange(range.from, range.to),
-    firstToDiscover: out.filter((h) => h.type === "first").length,
-    highlights: out.map(({ type, title, sub, value }) => ({ type, title, sub, value })),
   };
 }
 
@@ -271,8 +176,8 @@ function playlists(dir) {
 
 // ---------- Όλα μαζί ----------
 
-const LOG_FILES = ["DaylistGenerated", "AddedToCollection", "RemovedFromCollection", "AudioRouteSegmentEnd", "ExternalAccessoryRemoteInteraction"];
-const ACCOUNT_FILES = ["Marquee", "YourSoundCapsule", "Playlist1"];
+const LOG_FILES = ["AudioRouteSegmentEnd", "ExternalAccessoryRemoteInteraction"];
+const ACCOUNT_FILES = ["Marquee", "Playlist1"];
 
 let cache = { key: null, data: null };
 
@@ -291,11 +196,8 @@ export function loadExtras(dir, habits, exportEnd) {
 
   const read = (name) => readJson(paths[name]);
   const recent = {
-    daylists: daylists(read("DaylistGenerated")),
-    likes: likes(read("AddedToCollection"), read("RemovedFromCollection")),
     gear: gear(read("AudioRouteSegmentEnd"), read("ExternalAccessoryRemoteInteraction")),
     superfan: superfan(read("Marquee")),
-    capsule: capsule(read("YourSoundCapsule")),
   };
   const allTime = {
     howYouPlay: howYouPlay(habits),

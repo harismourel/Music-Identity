@@ -181,7 +181,7 @@ export function useSpotifyInferences(reloadKey = 0) {
   return data;
 }
 
-// Έξτρα κάρτες από το export: { year, recent: {daylists, likes, gear, superfan, capsule}, allTime: {...} }
+// Έξτρα κάρτες από το export: { year, recent: {gear, superfan}, allTime: {...} }
 // null όσο ο server δεν απαντάει (τότε οι κάρτες απλά δεν εμφανίζονται).
 export function useSpotifyExtras(reloadKey = 0) {
   const [data, setData] = useState(null);

@@ -40,32 +40,6 @@
 .x-keys { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: $text-secondary; }
 .x-keys i { display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 3px; }
 
-/* Daylists */
-.daylist-latest {
-  padding: 16px 18px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #ff8a3d 0%, #d9467a 55%, #7a3dd9 100%);
-  small { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
-  div { margin-top: 6px; font-size: 21px; font-weight: 800; line-height: 1.2; }
-}
-.mood-cloud { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-.mood {
-  padding: 4px 11px;
-  border-radius: 999px;
-  border: 1px solid rgba(139, 92, 246, 0.35);
-  background: rgba(139, 92, 246, 0.14);
-  color: #c4b0ff;
-  font-weight: 600;
-  b { margin-left: 5px; font-size: 0.8em; font-weight: 600; color: $text-secondary; }
-}
-
-/* Likes */
-.likes-months { display: flex; align-items: flex-end; gap: 18px; height: 140px; padding: 0 6px; border-bottom: 1px solid $border; }
-.likes-month { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.likes-month small { font-size: 12px; color: $text-secondary; }
-.likes-pair { display: flex; align-items: flex-end; gap: 5px; height: 115px; }
-.likes-pair i { width: 16px; border-radius: 5px 5px 2px 2px; }
-
 /* Gear */
 .gear-row { display: grid; grid-template-columns: 28px 1fr 48px; gap: 10px; align-items: center; margin: 10px 0; font-size: 14px; }
 .gear-row .x-bar { margin-top: 5px; }
@@ -95,13 +69,6 @@
     font-style: normal;
   }
 }
-
-/* Sound Capsule */
-.capsule-row { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid $border; font-size: 14px; }
-.capsule-row:last-of-type { border-bottom: 0; }
-.capsule-row span:first-child { font-size: 19px; }
-.capsule-row small { display: block; margin-top: 2px; font-size: 12px; color: $text-secondary; }
-.capsule-row b { color: $spotify-green; white-space: nowrap; }
 
 /* Devices by year */
 .years-chart { display: flex; align-items: flex-end; gap: 7px; }

@@ -28,11 +28,8 @@ import {
 } from "../data/useSpotify";
 import WrappedSlider from "../components/spotify/WrappedSlider";
 import { NowPlaying, Equalizer } from "../components/spotify/NowPlaying";
-import DaylistsPanel from "../components/extras/DaylistsPanel";
 import GearPanel from "../components/extras/GearPanel";
-import LikesPanel from "../components/extras/LikesPanel";
 import SuperfanPanel from "../components/extras/SuperfanPanel";
-import SoundCapsulePanel from "../components/extras/SoundCapsulePanel";
 import SeasonsPanels from "../components/spotify/SeasonsPanel";
 import TodayPanel from "../components/spotify/TodayPanel";
 import OnThisDayPanel from "../components/spotify/OnThisDayPanel";
@@ -109,7 +106,6 @@ function SpotifyDashboard({ year }) {
   const exportClass = isLive ? "panel--export" : "";
   // Κάρτες από τα logs / account data: μόνο στη χρονιά του export (π.χ. 2026)
   const fromLogs = extras?.year === year ? extras.recent : null;
-  const logsRow = fromLogs ? [fromLogs.daylists, fromLogs.capsule, fromLogs.likes].filter(Boolean).length : 0;
   const playTrack = (track) => setActiveTrack((cur) => (cur?.id === track.id ? null : track));
 
   // Live από το Spotify όταν είμαστε συνδεδεμένοι, αλλιώς τα sample του spotifyMock
@@ -241,15 +237,6 @@ function SpotifyDashboard({ year }) {
         </Panel>
         )}
       </div>
-
-      {/* Μόνο στη live χρονιά: από τα logs / account data του export */}
-      {logsRow > 0 && (
-        <div className={`dash-grid dash-grid--${logsRow === 3 ? 3 : 2}`}>
-          {fromLogs.daylists && <DaylistsPanel data={fromLogs.daylists} className={exportClass} />}
-          {fromLogs.capsule && <SoundCapsulePanel data={fromLogs.capsule} className={exportClass} />}
-          {fromLogs.likes && <LikesPanel data={fromLogs.likes} className={exportClass} />}
-        </div>
-      )}
 
       {/* Top 10 */}
       <div className="dash-grid dash-grid--lists">
