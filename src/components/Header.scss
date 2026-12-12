@@ -51,13 +51,13 @@
   color: #c9d1d9;
 }
 
-.header__waves {
+.header__glow {
   position: absolute;
-  right: 180px;
-  top: -20px;
-  width: 420px;
-  height: 110px;
-  opacity: 0.55;
+  right: 120px;
+  top: -60px;
+  width: 520px;
+  height: 220px;
+  background: radial-gradient(ellipse at center, rgba(30, 215, 96, 0.18), transparent 65%);
   pointer-events: none;
 }
 
@@ -112,12 +112,6 @@
   &.has-image {
     background-size: cover;
     background-position: center;
-  }
-}
-
-@media (max-width: 1300px) {
-  .header__waves {
-    display: none;
   }
 }
 
