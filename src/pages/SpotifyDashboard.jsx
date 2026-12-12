@@ -14,7 +14,8 @@ import DonutChart from "../components/charts/DonutChart";
 import HeatmapChart from "../components/charts/HeatmapChart";
 import TopListPanel from "../components/spotify/TopListPanel";
 import SpotifyBottomPlayer from "../components/top-tracks/SpotifyBottomPlayer";
-import { spotifyByYear } from "../data/spotifyMock";
+import { sampleFor } from "../data/spotifyMock";
+import { athensMonth } from "../data/years";
 import InferencesPanel from "../components/spotify/InferencesPanel";
 import {
   useSpotify,
@@ -80,12 +81,12 @@ function ExportStatus({ year, stats }) {
   );
 }
 
-function SpotifyDashboard({ year }) {
-  const sample = spotifyByYear[year];
+function SpotifyDashboard({ year, live }) {
+  const sample = sampleFor(year, live);
   const [activeTrack, setActiveTrack] = useState(null);
   const [syncKey, setSyncKey] = useState(0);
-  // Now Playing κ.λπ. μόνο στη live χρονιά· τα στατιστικά κάθε χρονιάς έρχονται από το export
-  const liveYear = sample?.source?.type === "live";
+  // Now Playing κ.λπ. μόνο στη live χρονιά (την τρέχουσα)· τα στατιστικά κάθε χρονιάς έρχονται από το export
+  const liveYear = live;
   const spotify = useSpotify(liveYear);
   const stats = useSpotifyYear(year, true, syncKey, liveYear);
   const inferences = useSpotifyInferences(syncKey);
@@ -273,8 +274,18 @@ function SpotifyDashboard({ year }) {
           <Panel icon={Icon.star} title={`Spotify Wrapped ${year}`} extra={<Pill variant="gray">not yet</Pill>} className="panel--export">
             <div className="wrapped-soon">
               <div className="wrapped-soon__big">🎁</div>
-              <div>Your official Wrapped {year} arrives with your <b>next Spotify export</b>.</div>
-              <div className="text-muted-soft">Request it from Spotify → Privacy → Download your data</div>
+              {/* στη live χρονιά, πριν τον Δεκέμβριο, το Wrapped δεν έχει βγει ακόμα */}
+              {isLive && athensMonth() < 12 ? (
+                <>
+                  <div>Your Wrapped {year} comes out in <b>December</b>.</div>
+                  <div className="text-muted-soft">Then request your Spotify data to see it here</div>
+                </>
+              ) : (
+                <>
+                  <div>Your official Wrapped {year} arrives with your <b>next Spotify export</b>.</div>
+                  <div className="text-muted-soft">Request it from Spotify → Privacy → Download your data</div>
+                </>
+              )}
             </div>
           </Panel>
         )}

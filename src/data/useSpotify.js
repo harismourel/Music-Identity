@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { athensYear, yearMenu } from "./years";
 
 const API = "http://localhost:3000/api/spotify";
 export const SPOTIFY_LOGIN_URL = "http://127.0.0.1:3000/auth/spotify";
@@ -99,6 +100,33 @@ const YEAR_EVERY_MS = 2 * 60 * 1000;
  * Επιστρέφει null όσο δεν υπάρχουν (server κλειστός, δεν υπάρχει export): τότε μένουν τα sample.
  * reloadKey: όταν αλλάζει, ξαναζητάει αμέσως (κουμπί Sync now).
  */
+// Οι χρονιές της λίστας: { years, soon } (βλ. yearMenu). Από τον server: όσες έχουν ακροάσεις + η τρέχουσα.
+// Χωρίς server: η τρέχουσα και η προηγούμενη (sample).
+const YEARS_EVERY_MS = 60 * 60 * 1000; // για να αλλάξει μόνη της την 1η Δεκεμβρίου / 1η Ιανουαρίου αν η σελίδα μείνει ανοιχτή
+export function useSpotifyYears() {
+  const [all, setAll] = useState(() => {
+    const current = athensYear();
+    return [current, current - 1];
+  });
+  const [, setTick] = useState(0); // ξανα-render κάθε ώρα: το "soon" εξαρτάται από την ημερομηνία
+  useEffect(() => {
+    let cancelled = false;
+    const load = () => {
+      setTick((t) => t + 1);
+      getJson(`${API}/years`)
+        .then((data) => !cancelled && data.years?.length && setAll(data.years))
+        .catch(() => {});
+    };
+    load();
+    const timer = setInterval(load, YEARS_EVERY_MS);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, []);
+  return yearMenu(all);
+}
+
 export function useSpotifyYear(year, enabled, reloadKey = 0, poll = false) {
   const [stats, setStats] = useState(null);
 
@@ -181,7 +209,7 @@ export function useSpotifyInferences(reloadKey = 0) {
   return data;
 }
 
-// Έξτρα κάρτες από το export: { year, recent: {gear, superfan}, allTime: {...} }
+// Έξτρα κάρτες από το export: { year, recent: {gear}, allTime: {...} }
 // null όσο ο server δεν απαντάει (τότε οι κάρτες απλά δεν εμφανίζονται).
 export function useSpotifyExtras(reloadKey = 0) {
   const [data, setData] = useState(null);

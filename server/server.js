@@ -339,6 +339,14 @@ app.get("/api/spotify/on-this-day", async (req, res) => {
   }
 });
 
+app.get("/api/spotify/years", (req, res) => {
+  try {
+    res.json(spotify.years());
+  } catch (error) {
+    sendSpotifyError(res, error);
+  }
+});
+
 app.get("/api/spotify/year/:year", async (req, res) => {
   try {
     const data = await spotify.yearStats(Number(req.params.year));

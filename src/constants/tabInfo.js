@@ -1,3 +1,4 @@
+import { athensYear } from "../data/years";
 import { SpotifyIcon, VinylIcon, EvolutionIcon, RadarIcon, TimeMachineIcon, SpotifyLogoBig, VinylLogoBig, EvolutionLogoBig, RadarLogoBig, TimeMachineLogoBig } from "../components/ui/Icons";
 
 // Ρυθμίσεις κάθε tab: τι δείχνει το sidebar και το header
@@ -22,7 +23,7 @@ export const tabInfo = {
   evolution: {
     label: "My Evolution",
     title: "My Evolution",
-    subtitle: () => "Your music journey 2013 → 2026",
+    subtitle: () => `Your music journey 2013 → ${athensYear()}`,
     NavIcon: EvolutionIcon,
     Logo: EvolutionLogoBig,
     logoClass: "is-evolution",
@@ -38,6 +39,7 @@ export const tabInfo = {
   },
   timeMachine: {
     label: "Time Machine",
+    // badge: "New",
     title: "Time Machine",
     subtitle: () => "Memories from your listening",
     NavIcon: TimeMachineIcon,

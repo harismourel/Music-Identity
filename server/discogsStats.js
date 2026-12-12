@@ -161,7 +161,10 @@ export const conditionOf = (release, mediaFieldId) => release.notes?.find((n) =>
  * @param {(id, condition) => {price, currency, source}|null} priceOf  από το discogsPrices
  */
 export function buildValueAdded({ releases, priceOf, mediaFieldId, status, now = Date.now() }) {
-  const year = new Date(now).getFullYear();
+  // Όσο δεν έχει μπει δίσκος στη νέα χρονιά (π.χ. αρχές Ιανουαρίου), δείχνουμε την προηγούμενη
+  const addedIn = (y) => releases.some((r) => r.date_added && new Date(r.date_added).getFullYear() === y);
+  const current = new Date(now).getFullYear();
+  const year = addedIn(current) || !addedIn(current - 1) ? current : current - 1;
   const rows = releases.map((r) => {
     const i = r.basic_information || {};
     const condition = conditionOf(r, mediaFieldId);
@@ -211,7 +214,6 @@ export function buildValueAdded({ releases, priceOf, mediaFieldId, status, now =
   };
 }
 
-// ---------- On This Day ----------
 
 const ROUND_AGES = [10, 20, 25, 30, 40, 50, 60, 70];
 

@@ -39,7 +39,7 @@ function Avatar() {
   );
 }
 
-function Header({ activeTab, year, years = [], onYearChange }) {
+function Header({ activeTab, year, years = [], soon = null, onYearChange }) {
   const tab = tabInfo[activeTab];
   const { Logo } = tab;
 
@@ -59,12 +59,14 @@ function Header({ activeTab, year, years = [], onYearChange }) {
       <div className="header__right">
         {tab.pill && <Pill variant={activeTab === "evolution" ? "green" : "gray"}>{tab.pill}</Pill>}
 
-        {/* η πρώτη χρονιά της λίστας είναι η live */}
+        {/* η πρώτη χρονιά της λίστας είναι η live (η τρέχουσα) */}
         {tab.hasYearSelect && year === years[0] && <span className="header__live"><span className="live-dot" />LIVE</span>}
         {tab.hasYearSelect && (
           <label className="header__year">
             {Icon.calendar}
             <select value={year} onChange={(e) => onYearChange(Number(e.target.value))}>
+              {/* τον Δεκέμβριο: η επόμενη χρονιά, που ανοίγει την 1η Ιανουαρίου */}
+              {soon && <option value={soon} disabled>{`${soon} · soon`}</option>}
               {years.map((y) => (
                 <option key={y} value={y}>{y === years[0] ? `${y} · Live` : y}</option>
               ))}

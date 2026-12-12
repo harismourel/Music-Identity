@@ -1,10 +1,8 @@
-// Dummy data για τη σελίδα Spotify Wrapped.
-// Η πρώτη χρονιά του spotifyYears είναι η live χρονιά (2026).
+// Dummy data για τη σελίδα Spotify Wrapped (όταν δεν τρέχει ο server ή λείπει κάτι).
+// Οι χρονιές της λίστας έρχονται από τον server (useSpotifyYears)· εδώ μόνο τα δείγματα.
 // Τα νούμερα είναι από το Spotify export, περασμένα με το χέρι.
 // Αργότερα το backend θα επιστρέφει ακριβώς αυτό το σχήμα, ένα αντικείμενο ανά χρονιά.
 // Το `image` σε tracks/artists/albums είναι προαιρετικό: όταν λείπει, εμφανίζεται placeholder.
-
-export const spotifyYears = [2026, 2025];
 
 export const spotifyByYear = {
   2026: {
@@ -114,7 +112,15 @@ export const spotifyByYear = {
       { label: "Longest streak", value: "34 days", sub: "so far" },
       { label: "New artists", value: "277", sub: "and counting", highlight: true },
       { label: "Unique tracks", value: "4,638", sub: "1,821 artists" },
+      { label: "Best month", value: "October", sub: "58.4 h" },
+      { label: "Fastest obsession", value: "3 days", sub: "NERAIDA" },
     ],
+
+    weekparts: {
+      weekday: { top: [{ name: "LEX", hours: 19 }, { name: "DarkMatters -GR", hours: 14 }, { name: "Feel In'", hours: 11 }], genre: "Greek Hip Hop" },
+      weekend: { top: [{ name: "Adriatique", hours: 9 }, { name: "CamelPhat", hours: 7 }, { name: "Ben Böhmer", hours: 6 }], genre: "Melodic House" },
+      weekendPct: 31,
+    },
 
     // το Wrapped 2026 θα έρθει με το επόμενο export (Wrapped2026.json)
     wrapped: null,
@@ -243,6 +249,8 @@ export const spotifyByYear = {
       { label: "Longest streak", value: "75 days", sub: "Mar 23 → Jun 5" },
       { label: "New artists", value: "408", sub: "all-time record", highlight: true },
       { label: "Unique tracks", value: "6,299", sub: "2,454 artists" },
+      { label: "Best month", value: "May", sub: "61.2 h" },
+      { label: "Fastest obsession", value: "2 days", sub: "Miracle" },
     ],
 
     // από το Wrapped2025.json του export (υπάρχει μόνο για ορισμένες χρονιές)
@@ -257,3 +265,21 @@ export const spotifyByYear = {
     },
   },
 };
+
+// Το δείγμα μιας χρονιάς. live: η τρέχουσα χρονιά (Now Playing κ.λπ.), αλλιώς κλειστή χρονιά.
+// Για χρονιές χωρίς δικό τους δείγμα χρησιμοποιούμε το 2026 (live) ή το 2025, χωρίς Wrapped.
+export function sampleFor(year, live) {
+  const own = spotifyByYear[year];
+  if (live) {
+    const base = own?.source?.type === "live" ? own : spotifyByYear[2026];
+    return { ...base, year, wrapped: own === base ? base.wrapped : null };
+  }
+  const base = own || spotifyByYear[2025];
+  return {
+    ...base,
+    year,
+    live: undefined,
+    wrapped: own ? own.wrapped : null,
+    source: { type: "export", note: `From your Spotify export · ${year}`, exportUntil: base.source?.exportUntil },
+  };
+}

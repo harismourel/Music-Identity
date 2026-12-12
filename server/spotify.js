@@ -406,6 +406,18 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return { ...data, wrapped: await wrappedFor(year) };
   }
 
+  // Οι χρονιές με ακροάσεις (export + καταγραφή) και η τρέχουσα (ώρα Ελλάδας), η νεότερη πρώτη.
+  // Η τρέχουσα είναι πάντα η live· κάθε 1η Ιανουαρίου προστίθεται μόνη της.
+  function years() {
+    const exp = loadExport(EXPORT_DIR);
+    const recorded = recordedAfter(loadPlays(), exp.end, exp.plays);
+    const current = Number(athensDate().slice(0, 4));
+    const list = new Set([current]);
+    for (const p of exp.plays) list.add(p.year);
+    for (const p of recorded) list.add(p.year);
+    return { current, years: [...list].filter((y) => y <= current).sort((a, b) => b - a) };
+  }
+
   // Οι top καλλιτέχνες σου για τη σύγκριση με τη συλλογή Discogs: φέτος (με φωτογραφίες) και όλων των εποχών.
   // null αν δεν υπάρχει ούτε export ούτε καταγραφή.
   async function topArtists(n = 10) {
@@ -890,5 +902,5 @@ export function createSpotify({ apiUrl, accountsUrl, redirectUri }) {
     return data && { ...data, asOf: loadExport(EXPORT_DIR).end };
   }
 
-  return { configured, connected, authUrl, yearStats, topArtists, evolution, onThisDay, radar, dislike, startRadar, timeMachine, startTimeMachine, daily, startDaily, profile, inferences, extras, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
+  return { configured, connected, authUrl, years, yearStats, topArtists, evolution, onThisDay, radar, dislike, startRadar, timeMachine, startTimeMachine, daily, startDaily, profile, inferences, extras, finishLogin, logout, startRecorder, nowPlaying, live, loadPlays };
 }

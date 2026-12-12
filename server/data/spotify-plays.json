@@ -1564,5 +1564,65 @@
     "albumId": "2tIC9hs6NvkLAPduOF9sX7",
     "image": "https://i.scdn.co/image/ab67616d0000485118d8b1433a63d1e39232b30a",
     "durationMs": 143636
+  },
+  {
+    "playedAt": "2026-12-12T14:43:06.016Z",
+    "id": "70cHKK8bHAfJrOGVnfRG9J",
+    "name": "Nicole Kidman",
+    "artist": "ADÉLA",
+    "mainArtist": "ADÉLA",
+    "artistId": "2qanRMyA5bNuTvz1dK45OP",
+    "album": "PRIMA",
+    "albumId": "2yDFVH9CeOHt0sc9eI0aBs",
+    "image": "https://i.scdn.co/image/ab67616d00004851ac9d5d5263e9f03802d6864c",
+    "durationMs": 181270
+  },
+  {
+    "playedAt": "2026-12-12T14:52:10.118Z",
+    "id": "2fwVnifj9tP17FAtT3Lsq3",
+    "name": "Innerbloom XI",
+    "artist": "RÜFÜS DU SOL, Hans Zimmer",
+    "mainArtist": "RÜFÜS DU SOL",
+    "artistId": "5Pb27ujIyYb33zBqVysBkj",
+    "album": "Innerbloom XI",
+    "albumId": "5mTgGkQwkLPTrBk4m2BL5O",
+    "image": "https://i.scdn.co/image/ab67616d000048512f664d25373dd39cfaff4c08",
+    "durationMs": 543627
+  },
+  {
+    "playedAt": "2026-12-12T14:55:07.521Z",
+    "id": "6TWbY1dq8eYtFiMiGdBlOa",
+    "name": "Free Your Mind",
+    "artist": "Prospa, Cloonee, Sybil",
+    "mainArtist": "Prospa",
+    "artistId": "6HabM2PUM519iIxervGWSb",
+    "album": "Free Your Mind",
+    "albumId": "0uo2O3BcYrZJzCnHk0I0BU",
+    "image": "https://i.scdn.co/image/ab67616d0000485138974737cba5770d9dba1cd6",
+    "durationMs": 201700
+  },
+  {
+    "playedAt": "2026-12-12T15:01:41.211Z",
+    "id": "4A8tKYA7gwZzQ4jVwIv1sv",
+    "name": "peace u need",
+    "artist": "Fred again.., Joy Anonymous",
+    "mainArtist": "Fred again..",
+    "artistId": "4oLeXFyACqeem2VImYeBFe",
+    "album": "ten days",
+    "albumId": "3DQueEd1Ft9PHWgovDzPKh",
+    "image": "https://i.scdn.co/image/ab67616d000048519574df129a4a2f4fa4990286",
+    "durationMs": 344068
+  },
+  {
+    "playedAt": "2026-12-12T15:05:43.321Z",
+    "id": "7HNmOmvk4712ZTe62TKbi4",
+    "name": "Fable - Max Cooper Remix",
+    "artist": "Grandbrothers, Max Cooper",
+    "mainArtist": "Grandbrothers",
+    "artistId": "62Jwsvqi7hW8TR9rAcfBXY",
+    "album": "Fable (Max Cooper Remix)",
+    "albumId": "3ZDNTGm1kVVzMJLwT8McYb",
+    "image": "https://i.scdn.co/image/ab67616d00004851a529144fb83b846e2974d98a",
+    "durationMs": 241605
   }
 ]

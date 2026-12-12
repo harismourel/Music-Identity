@@ -165,8 +165,10 @@ export function candidatePools({ plays, today, genreOf = () => null }) {
   const seasonCount = new Map();
   for (const p of counted) {
     const date = p.date || p.ts.slice(0, 10);
-    const year = Number(date.slice(0, 4));
-    if (year >= thisYear || daysApart(date, sameDayIn(year, today)) > DAILY.seasonWindowDays) continue;
+    // η ίδια μέρα στην ίδια, την προηγούμενη ή την επόμενη χρονιά (π.χ. 28 Δεκ 2025 ↔ 3 Ιαν 2026)
+    const y = Number(date.slice(0, 4));
+    const year = [y - 1, y, y + 1].find((a) => a < thisYear && daysApart(date, sameDayIn(a, today)) <= DAILY.seasonWindowDays);
+    if (year == null) continue;
     const k = `${trackKey(p.name, p.artist)}#${year}`;
     seasonCount.set(k, (seasonCount.get(k) || 0) + 1);
   }
